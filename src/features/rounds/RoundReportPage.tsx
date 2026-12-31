@@ -371,7 +371,8 @@ export function RoundReportPage() {
     >
       {live && report.completed ? (
         <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200">
-          You&rsquo;ve reached the last program day — 90 days, done. Archive the round from{' '}
+          You&rsquo;ve reached the last program day — {report.schedule.programDays} days, done.
+          Archive the round from{' '}
           <Link to="/rounds" className="font-medium underline">
             Rounds
           </Link>{' '}

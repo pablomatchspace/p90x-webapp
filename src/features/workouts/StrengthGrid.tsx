@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '@/components/Page'
-import { compareISO, formatLong, formatShort, todayISO } from '@/lib/shared'
+import { compareISO, formatLong, formatShort, phaseLabel, todayISO } from '@/lib/shared'
 import type { WorkoutDef } from '@/lib/shared'
 import type { ProgramDay } from '@/lib/schedule'
 import { formatScore, scoreExercise, sessionTotals, type ExerciseScore } from '@/lib/workouts'
@@ -117,7 +117,7 @@ export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrence
           </button>
         </div>
         <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-          Day {day.day} · Phase {day.phase}
+          {[`Day ${day.day}`, phaseLabel(day.phase)].filter(Boolean).join(' · ')}
           {day.recovery ? ' · Recovery week' : ''} ·{' '}
           <Link to={`/day/${day.date}`} className="underline-offset-2 hover:underline">
             {formatLong(day.date)}

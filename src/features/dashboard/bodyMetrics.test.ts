@@ -69,13 +69,13 @@ describe('progressToTarget', () => {
 
 describe('expectedProgressPct', () => {
   it('rounds elapsed day 15 of 90 to 17%', () => {
-    expect(expectedProgressPct('2026-01-05', '2026-01-20')).toBe(17)
+    expect(expectedProgressPct('2026-01-05', '2026-01-20', 90)).toBe(17)
   })
 
   it('requires a start date and clamps outside the horizon', () => {
-    expect(expectedProgressPct(null, '2026-01-20')).toBeNull()
-    expect(expectedProgressPct('2026-02-01', '2026-01-20')).toBe(0)
-    expect(expectedProgressPct('2026-01-05', '2026-05-01')).toBe(100)
+    expect(expectedProgressPct(null, '2026-01-20', 90)).toBeNull()
+    expect(expectedProgressPct('2026-02-01', '2026-01-20', 90)).toBe(0)
+    expect(expectedProgressPct('2026-01-05', '2026-05-01', 90)).toBe(100)
   })
 })
 

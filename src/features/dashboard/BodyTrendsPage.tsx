@@ -36,9 +36,9 @@ const TREND_COLOR = '#94a3b8'
 /** x-axis spans of the program phases, in days relative to `first` (chart x). */
 function phaseBands(schedule: Schedule | null, first: ISODate): Band[] {
   if (schedule === null) return []
-  const spans = new Map<1 | 2 | 3, { start: ISODate; end: ISODate }>()
+  const spans = new Map<number, { start: ISODate; end: ISODate }>()
   for (const day of schedule.days) {
-    if (day.kind !== 'program') continue
+    if (day.kind !== 'program' || day.phase === null) continue
     const span = spans.get(day.phase)
     if (span === undefined) spans.set(day.phase, { start: day.date, end: day.date })
     else span.end = day.date
@@ -55,7 +55,7 @@ function currentPhaseWindow(
   schedule: Schedule,
   today: ISODate,
 ): { start: ISODate; end: ISODate } | null {
-  let phase: 1 | 2 | 3 | null = null
+  let phase: number | null = null
   for (const day of schedule.days) {
     if (day.kind !== 'program') continue
     if (compareISO(day.date, today) > 0) break

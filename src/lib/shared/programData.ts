@@ -49,7 +49,8 @@ export interface WorkoutDef {
 export interface TemplateDay {
   day: number
   week: number
-  phase: 1 | 2 | 3
+  /** training phase from 1 up; null when the program has none (E42) */
+  phase: number | null
   recovery: boolean
   workouts: string[]
 }
@@ -90,6 +91,11 @@ export function hasWorkout(key: string): boolean {
 
 export function getTemplate(program: ProgramRef): TemplateDay[] {
   return program.suite === 'p90x' ? templates[program.variant] : gennext.template
+}
+
+/** "Phase 2", or null for a program without phases (E42). */
+export function phaseLabel(phase: number | null): string | null {
+  return phase === null ? null : `Phase ${phase}`
 }
 
 export function programLabel(program: ProgramRef): string {

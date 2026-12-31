@@ -65,7 +65,7 @@ export function nextProgramDateAfter(schedule: Schedule, date: ISODate): ISODate
  * The week's slots with only remaps applied — the base the template editor
  * reorders. Skips/swaps act on calendar dates downstream and never change slot
  * order, so a new remap expressed against this view composes exactly with the
- * remaps already in the log. Week 13 returns 6 slots.
+ * remaps already in the log. A short last week returns fewer than 7 slots.
  */
 export function remapBaseWeek(
   program: ProgramRef,
@@ -90,14 +90,14 @@ export function describeOp(op: ScheduleOp): string {
   }
 }
 
-/** Audit-trail effect line (US-034: op, when, effect). */
-export function opEffect(op: ScheduleOp): string {
+/** Audit-trail effect line (US-034: op, when, effect). `weeks` = the program's last week. */
+export function opEffect(op: ScheduleOp, weeks: number): string {
   switch (op.kind) {
     case 'skip':
       return 'Everything after it moved one day later.'
     case 'swap':
       return 'The two days exchanged workouts; logs travel with their workout.'
     case 'remap':
-      return `Weekday order updated for weeks ${op.fromWeek}–13.`
+      return `Weekday order updated for weeks ${op.fromWeek}–${weeks}.`
   }
 }

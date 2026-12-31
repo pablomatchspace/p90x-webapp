@@ -46,7 +46,7 @@ export function progressToTarget(metric: BodyMetric, latest: number | null): num
 export function expectedProgressPct(
   startDate: ISODate | null,
   today: ISODate,
-  horizonDays = 90,
+  horizonDays: number,
 ): number | null {
   if (startDate === null || horizonDays <= 0) return null
   return Math.round(Math.max(0, Math.min(1, diffDays(startDate, today) / horizonDays)) * 100)

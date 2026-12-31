@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
 import { addDays, compareISO, formatLong, isISODate, todayISO, type ISODate } from '@/lib/shared'
-import { getWorkout, workoutsFor } from '@/lib/shared'
+import { getWorkout, phaseLabel, workoutsFor } from '@/lib/shared'
+import { p90xPlanPhase } from '@/lib/nutrition'
 import { gearForWorkouts, hasTimeline } from '@/lib/workouts'
 import type { ProgramDay } from '@/lib/schedule'
 import { dayStatus, workoutState } from '@/lib/schedule'
@@ -229,14 +230,18 @@ export function TodayPage() {
     <Page
       title={isToday ? 'Today' : formatLong(date)}
       subtitle={
-        day?.kind === 'program' ? (
-          <>
-            Day {day.day} of 90 · Week {day.week} · Phase {day.phase}
-            {day.recovery ? ' · Recovery week' : ''}
-          </>
-        ) : isToday ? (
-          formatLong(date)
-        ) : undefined
+        day?.kind === 'program'
+          ? [
+              `Day ${day.day} of ${schedule.programDays}`,
+              `Week ${day.week}`,
+              phaseLabel(day.phase),
+              day.recovery ? 'Recovery week' : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')
+          : isToday
+            ? formatLong(date)
+            : undefined
       }
       actions={
         <>
@@ -306,7 +311,7 @@ export function TodayPage() {
           anchored to today, and keeping the card off browsed days leaves the
           reschedule controls clear of the fixed offline/update toast on mobile. */}
       {isToday && day !== undefined && day.kind === 'program' ? (
-        <NutritionCard schedulePhase={day.phase} />
+        <NutritionCard schedulePhase={p90xPlanPhase(schedule.program, day.phase)} />
       ) : null}
 
       {isToday && day?.kind === 'program' ? <WeekGear from={date} /> : null}

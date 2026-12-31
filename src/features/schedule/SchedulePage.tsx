@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Page } from '@/components/Page'
 import { formatLong, formatShort, todayISO } from '@/lib/shared'
-import { getWorkout } from '@/lib/shared'
+import { getTemplate, getWorkout, phaseLabel } from '@/lib/shared'
 import { groupByWeek, type ScheduleDay, type WeekSection } from '@/lib/schedule'
 import { dayStatus, type DayStatus, type SessionIndex } from '@/lib/schedule'
-import { useSchedule, useSessionIndex } from '@/state/selectors'
+import { useSchedule, useSessionIndex, useSettings } from '@/state/selectors'
 import { ProgramStatusBar } from './ProgramStatusBar'
 import { CELL_CLASSES, DAY_STATUS_LABELS, shortCode } from './scheduleUi'
 
@@ -66,7 +66,9 @@ function Week({
     <section ref={containsToday ? todayRef : undefined} aria-label={`Week ${section.week}`}>
       <header className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
         <span className="font-semibold">Week {section.week}</span>
-        <span className="text-zinc-500 dark:text-zinc-400">Phase {section.phase}</span>
+        {section.phase !== null ? (
+          <span className="text-zinc-500 dark:text-zinc-400">{phaseLabel(section.phase)}</span>
+        ) : null}
         {section.recovery ? (
           <span className="text-amber-700 dark:text-amber-400">Recovery</span>
         ) : null}
@@ -96,15 +98,24 @@ export function SchedulePage() {
   const today = todayISO()
   const todayRef = useRef<HTMLElement>(null)
   const hasSchedule = schedule !== null
+  const template = getTemplate(useSettings().program)
 
   useEffect(() => {
     todayRef.current?.scrollIntoView({ block: 'center' })
   }, [hasSchedule])
 
   if (schedule === null) {
+    const phases = Math.max(...template.map((d) => d.phase ?? 0))
     return (
-      <Page title="Schedule" subtitle="90 days, 3 phases">
-        <NoProgramCard hint="Set a start date to build the 13-week calendar — or import your existing data." />
+      <Page
+        title="Schedule"
+        subtitle={[`${template.length} days`, phases > 0 ? `${phases} phases` : null]
+          .filter(Boolean)
+          .join(', ')}
+      >
+        <NoProgramCard
+          hint={`Set a start date to build the ${Math.ceil(template.length / 7)}-week calendar — or import your existing data.`}
+        />
       </Page>
     )
   }

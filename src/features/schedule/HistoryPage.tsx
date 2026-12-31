@@ -57,7 +57,9 @@ export function HistoryPage() {
                   Not applied: {notApplied}
                 </p>
               ) : (
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{opEffect(op)}</p>
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                  {opEffect(op, schedule?.weeks ?? 0)}
+                </p>
               )}
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">

@@ -44,7 +44,7 @@ function NextUp() {
 }
 
 /**
- * E28 (US-144): once the last program day is reached, day 90 gets its moment —
+ * E28 (US-144): once the last program day is reached, it gets its moment —
  * and the path to the report + archive flow is one tap away.
  */
 function RoundCompleteCard() {
@@ -52,7 +52,7 @@ function RoundCompleteCard() {
   if (a === null || a.programDays === 0 || a.dayReached < a.programDays) return null
   return (
     <Card className="border-emerald-300 dark:border-emerald-700">
-      <h2 className="font-semibold">Round complete — 90 days in the books</h2>
+      <h2 className="font-semibold">Round complete — {a.programDays} days in the books</h2>
       <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
         Every program day has been reached. See how the round went, then archive it to start the
         next one with your history intact.

@@ -1,11 +1,11 @@
-import { compareISO, diffDays, formatLong, formatShort, todayISO } from '@/lib/shared'
+import { compareISO, diffDays, formatLong, formatShort, phaseLabel, todayISO } from '@/lib/shared'
 import type { Schedule } from '@/lib/schedule'
 import { useSchedule } from '@/state/selectors'
 import { Chip } from './Chip'
 
 /**
- * Program status header (US-023): where you are in the 90 days, plus the
- * workbook's two completion dates — planned (start + 90) vs projected
+ * Program status header (US-023): where you are in the program, plus the
+ * workbook's two completion dates — planned (start + program length) vs projected
  * (day after the last program day, pushed out by skips).
  */
 
@@ -27,7 +27,8 @@ export function ProgramStatusBar() {
   const beforeStart = compareISO(today, schedule.startDate) < 0
   const finished = compareISO(today, schedule.lastProgramDate) > 0
   const current = schedule.byDate.get(today)
-  const reached = beforeStart ? 0 : finished ? 90 : dayNumberAt(schedule, today)
+  const total = schedule.programDays
+  const reached = beforeStart ? 0 : finished ? total : dayNumberAt(schedule, today)
   const slip = diffDays(schedule.plannedCompletion, schedule.projectedCompletion)
 
   let headline: string
@@ -36,9 +37,9 @@ export function ProgramStatusBar() {
   } else if (finished) {
     headline = `Program complete — finished ${formatLong(schedule.lastProgramDate)}`
   } else if (current === undefined || current.kind === 'gap') {
-    headline = `Skipped day — back on it tomorrow (day ${reached} of 90 so far)`
+    headline = `Skipped day — back on it tomorrow (day ${reached} of ${total} so far)`
   } else {
-    headline = `Day ${current.day} of 90`
+    headline = `Day ${current.day} of ${total}`
   }
 
   return (
@@ -50,7 +51,7 @@ export function ProgramStatusBar() {
         <span className="font-semibold">{headline}</span>
         {current?.kind === 'program' ? (
           <span className="text-sm text-zinc-500 dark:text-zinc-400">
-            Week {current.week} · Phase {current.phase}
+            {[`Week ${current.week}`, phaseLabel(current.phase)].filter(Boolean).join(' · ')}
           </span>
         ) : null}
         {current?.kind === 'program' && current.recovery ? (
@@ -62,11 +63,11 @@ export function ProgramStatusBar() {
         role="progressbar"
         aria-valuenow={reached}
         aria-valuemin={0}
-        aria-valuemax={90}
-        aria-label={`Program progress: day ${reached} of 90`}
+        aria-valuemax={total}
+        aria-label={`Program progress: day ${reached} of ${total}`}
         className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
       >
-        <div className="h-full bg-red-600" style={{ width: `${(reached / 90) * 100}%` }} />
+        <div className="h-full bg-red-600" style={{ width: `${(reached / total) * 100}%` }} />
       </div>
 
       <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">

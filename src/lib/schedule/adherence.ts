@@ -21,8 +21,6 @@ import { dayStatus, type DayStatus, type SessionIndex } from '@/lib/schedule/sta
  *    bar is comparable; the current week simply fills in as days complete.
  */
 
-const PROGRAM_WEEKS = 13
-
 /** A program day is "rest" when every workout on it is a rest-style slot. */
 function isRestDay(day: ProgramDay): boolean {
   return day.workouts.every((k) => getWorkout(k).style === 'rest')
@@ -30,7 +28,7 @@ function isRestDay(day: ProgramDay): boolean {
 
 export interface WeekBar {
   week: number
-  phase: 1 | 2 | 3
+  phase: number | null
   recovery: boolean
   /** non-rest program days in the week (the bar denominator) */
   scheduled: number
@@ -42,7 +40,7 @@ export interface WeekBar {
 }
 
 export interface Adherence {
-  /** total program days on the schedule (90 for Classic/Lean) */
+  /** total program days on the schedule (the length of its template) */
   programDays: number
   /** latest program-day number on/before today (0 before the start) */
   dayReached: number
@@ -142,7 +140,7 @@ export function computeAdherence(
   const scheduled = done + missed + partial + pending
 
   const weeks: WeekBar[] = []
-  for (let week = 1; week <= PROGRAM_WEEKS; week += 1) {
+  for (let week = 1; week <= schedule.weeks; week += 1) {
     const days = programDaysList.filter((d) => d.week === week)
     if (days.length === 0) continue
     const nonRest = days.filter((d) => !isRestDay(d))

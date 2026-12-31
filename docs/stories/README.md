@@ -340,3 +340,10 @@ Post-v1.0.0. Full write-up: [`docs/epics/E40-ffmi-tdee-science.md`](../epics/E40
 - ✅ US-184 · Workout player switchable: voice entry, beeps & spoken cues (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E41-feature-switches.md`](../epics/E41-feature-switches.md).
+
+## E42 — Programs of any length
+
+- ✅ US-185 · Schedule length, weeks, phases and recovery come from the program template (M, P0)
+- ✅ US-186 · Screens show the program's own length and phases (S, P0)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E42-any-length-programs.md`](../epics/E42-any-length-programs.md).

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Card } from '@/components/Page'
 import { compareISO, formatLong, isISODate } from '@/lib/shared'
-import { getWorkout } from '@/lib/shared'
+import { getWorkout, phaseLabel } from '@/lib/shared'
 import type { ScheduleDay } from '@/lib/schedule'
 import { newSkipOp, newSwapOp, nextProgramDateAfter } from '@/lib/schedule'
 import { addScheduleOp, revertScheduleOp } from '@/state/actions'
@@ -152,8 +152,8 @@ export function RescheduleSection({ day }: { day: ScheduleDay }) {
                   there?.kind === 'program' &&
                   here.phase !== there.phase ? (
                     <p className="text-amber-700 dark:text-amber-400">
-                      Heads up: this swap crosses phases (Phase {here.phase} ↔ Phase {there.phase}
-                      ).
+                      Heads up: this swap crosses phases ({phaseLabel(here.phase)} ↔{' '}
+                      {phaseLabel(there.phase)}).
                     </p>
                   ) : null}
                 </>

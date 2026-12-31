@@ -34,7 +34,7 @@ function OrderList({
   onApplied: () => void
 }) {
   const [order, setOrder] = useState<number[]>(IDENTITY)
-  const visible = base.length // 7, or 6 in week 13
+  const visible = base.length // 7, or fewer in a short last week
   const dirty = order.some((v, i) => v !== i)
 
   const move = (pos: number, delta: -1 | 1) => {
@@ -156,7 +156,7 @@ export function WeeklyEditorPage() {
             }}
             className="rounded-lg border border-zinc-300 px-2 py-1.5 dark:border-zinc-700 dark:bg-zinc-900"
           >
-            {Array.from({ length: 13 }, (_, i) => i + 1).map((w) => (
+            {Array.from({ length: schedule.weeks }, (_, i) => i + 1).map((w) => (
               <option key={w} value={w}>
                 Week {w}
               </option>
@@ -164,8 +164,8 @@ export function WeeklyEditorPage() {
           </select>
         </label>
         <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-          The new order applies to weeks {fromWeek}–13. Shown in template order — skipped and
-          swapped days aren&apos;t reflected here.
+          The new order applies to weeks {fromWeek}–{schedule.weeks}. Shown in template order —
+          skipped and swapped days aren&apos;t reflected here.
         </p>
       </Card>
 
@@ -177,7 +177,9 @@ export function WeeklyEditorPage() {
           onApplied={() => setApplied(true)}
         />
         <p role="status" className="mt-2 text-sm text-emerald-700 dark:text-emerald-400">
-          {applied ? `Order applied — weeks ${fromWeek}–13 use the new pattern.` : ''}
+          {applied
+            ? `Order applied — weeks ${fromWeek}–${schedule.weeks} use the new pattern.`
+            : ''}
         </p>
       </Card>
     </Page>
