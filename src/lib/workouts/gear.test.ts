@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { workoutsFor } from '@/lib/shared'
+import { LIBRARY_SUITES, workoutsFor } from '@/lib/shared'
 import { findGear, gearFor, gearForWorkouts, gearLabel, GEAR_LABELS, type GearId } from './gear'
 
 const everyKey = [...new Set([...workoutsFor('p90x'), ...workoutsFor('gennext')].map((w) => w.key))]
@@ -33,6 +33,23 @@ describe('gearFor', () => {
 
   it('throws for an unknown workout key', () => {
     expect(() => gearFor('nope')).toThrow()
+  })
+})
+
+describe('library gear (E43)', () => {
+  it('comes from the program file, in display order and with a label', () => {
+    expect(findGear('bb-build-legs')).toEqual(['dumbbells', 'ez-bar', 'bench'])
+    for (const suite of LIBRARY_SUITES) {
+      for (const w of workoutsFor(suite)) {
+        for (const id of findGear(w.key) ?? [])
+          expect(GEAR_LABELS[id], `${w.key}:${id}`).toBeTruthy()
+      }
+    }
+  })
+
+  it('stays silent when the sources name no gear, and a rest day needs none', () => {
+    expect(findGear('x2-plyocide')).toBeNull()
+    expect(findGear('rest-day')).toEqual([])
   })
 })
 

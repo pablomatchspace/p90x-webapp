@@ -44,6 +44,10 @@ async function stubRecognition(page: Page) {
 
 /** Deliver one final transcript to the armed recognizer, then end the session. */
 async function speak(page: Page, transcript: string) {
+  // a tap while a voice cue is speaking arms the mic only once the cue has ended (E41)
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as StubWindow).__rec != null))
+    .toBe(true)
   await page.evaluate((text) => {
     const rec = (window as unknown as StubWindow).__rec
     if (rec === null || rec === undefined) throw new Error('no active recognition')

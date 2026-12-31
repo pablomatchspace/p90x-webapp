@@ -1,3 +1,5 @@
+import { getWorkout, hasWorkout } from '@/lib/shared'
+
 /**
  * Gear / equipment per workout (E37). Display-only authored data — no state,
  * no schema: the workbook has no equipment column, so this is hand-written
@@ -10,10 +12,14 @@
 /** Vocabulary order = display order (staples first). */
 export const GEAR_LABELS = {
   dumbbells: 'Dumbbells',
+  'ez-bar': 'EZ bar',
   'pull-up-bar': 'Pull-up bar',
   bench: 'Bench',
   bands: 'Resistance bands',
+  'resistance-loops': 'Resistance loops',
   'push-up-stands': 'Push-up stands',
+  'stability-ball': 'Stability ball',
+  'medicine-ball': 'Medicine ball',
   chair: 'Chair or stool',
   mat: 'Mat',
   'yoga-blocks': 'Yoga blocks',
@@ -39,6 +45,7 @@ const WORKOUT_GEAR: Record<string, GearId[]> = {
   'cardio-x': ['chair', 'mat'],
   'x-stretch': ['mat'],
   rest: [],
+  'rest-day': [],
   // Generation Next (docs/requirements/gennext-workouts.md)
   'gn-push-strength': ['dumbbells', 'bench'],
   'gn-pull-strength': ['dumbbells', 'pull-up-bar', 'bench'],
@@ -68,9 +75,14 @@ const SORTED_GEAR: Record<string, GearId[]> = Object.fromEntries(
   Object.entries(WORKOUT_GEAR).map(([key, gear]) => [key, [...gear].sort(byOrder)]),
 )
 
-/** Gear for one workout, in display order; null for a key with no entry. */
+/**
+ * Gear for one workout, in display order; null when unknown. Library programs
+ * (E43) carry theirs in the program file.
+ */
 export function findGear(workoutKey: string): GearId[] | null {
-  return Object.hasOwn(SORTED_GEAR, workoutKey) ? SORTED_GEAR[workoutKey] : null
+  if (Object.hasOwn(SORTED_GEAR, workoutKey)) return SORTED_GEAR[workoutKey]
+  const gear = hasWorkout(workoutKey) ? getWorkout(workoutKey).gear : undefined
+  return gear === undefined ? null : [...(gear as GearId[])].sort(byOrder)
 }
 
 /** Like `findGear`, but throws — the test suite uses it to require an entry per workout. */

@@ -1,11 +1,13 @@
 import catalogJson from '@/data/catalog.json'
 import gennextJson from '@/data/gennext.json'
 import templatesJson from '@/data/templates.json'
+import { isLibrarySuite, LIBRARY, type Effort, type LibrarySuite } from './programLibrary'
 
 /**
  * Static program assets generated from the P90Xcel workbook by
- * tools/gen_catalog.py, plus Generation Next by tools/gen_gennext.py (E33)
- * (structure only — no personal data). See PRD §8.
+ * tools/gen_catalog.py, plus Generation Next by tools/gen_gennext.py (E33) and
+ * the BODi library (E43, ./programLibrary) (structure only — no personal data).
+ * See PRD §8.
  */
 
 /** `mod`: Generation Next bodyweight move done with the video's modification (E36) */
@@ -19,15 +21,19 @@ export interface RoundLabels {
 export interface CatalogExercise {
   id: string
   name: string
-  /** entry rows per session: 1, 2 or 4 (Strip-Set Curls); Generation Next 3 or 5 */
+  /** entry rows per session: 1, 2 or 4 (Strip-Set Curls); Generation Next 3 or 5; library 1–10 */
   rounds: number
   /** meaning of the second value per round; absent = single count */
   secondary?: SecondaryKind
   /** how the workbook aggregates rounds into the score */
   agg: 'avg' | 'sum'
   labels: RoundLabels[]
-  /** E33: Generation Next Dumbbell Tracker grouping */
-  block?: 'Block 1' | 'Block 2' | 'Finisher'
+  /** heading the rows are grouped under: Dumbbell Tracker block (E33) or library block (E43) */
+  block?: string
+  /** E43: target reps per round, from the program's own sheet */
+  targets?: number[]
+  /** E43: false = never apply the two-round drop penalty (D11) */
+  penalty?: false
 }
 
 /** `bonus`: an optional Generation Next add-on — done/not done, never scheduled (E33) */
@@ -44,6 +50,14 @@ export interface WorkoutDef {
   exercises?: CatalogExercise[]
   /** E36: focus-mode play order as [exercise id, 0-based round], one card each (Generation Next videos) */
   focusOrder?: [string, number][]
+  /** E43 library programs: body part or theme; the Workouts list and progress charts group by it */
+  group?: string
+  minutes?: number
+  effort?: Effort
+  /** absent = the program's sources name no gear */
+  gear?: string[]
+  /** E43: set on a progress track that spans several workouts (see progressTracksFor) */
+  members?: string[]
 }
 
 export interface TemplateDay {
@@ -60,7 +74,9 @@ export interface TemplateDay {
  * Persisted as `settings.program` / `archivedRounds[].program`.
  */
 export type ProgramRef =
-  { suite: 'p90x'; variant: 'classic' | 'lean' } | { suite: 'gennext'; variant: 'standard' }
+  | { suite: 'p90x'; variant: 'classic' | 'lean' }
+  | { suite: 'gennext'; variant: 'standard' }
+  | { suite: LibrarySuite; variant: 'standard' }
 export type ProgramSuite = ProgramRef['suite']
 export type ProgramVariant = ProgramRef['variant']
 
@@ -74,8 +90,14 @@ const VARIANT_LABELS: Record<ProgramVariant, string> = {
   standard: 'Generation Next',
 }
 
-/** Every catalog workout of every suite — keys are unique (Generation Next keys are `gn-*`). */
-export const workouts: WorkoutDef[] = [...catalog.workouts, ...gennext.workouts]
+/** Every catalog workout of every suite — keys are unique (`gn-*`, `l4-*`…; the library shares one rest day). */
+export const workouts: WorkoutDef[] = [
+  ...new Set([
+    ...catalog.workouts,
+    ...gennext.workouts,
+    ...Object.values(LIBRARY).flatMap((p) => p.workouts),
+  ]),
+]
 
 const byKey = new Map(workouts.map((w) => [w.key, w]))
 
@@ -90,21 +112,26 @@ export function hasWorkout(key: string): boolean {
 }
 
 export function getTemplate(program: ProgramRef): TemplateDay[] {
-  return program.suite === 'p90x' ? templates[program.variant] : gennext.template
+  if (program.suite === 'p90x') return templates[program.variant]
+  return program.suite === 'gennext' ? gennext.template : LIBRARY[program.suite].template
 }
 
-/** "Phase 2", or null for a program without phases (E42). */
-export function phaseLabel(phase: number | null): string | null {
-  return phase === null ? null : `Phase ${phase}`
+/** "Phase 2", a library program's own phase name ("Shred It"), or null without phases (E42/E43). */
+export function phaseLabel(program: ProgramRef, phase: number | null): string | null {
+  if (phase === null) return null
+  return isLibrarySuite(program.suite) ? LIBRARY[program.suite].phases[phase - 1] : `Phase ${phase}`
 }
 
 export function programLabel(program: ProgramRef): string {
-  return VARIANT_LABELS[program.variant]
+  return isLibrarySuite(program.suite)
+    ? LIBRARY[program.suite].label
+    : VARIANT_LABELS[program.variant]
 }
 
 /** The catalog workouts belonging to one suite. */
 export function workoutsFor(suite: ProgramSuite): WorkoutDef[] {
-  return suite === 'p90x' ? catalog.workouts : gennext.workouts
+  if (suite === 'p90x') return catalog.workouts
+  return suite === 'gennext' ? gennext.workouts : LIBRARY[suite].workouts
 }
 
 /** A workout key of this suite — guards routes against other-suite deep links. */
@@ -115,4 +142,37 @@ export function hasWorkoutIn(suite: ProgramSuite, key: string): boolean {
 /** Strength + ARX workouts of a suite — the ones with per-exercise logging. */
 export function loggableWorkoutsFor(suite: ProgramSuite): WorkoutDef[] {
   return workoutsFor(suite).filter((w) => w.style === 'strength' || w.style === 'arx')
+}
+
+/**
+ * What strength progress is charted by (E43): the workout itself, or — in a
+ * rolling library program, where a video rarely comes back — every workout of
+ * one group ("Legs"), with the group's exercises merged by id.
+ */
+export function progressTracksFor(suite: ProgramSuite): WorkoutDef[] {
+  const loggable = loggableWorkoutsFor(suite)
+  if (!isRolling(suite)) return loggable
+  const groups = new Map<string, WorkoutDef[]>()
+  for (const w of loggable) {
+    const name = w.group ?? w.name
+    groups.set(name, [...(groups.get(name) ?? []), w])
+  }
+  return [...groups].map(([name, members]) => ({
+    key: `${suite}:${name}`,
+    name,
+    style: 'strength',
+    exercises: [
+      ...new Map(members.flatMap((w) => w.exercises ?? []).map((e) => [e.id, e])).values(),
+    ],
+    members: members.map((w) => w.key),
+  }))
+}
+
+/** The workouts "last time" is looked up in: this one, or all of a rolling program (E43). */
+export function historyKeysFor(suite: ProgramSuite, workoutKey: string): string[] {
+  return isRolling(suite) ? loggableWorkoutsFor(suite).map((w) => w.key) : [workoutKey]
+}
+
+function isRolling(suite: ProgramSuite): boolean {
+  return isLibrarySuite(suite) && LIBRARY[suite].rolling
 }

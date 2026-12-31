@@ -4,10 +4,10 @@ import { Card, Page } from '@/components/Page'
 import { LineChart, type ChartSeries } from '@/components/LineChart'
 import { movingAverage } from '@/lib/shared'
 import { formatShort } from '@/lib/shared'
-import { loggableWorkoutsFor } from '@/lib/shared'
-import { workoutProgression, workoutTotalTrend } from '@/lib/workouts'
+import { progressTracksFor } from '@/lib/shared'
+import { sessionsByDay, workoutProgression, workoutTotalTrend } from '@/lib/workouts'
 import { formatScore } from '@/lib/workouts'
-import { useSchedule, useScoringSettings, useSettings, useWorkoutSessions } from '@/state/selectors'
+import { useSchedule, useScoringSettings, useSettings, useWorkoutLogs } from '@/state/selectors'
 
 /**
  * Strength progression charts (US-063, upgraded in E21): per-exercise net-score
@@ -38,14 +38,18 @@ const PALETTE = [
 
 export function StrengthProgressPage() {
   const suite = useSettings().program.suite
-  const LOGGABLE = useMemo(() => loggableWorkoutsFor(suite), [suite])
+  const LOGGABLE = useMemo(() => progressTracksFor(suite), [suite])
   const schedule = useSchedule()
   const scoring = useScoringSettings()
   const [workoutKey, setWorkoutKey] = useState(LOGGABLE[0]?.key ?? '')
   const [hidden, setHidden] = useState<Set<string>>(() => new Set())
 
   const workout = LOGGABLE.find((w) => w.key === workoutKey) ?? LOGGABLE[0]
-  const sessions = useWorkoutSessions(workout.key)
+  const logs = useWorkoutLogs()
+  const sessions = useMemo(
+    () => sessionsByDay(logs, workout.members ?? [workout.key]),
+    [logs, workout],
+  )
 
   const progression = useMemo(
     () => (schedule === null ? null : workoutProgression(schedule, workout, sessions, scoring)),
@@ -120,6 +124,8 @@ export function StrengthProgressPage() {
         ]
       : []),
   ]
+  // E43: workouts of one group differ in length, so a session is their average
+  const averaged = workout.members !== undefined
   const hasTotals = totalPoints.some((p) => p.y !== null)
 
   return (
@@ -192,9 +198,10 @@ export function StrengthProgressPage() {
 
       {hasTotals ? (
         <Card>
-          <h2 className="font-semibold">Session total</h2>
+          <h2 className="font-semibold">{averaged ? 'Session average' : 'Session total'}</h2>
           <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-            Whole-workout net score per session, with a 3-session trend
+            {averaged ? 'Average net score per exercise' : 'Whole-workout net score'} per session,
+            with a 3-session trend
           </p>
           <div className="mt-3">
             <LineChart
@@ -204,7 +211,7 @@ export function StrengthProgressPage() {
               xLabel={occLabel}
               showDots
               includeZero
-              ariaLabel={`${workout.name} session total net score`}
+              ariaLabel={`${workout.name} ${averaged ? 'session average' : 'session total'} net score`}
             />
           </div>
         </Card>

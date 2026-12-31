@@ -13,6 +13,7 @@ import type { ExerciseEntry, ExerciseRound, ScoringSettings, Session } from '@/l
  * Score = AVERAGE (agg 'avg') or SUM (agg 'sum') over the rounds with data.
  * Penalty exists only for the classic two-round 'avg' rows: 0 when round 2
  * holds up, else (adj₁ − adj₂)/penaltyDivisor while penaltyOn (SETUP!C44/C45).
+ * Library exercises opt out (D11): their later sets are often planned lighter.
  *
  * B3 canonical rule (PRD §6.4): the workbook is inconsistent — week-1 penalty
  * columns compare raw main+assisted, later weeks main only. Here the penalty
@@ -76,7 +77,7 @@ export function scoreExercise(
 
   let penalty = 0
   let drop: boolean | null = null
-  if (exercise.agg === 'avg' && exercise.rounds === 2) {
+  if (exercise.agg === 'avg' && exercise.rounds === 2 && exercise.penalty !== false) {
     const [a1, a2] = adjusted
     if (a1 !== null && a1 !== undefined && a2 !== null && a2 !== undefined) {
       drop = a2 < a1

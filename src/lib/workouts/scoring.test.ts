@@ -221,3 +221,30 @@ describe('D9 — Generation Next reuses the Classic engine (E33 U162)', () => {
     expect(scoreExercise({ rounds }, pushUp, scoring).score).toBeCloseTo(26 / 3)
   })
 })
+
+describe('library exercises (E43, D11)', () => {
+  it('never penalize a planned lower-rep second set', () => {
+    const row = {
+      id: 'row',
+      name: 'Row',
+      rounds: 2,
+      secondary: 'weight' as const,
+      agg: 'avg' as const,
+      labels: [],
+      penalty: false as const,
+    }
+    const entry = {
+      rounds: [
+        { reps: 15, assist: 20 },
+        { reps: 8, assist: 30 },
+      ],
+    }
+    const scoring = { penaltyDivisor: 2, penaltyOn: true, chairFactor: 2, rwDivisor: 10 }
+    expect(scoreExercise(entry, row, scoring)).toEqual({
+      score: 27,
+      penalty: 0,
+      net: 27,
+      drop: null,
+    })
+  })
+})

@@ -116,12 +116,17 @@ export interface NutritionTargets {
   grams: MacroGrams
 }
 
+/** Whether the P90X nutrition booklet applies to this program. */
+export function hasP90xPlan(program: ProgramRef): boolean {
+  return program.suite === 'p90x' || program.suite === 'gennext'
+}
+
 /**
  * E42: the booklet's three macro phases were written for P90X's 13 weeks and are
  * kept for Generation Next; null = this program has no P90X plan to follow.
  */
 export function p90xPlanPhase(program: ProgramRef, phase: number | null): NutritionPhase | null {
-  if (program.suite !== 'p90x' && program.suite !== 'gennext') return null
+  if (!hasP90xPlan(program)) return null
   return phase === 1 || phase === 2 || phase === 3 ? phase : null
 }
 

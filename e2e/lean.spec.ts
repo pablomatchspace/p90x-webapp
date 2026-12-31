@@ -16,7 +16,7 @@ async function openSettings(page: Page) {
 test('Lean is chosen at start and then locked for the round', async ({ page }) => {
   await page.goto('#/start')
   await page.getByRole('radio', { name: /Lean/ }).click()
-  await expect(page.getByRole('radio', { name: /Lean/ })).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByRole('radio', { name: /Lean/ })).toBeChecked()
   await expect(page.getByText(/Day 1: Core Synergistics/)).toBeVisible()
   await page.getByRole('button', { name: 'Start program' }).click()
   await expect(page).toHaveURL(/#\/today/)

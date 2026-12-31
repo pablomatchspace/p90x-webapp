@@ -82,6 +82,8 @@ src/state/      store.ts (Zustand+Immer + lifecycle events), actions/* per-conte
 src/features/   screens by area: start, today, schedule, workouts, body, dashboard, more
 src/components/ Layout, Page, NoProgramCard, ErrorBoundary, SystemBanners, LineChart, UpdateToast (+ swBridge)
 src/data/       templates.json + catalog.json — generated from the workbook by tools/, never hand-edited
+                programs/<id>.json — BODi library (E43), authored from docs/requirements/programs/<id>.md
+                and checked by programLibrary.test.ts; ids and move names are in user data, never rename them
 e2e/            Playwright specs (per-feature + journeys.spec.ts)
 tools/          convert_xlsm.py (workbook→JSON) and program/catalog generators
 worker/         optional self-hosted sync Worker — plain JS, no imports (paste-able

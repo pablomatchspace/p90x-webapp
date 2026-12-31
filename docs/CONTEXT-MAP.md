@@ -59,7 +59,7 @@ dependencies and no side effects.
 ## Notes on placement
 
 - E33 adds a second program suite: `programData` registers Classic/Lean
-  (`templates.json` + `catalog.json`) and Generation Next (`gennext.json`)
+  (`templates.json` + `catalog.json`), Generation Next (`gennext.json`) and the BODi library (`programs/*.json`, E43)
   behind one `ProgramRef`-keyed API; contexts never branch on the suite
   except through `programData` helpers.
 - `programData` sits in `shared`, not `schedule` or `workouts`: the

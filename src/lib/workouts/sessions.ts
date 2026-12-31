@@ -11,6 +11,26 @@ import { getWorkout } from '@/lib/shared'
 
 export type WorkoutLogs = AppState['workoutLogs']
 
+/**
+ * Sessions of the given workouts keyed by program day. Two of them on one day
+ * are merged into one read-only view of their entries (E43).
+ */
+export function sessionsByDay(logs: WorkoutLogs, keys: readonly string[]): Map<string, Session> {
+  const byDay = new Map<string, Session>()
+  for (const key of keys) {
+    for (const session of logs[key]?.sessions ?? []) {
+      const other = byDay.get(session.programDayId)
+      byDay.set(
+        session.programDayId,
+        other === undefined
+          ? session
+          : { ...other, entries: { ...other.entries, ...session.entries } },
+      )
+    }
+  }
+  return byDay
+}
+
 /** One session per (workout, program day) — repeat calls return the existing one. */
 export function upsertSession(
   logs: WorkoutLogs,

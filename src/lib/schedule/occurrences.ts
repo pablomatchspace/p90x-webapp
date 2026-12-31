@@ -5,12 +5,16 @@ import type { ProgramDay, Schedule } from './materialize'
  * Where a workout shows up on the materialized calendar. The log screens are
  * organized around these occurrences: sessions are keyed by programDayId, so
  * they travel with reschedules and the week-column dates always come from the
- * live schedule (US-041).
+ * live schedule (US-041). Several keys give the days of any of them (E43).
  */
-export function workoutOccurrences(schedule: Schedule, workoutKey: string): ProgramDay[] {
+export function workoutOccurrences(
+  schedule: Schedule,
+  workoutKey: string | readonly string[],
+): ProgramDay[] {
+  const keys = new Set([workoutKey].flat())
   const out: ProgramDay[] = []
   for (const day of schedule.days) {
-    if (day.kind === 'program' && day.workouts.includes(workoutKey)) out.push(day)
+    if (day.kind === 'program' && day.workouts.some((k) => keys.has(k))) out.push(day)
   }
   return out
 }

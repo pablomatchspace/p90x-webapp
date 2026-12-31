@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { FEATURE_KEYS } from './features'
 import { isHttpUrl } from './links'
+import { LIBRARY_SUITES } from './programLibrary'
 import { bodyFractionSchema, kgSchema, metersSchema } from './units'
 
 /**
@@ -8,7 +9,7 @@ import { bodyFractionSchema, kgSchema, metersSchema } from './units'
  * (scores, penalties, BMI, adherence…) is recomputed by pure functions, mirroring
  * the Excel design where formulas derive everything from entered cells (PRD §8).
  */
-export const SCHEMA_VERSION = 15
+export const SCHEMA_VERSION = 16
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD')
 
@@ -43,6 +44,7 @@ export const workoutLinkSchema = z.object({
 export const programRefSchema = z.union([
   z.object({ suite: z.literal('p90x'), variant: z.enum(['classic', 'lean']) }),
   z.object({ suite: z.literal('gennext'), variant: z.literal('standard') }),
+  z.object({ suite: z.enum(LIBRARY_SUITES), variant: z.literal('standard') }),
 ])
 
 export const settingsSchema = z.object({
@@ -106,7 +108,7 @@ export const scheduleOpSchema = z.discriminatedUnion('kind', [
   z.object({
     ...opBase,
     kind: z.literal('remap'),
-    fromWeek: z.number().int().min(1).max(13),
+    fromWeek: z.number().int().min(1).max(53),
     /** permutation of slot indices 0..6 within each remaining program week */
     order: z.array(z.number().int().min(0).max(6)).length(7),
   }),
@@ -120,8 +122,8 @@ const exerciseRoundSchema = z.object({
 })
 
 export const exerciseEntrySchema = z.object({
-  /** one entry per catalog round: 1, 2, or 4 (Strip-Set Curls) */
-  rounds: z.array(exerciseRoundSchema).min(1).max(5),
+  /** one entry per catalog round: 1, 2 or 4 (Strip-Set Curls), up to 10 sets in the library (E43) */
+  rounds: z.array(exerciseRoundSchema).min(1).max(10),
 })
 
 export const sessionSchema = z.object({

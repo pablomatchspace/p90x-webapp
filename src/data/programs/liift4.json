@@ -1,0 +1,814 @@
+{
+  "id": "liift4",
+  "label": "LIIFT4",
+  "trainer": "Joel Freeman",
+  "hint": "Lifting plus short HIIT, four days a week.",
+  "rolling": true,
+  "phases": ["Build It", "Shred It"],
+  "workouts": [
+    {
+      "key": "l4-w1d1",
+      "name": "W1D1 Chest/Triceps: 50/50",
+      "group": "Chest/Triceps",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Skull Crusher"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Fly", "Triceps Press"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Rotating Chest Press", "Triceps Push-Up|reps"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w1d2",
+      "name": "W1D2 Back/Biceps: Circuit",
+      "group": "Back/Biceps",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Wide Row", "Wide Curl", "Traditional Row", "Hammer Curl"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Pullover", "Top Curl", "Reverse Fly", "Bottom Curl"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Full Curl"] }
+      ]
+    },
+    {
+      "key": "l4-w1d3",
+      "name": "W1D3 Shoulders: Intervals",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Shoulder Press", "Upright Row"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front Raise", "Lateral Raise"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Y Raise", "Shoulder Fly"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w1d4",
+      "name": "W1D4 Legs: 50/50",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front-Loaded Squat", "Deadlift"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Goblet Sumo", "Reverse Alternate Lunge"]
+        },
+        { "name": "Block 3", "rounds": 3, "reps": [10, 10, 10], "moves": ["Bridge", "Calf Raise"] }
+      ]
+    },
+    {
+      "key": "l4-w2d1",
+      "name": "W2D1 Chest/Triceps: Circuit",
+      "group": "Chest/Triceps",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Decline Press", "Skull Crusher", "Rotating Chest Press", "Single Side Crusher"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Triceps Press", "Chest Fly", "Triceps Kickback"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Flutter Kick"] }
+      ]
+    },
+    {
+      "key": "l4-w2d2",
+      "name": "W2D2 Back/Biceps: 50/50",
+      "group": "Back/Biceps",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Traditional Row", "Reverse Fly"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Wide Row", "Hammer Curl"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Full Curl", "Wide Curl"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w2d3",
+      "name": "W2D3 Shoulders: Intervals",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Lateral Raise", "Shoulder Press"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front Raise", "Shoulder Fly"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Y Raise", "Upright Row"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w2d4",
+      "name": "W2D4 Legs: HIIT",
+      "group": "HIIT",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "hiit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "l4-w3d1",
+      "name": "W3D1 Chest/Triceps: 50/50",
+      "group": "Chest/Triceps",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Chest Fly"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Rotating Chest Press", "Triceps Kickback"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Skull Crusher", "Triceps Push-Up|reps"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
+      ]
+    },
+    {
+      "key": "l4-w3d2",
+      "name": "W3D2 Back/Biceps: Circuit",
+      "group": "Back/Biceps",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Pullover", "Top Curl", "Reverse Fly", "Bottom Curl"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Wide Row", "Wide Curl", "Traditional Row", "Hammer Curl"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Full Curl"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Crunch"] }
+      ]
+    },
+    {
+      "key": "l4-w3d3",
+      "name": "W3D3 Shoulders: Intervals",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front Raise", "Upright Row"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Lateral Raise", "Shoulder Press"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Shoulder Fly", "Swimmers"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Side Crunch"] }
+      ]
+    },
+    {
+      "key": "l4-w3d4",
+      "name": "W3D4 Legs: 50/50",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 42,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Goblet Sumo", "Bridge"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front-Loaded Squat", "Calf Raise"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Alternate Side Lunge", "Deadlift"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w4d1",
+      "name": "W4D1 Chest/Triceps: Circuit",
+      "group": "Chest/Triceps",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Triceps Press", "Chest Fly", "Triceps Kickback"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Decline Press", "Skull Crusher", "Rotating Chest Press", "Single Side Crusher"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w4d2",
+      "name": "W4D2 Back/Biceps: 50/50",
+      "group": "Back/Biceps",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Wide Row", "Wide Curl"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Reverse Fly", "Full Curl"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Traditional Row", "Hammer Curl"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w4d3",
+      "name": "W4D3 Shoulders: Intervals",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Lateral Raise", "Front Raise"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Shoulder Press", "Shoulder Fly"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Upright Row", "Swimmers"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w4d4",
+      "name": "W4D4 Legs: HIIT",
+      "group": "HIIT",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "hiit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "l4-w5d1",
+      "name": "W5D1 Chest/Triceps: 50/50",
+      "group": "Chest/Triceps",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Fly", "Triceps Press"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Rotating Chest Press", "Skull Crusher"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Triceps Kickback"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Toe Reach"] }
+      ]
+    },
+    {
+      "key": "l4-w5d2",
+      "name": "W5D2 Back/Biceps: Circuit",
+      "group": "Back/Biceps",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Traditional Row", "Bottom Curl", "Reverse Fly", "Top Curl"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Pullover", "Hammer Curl", "Wide Row", "Wide Curl"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Full Curl"] }
+      ]
+    },
+    {
+      "key": "l4-w5d3",
+      "name": "W5D3 Shoulders: Intervals",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 30,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Upright Row", "Shoulder Press"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front Raise", "Lateral Raise"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Shoulder Fly", "Y Raise"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Driver"] }
+      ]
+    },
+    {
+      "key": "l4-w5d4",
+      "name": "W5D4 Legs: 50/50",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 42,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front-Loaded Squat", "Calf Raise"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Goblet Sumo", "Reverse Alternate Lunge"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Deadlift", "Alternate Side Lunge"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
+      ]
+    },
+    {
+      "key": "l4-w6d1",
+      "name": "W6D1 Chest/Triceps: Circuit",
+      "group": "Chest/Triceps",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Rotating Chest Press", "Skull Crusher", "Chest Fly", "Single Side Crusher"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Triceps Press", "Decline Press", "Triceps Kickback"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Flutter Kick"] }
+      ]
+    },
+    {
+      "key": "l4-w6d2",
+      "name": "W6D2 Back/Biceps: 50/50",
+      "group": "Back/Biceps",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Traditional Row", "Hammer Curl"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Reverse Fly", "Full Curl"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Pullover", "Wide Curl"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Toe Reach"] }
+      ]
+    },
+    {
+      "key": "l4-w6d3",
+      "name": "W6D3 Shoulders: Intervals",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Shoulder Press", "Upright Row"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front Raise", "Lateral Raise"]
+        },
+        { "name": "Block 3", "rounds": 3, "reps": [10, 10, 10], "moves": ["Y Raise", "Swimmers"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
+      ]
+    },
+    {
+      "key": "l4-w6d4",
+      "name": "W6D4 Legs: HIIT",
+      "group": "HIIT",
+      "style": "completion",
+      "minutes": 30,
+      "effort": "hiit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "l4-w7d1",
+      "name": "W7D1 Chest/Back: Circuit",
+      "group": "Chest/Back",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Chest Fly", "Traditional Row", "Reverse Fly"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Rotating Chest Press", "Decline Press", "Pullover", "Wide Row"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Toe Reach"] }
+      ]
+    },
+    {
+      "key": "l4-w7d2",
+      "name": "W7D2 Legs: 50/50",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front-Loaded Squat", "Deadlift", "Calf Raise"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Alternate Side Lunge", "Pulsing Squat", "Bridge"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Goblet Sumo", "Reverse Lunge"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w7d3",
+      "name": "W7D3 Shoulders/Arms: Circuit",
+      "group": "Shoulders/Arms",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front Raise", "Wide Curl", "Lateral Raise", "Triceps Kickback"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Shoulder Press", "Hammer Curl", "Upright Row", "Skull Crusher"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Swimmers", "Full Curl"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Driver", "Dumbbell Flutter Kick"] }
+      ]
+    },
+    {
+      "key": "l4-w7d4",
+      "name": "W7D4 Full Body: HIIT",
+      "group": "HIIT",
+      "style": "completion",
+      "minutes": 37,
+      "effort": "hiit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "l4-w8d1",
+      "name": "W8D1 Chest/Back: Circuit",
+      "group": "Chest/Back",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Rotating Chest Press", "Decline Press", "Pullover", "Wide Row"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Chest Press", "Chest Fly", "Traditional Row", "Reverse Fly"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Prayer Crunch"] }
+      ]
+    },
+    {
+      "key": "l4-w8d2",
+      "name": "W8D2 Legs: 50/50",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 41,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Alternate Side Lunge", "Pulsing Squat", "Bridge"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front-Loaded Squat", "Deadlift", "Calf Raise"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Goblet Sumo", "Reverse Lunge"]
+        }
+      ]
+    },
+    {
+      "key": "l4-w8d3",
+      "name": "W8D3 Shoulders/Arms: Circuit",
+      "group": "Shoulders/Arms",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Shoulder Press", "Hammer Curl", "Upright Row", "Skull Crusher"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Front Raise", "Wide Curl", "Lateral Raise", "Triceps Kickback"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Swimmers", "Full Curl"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
+      ]
+    },
+    {
+      "key": "l4-w8d4",
+      "name": "W8D4 Full Body: HIIT",
+      "group": "HIIT",
+      "style": "completion",
+      "minutes": 32,
+      "effort": "hiit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "l4-roll-recover",
+      "name": "LIIFT4 Roll & Recover",
+      "group": "Mobility",
+      "style": "bonus",
+      "minutes": 10,
+      "effort": "mobility",
+      "gear": ["foam-roller"]
+    },
+    {
+      "key": "l4-stretch",
+      "name": "LIIFT4 Stretch",
+      "group": "Mobility",
+      "style": "bonus",
+      "minutes": 10,
+      "effort": "mobility"
+    }
+  ],
+  "weeks": [
+    { "phase": 1, "days": ["l4-w1d1", "l4-w1d2", "rest", "l4-w1d3", "l4-w1d4", "rest", "rest"] },
+    { "phase": 1, "days": ["l4-w2d1", "l4-w2d2", "rest", "l4-w2d3", "l4-w2d4", "rest", "rest"] },
+    { "phase": 1, "days": ["l4-w3d1", "l4-w3d2", "rest", "l4-w3d3", "l4-w3d4", "rest", "rest"] },
+    { "phase": 1, "days": ["l4-w4d1", "l4-w4d2", "rest", "l4-w4d3", "l4-w4d4", "rest", "rest"] },
+    { "phase": 1, "days": ["l4-w5d1", "l4-w5d2", "rest", "l4-w5d3", "l4-w5d4", "rest", "rest"] },
+    { "phase": 1, "days": ["l4-w6d1", "l4-w6d2", "rest", "l4-w6d3", "l4-w6d4", "rest", "rest"] },
+    { "phase": 2, "days": ["l4-w7d1", "l4-w7d2", "rest", "l4-w7d3", "l4-w7d4", "rest", "rest"] },
+    { "phase": 2, "days": ["l4-w8d1", "l4-w8d2", "rest", "l4-w8d3", "l4-w8d4", "rest", "rest"] }
+  ]
+}

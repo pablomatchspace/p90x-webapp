@@ -1,0 +1,458 @@
+{
+  "id": "p90x3",
+  "label": "P90X3",
+  "trainer": "Tony Horton",
+  "hint": "Thirty-minute workouts for 90 days, in three blocks.",
+  "rolling": false,
+  "phases": ["Block 1", "Block 2", "Block 3"],
+  "workouts": [
+    {
+      "key": "x3-total-synergistics",
+      "name": "Total Synergistics",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "moves": [
+            "Push-Up Side Arm Balance|reps",
+            "Crescent Chair|reps",
+            "Pull Knee Pull|reps",
+            "Flip Flop Crunch|reps",
+            "Crawly Plyo Push-Up|reps",
+            "Weighted Relevé-Plié",
+            "Chin-Up Circle Crunch|reps"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 1,
+          "reps": [10],
+          "moves": ["Boat Plow|reps", "Balance Arch Press", "3 Hop Press"]
+        },
+        { "name": "Block 3", "rounds": 1, "moves": ["Glamour Hammer", "Branon Boat|reps"] },
+        { "name": "Block 4", "rounds": 1, "reps": [4], "moves": ["Flying Warrior"] },
+        {
+          "name": "Block 5",
+          "rounds": 1,
+          "moves": ["Squat Rocker", "Side Rise Punch", "Warrior Squat Moon|reps"]
+        }
+      ]
+    },
+    {
+      "key": "x3-agility-x",
+      "name": "Agility X",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "hiit"
+    },
+    {
+      "key": "x3-yoga",
+      "name": "X3 Yoga",
+      "group": "Yoga",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "yoga"
+    },
+    {
+      "key": "x3-the-challenge",
+      "name": "The Challenge",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "strength",
+      "gear": ["pull-up-bar"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Wide Pull-Up|reps", "Standard Push-Up|reps"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Chin-Up|reps", "Military Push-Up|reps"] },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["Close Grip Pull-Up|reps", "Wide Push-Up|reps"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 1,
+          "moves": ["Vaulter Pull-Up|reps", "Staggered Push-Up|reps"]
+        }
+      ]
+    },
+    {
+      "key": "x3-cvx",
+      "name": "CVX",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "cardio"
+    },
+    {
+      "key": "x3-the-warrior",
+      "name": "The Warrior",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 34,
+      "effort": "hiit"
+    },
+    {
+      "key": "x3-dynamix",
+      "name": "Dynamix",
+      "group": "Mobility",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "mobility"
+    },
+    {
+      "key": "x3-isometrix",
+      "name": "Isometrix",
+      "group": "Total Body",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "strength"
+    },
+    {
+      "key": "x3-accelerator",
+      "name": "Accelerator",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 32,
+      "effort": "hiit"
+    },
+    {
+      "key": "x3-pilates-x",
+      "name": "Pilates X",
+      "group": "Mobility",
+      "style": "completion",
+      "minutes": 32,
+      "effort": "mobility"
+    },
+    {
+      "key": "x3-eccentric-upper",
+      "name": "Eccentric Upper",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "reps": [10],
+          "moves": [
+            "Standard Push-Up|reps",
+            "Standard Pull-Up|reps",
+            "Military Press",
+            "Military Push-Up|reps",
+            "Chin-Up|reps",
+            "Deep Swimmer's Press",
+            "Fly Push-Up|reps",
+            "V Pull-Up|reps",
+            "Upright Hammer Pull"
+          ]
+        },
+        { "name": "Block 2", "rounds": 1, "reps": [5], "moves": ["Staggered Push-Up|reps"] },
+        { "name": "Block 3", "rounds": 1, "reps": [10], "moves": ["Rocket Launcher Row"] },
+        { "name": "Block 4", "rounds": 1, "reps": [12], "moves": ["Lateral/Anterior Raise"] },
+        { "name": "Block 5", "rounds": 1, "reps": [10], "moves": ["Plyo Push-Up|reps"] },
+        { "name": "Block 6", "rounds": 1, "reps": [5], "moves": ["Vaulter Pull-Up|reps"] },
+        {
+          "name": "Block 7",
+          "rounds": 1,
+          "reps": [10],
+          "moves": ["Pterodactyl Fly|reps", "Rocket Launcher Kickback", "Flip Flop Combo"]
+        },
+        { "name": "Block 8", "rounds": 1, "reps": [5], "moves": ["Tricep Skyfer|reps"] },
+        { "name": "Block 9", "rounds": 1, "reps": [10], "moves": ["Kneeling Preacher Curl"] }
+      ]
+    },
+    {
+      "key": "x3-triometrics",
+      "name": "Triometrics",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 36,
+      "effort": "hiit"
+    },
+    {
+      "key": "x3-eccentric-lower",
+      "name": "Eccentric Lower",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 1,
+          "reps": [10],
+          "moves": [
+            "Squat",
+            "Lunge",
+            "Sumo",
+            "Weighted Pistol",
+            "Side Kick|reps",
+            "Front Kick",
+            "Albanian Squat",
+            "Adductor Lunge",
+            "Cross Reach",
+            "TT Plus|reps",
+            "Bridge Kick",
+            "Hip Flexor Split|reps",
+            "Calf Dog|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x3-incinerator",
+      "name": "Incinerator",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 1,
+          "moves": [
+            "Renegade Row",
+            "Standard Pull-Up|reps",
+            "Floor Fly",
+            "Standard Push-Up|reps",
+            "Rocket Launcher Row",
+            "Chin-Up|reps",
+            "A Press",
+            "Military Push-Up|reps",
+            "Monkey Pump",
+            "Pike Press|reps",
+            "Pterodactyl Fly",
+            "Flipper|reps",
+            "Popeye Hammer Curl",
+            "Kneeler Curl|reps",
+            "Hail to the Chief",
+            "Tricep Skyfer|reps",
+            "Arm and Hammer",
+            "Rocket Launcher Kickback"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x3-mmx",
+      "name": "MMX",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "martial"
+    },
+    {
+      "key": "x3-decelerator",
+      "name": "Decelerator",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "hiit"
+    },
+    {
+      "key": "x3-complex-upper",
+      "name": "Complex Upper",
+      "group": "Upper Body",
+      "style": "bonus",
+      "minutes": 33,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar"]
+    },
+    {
+      "key": "x3-complex-lower",
+      "name": "Complex Lower",
+      "group": "Lower Body",
+      "style": "bonus",
+      "minutes": 34,
+      "effort": "strength",
+      "gear": ["dumbbells"]
+    },
+    {
+      "key": "x3-ab-ripper",
+      "name": "X3 Ab Ripper",
+      "group": "Core",
+      "style": "bonus",
+      "minutes": 18,
+      "effort": "strength"
+    },
+    {
+      "key": "x3-cold-start",
+      "name": "Cold Start",
+      "group": "Mobility",
+      "style": "bonus",
+      "minutes": 13,
+      "effort": "mobility"
+    }
+  ],
+  "weeks": [
+    {
+      "phase": 1,
+      "days": [
+        "x3-total-synergistics",
+        "x3-agility-x",
+        "x3-yoga",
+        "x3-the-challenge",
+        "x3-cvx",
+        "x3-the-warrior",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "x3-total-synergistics",
+        "x3-agility-x",
+        "x3-yoga",
+        "x3-the-challenge",
+        "x3-cvx",
+        "x3-the-warrior",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "x3-total-synergistics",
+        "x3-agility-x",
+        "x3-yoga",
+        "x3-the-challenge",
+        "x3-cvx",
+        "x3-the-warrior",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 1,
+      "recovery": true,
+      "days": [
+        "x3-isometrix",
+        "x3-dynamix",
+        "x3-accelerator",
+        "x3-pilates-x",
+        "x3-cvx",
+        "x3-yoga",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "x3-eccentric-upper",
+        "x3-triometrics",
+        "x3-yoga",
+        "x3-eccentric-lower",
+        "x3-incinerator",
+        "x3-mmx",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "x3-eccentric-upper",
+        "x3-triometrics",
+        "x3-yoga",
+        "x3-eccentric-lower",
+        "x3-incinerator",
+        "x3-mmx",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "x3-eccentric-upper",
+        "x3-triometrics",
+        "x3-yoga",
+        "x3-eccentric-lower",
+        "x3-incinerator",
+        "x3-mmx",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 2,
+      "recovery": true,
+      "days": [
+        "x3-isometrix",
+        "x3-dynamix",
+        "x3-accelerator",
+        "x3-pilates-x",
+        "x3-cvx",
+        "x3-yoga",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x3-decelerator",
+        "x3-agility-x",
+        "x3-the-challenge",
+        "x3-yoga",
+        "x3-triometrics",
+        "x3-total-synergistics",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x3-decelerator",
+        "x3-mmx",
+        "x3-eccentric-upper",
+        "x3-triometrics",
+        "x3-pilates-x",
+        "x3-eccentric-lower",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x3-decelerator",
+        "x3-agility-x",
+        "x3-the-challenge",
+        "x3-yoga",
+        "x3-triometrics",
+        "x3-total-synergistics",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x3-decelerator",
+        "x3-mmx",
+        "x3-eccentric-upper",
+        "x3-triometrics",
+        "x3-pilates-x",
+        "x3-eccentric-lower",
+        "x3-dynamix"
+      ]
+    },
+    {
+      "phase": 3,
+      "recovery": true,
+      "days": [
+        "x3-isometrix",
+        "x3-accelerator",
+        "x3-pilates-x",
+        "x3-yoga",
+        "x3-dynamix",
+        "x3-dynamix"
+      ]
+    }
+  ]
+}

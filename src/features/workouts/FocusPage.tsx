@@ -24,6 +24,7 @@ import {
   updateTimerSettings,
 } from '@/state/actions'
 import {
+  useExerciseHistory,
   useFeature,
   useSchedule,
   useScoringSettings,
@@ -94,9 +95,10 @@ export function FocusPage() {
   const steps = def === null ? [] : focusSteps(def)
 
   const schedule = useSchedule()
-  const sessions = useWorkoutSessions(key)
+  // E43: `occurrences`/`sessions` are the history to look back on (exerciseHistory)
+  const { occurrences, sessions } = useExerciseHistory(key)
+  const session = useWorkoutSessions(key).get(programDayId)
   const scoring = useScoringSettings()
-  const session = sessions.get(programDayId)
   const [idx, setIdx] = useState(() => resumeIndex(steps, session))
   const [finished, setFinished] = useState(false)
   const settings = useSettings()
@@ -195,9 +197,9 @@ export function FocusPage() {
 
   if (!valid) return <Navigate to="/workouts" replace />
   if (schedule === null) return <Navigate to={`/workouts/${key}`} replace />
-  const occurrences = workoutOccurrences(schedule, key)
+  const scheduled = workoutOccurrences(schedule, key).some((d) => d.programDayId === programDayId)
   const occIndex = occurrences.findIndex((d) => d.programDayId === programDayId)
-  if (occIndex < 0) return <Navigate to={`/workouts/${key}`} replace />
+  if (!scheduled) return <Navigate to={`/workouts/${key}`} replace />
 
   const exercises = def?.exercises ?? []
   if (steps.length === 0) return <Navigate to={`/workouts/${key}`} replace />
@@ -275,10 +277,10 @@ export function FocusPage() {
     'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
 
   if (finished) {
-    const totals = sessionTotals(sessions.get(programDayId), def as WorkoutDef, scoring)
+    const totals = sessionTotals(session, def as WorkoutDef, scoring)
     const anyHistory = exercises.some((e) => historyNets(e.id, occIndex - 1).length > 0)
     const prs = exercises.filter((e) => {
-      const current = scoreExercise(sessions.get(programDayId)?.entries?.[e.id], e, scoring).net
+      const current = scoreExercise(session?.entries?.[e.id], e, scoring).net
       if (current === null) return false
       const previous = historyNets(e.id, occIndex - 1)
       return previous.length > 0 && current > Math.max(...previous)
@@ -296,7 +298,7 @@ export function FocusPage() {
           t.goal !== null,
       )
     const targetsBeaten = targeted.filter(({ exercise: e, goal }) => {
-      const net = scoreExercise(sessions.get(programDayId)?.entries?.[e.id], e, scoring).net
+      const net = scoreExercise(session?.entries?.[e.id], e, scoring).net
       return net !== null && net > goal.net
     }).length
     return (
@@ -435,6 +437,7 @@ export function FocusPage() {
             occurrences={occurrences}
             occIndex={occIndex}
             sessions={sessions}
+            session={session}
             drop={result.drop}
             rounds={step.rounds}
           />

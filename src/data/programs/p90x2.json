@@ -1,0 +1,517 @@
+{
+  "id": "p90x2",
+  "label": "P90X2",
+  "trainer": "Tony Horton",
+  "hint": "Twelve weeks of balance, strength and power, about an hour a day.",
+  "rolling": false,
+  "phases": ["Foundation", "Strength", "Performance"],
+  "workouts": [
+    {
+      "key": "x2-core",
+      "name": "X2 Core",
+      "group": "Core",
+      "style": "strength",
+      "minutes": 57,
+      "effort": "circuit",
+      "gear": ["dumbbells", "stability-ball", "medicine-ball", "mat", "foam-roller"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 1,
+          "moves": [
+            "Sphinx Plank Crunch|reps",
+            "Warrior 3 Cross Crunch|reps",
+            "Single Leg Walk Out to Sphinx|reps",
+            "Half Angel|reps",
+            "Roller Boat|reps",
+            "3 Speed Med Ball Push-Up|reps",
+            "One Leg Lateral Leap Squat|reps",
+            "Core Circle|sec",
+            "Holmsen Screamer Lunge|reps",
+            "Med Ball Dreya Roll",
+            "Plank Burpee on Stability Ball|reps",
+            "Banana Ball Switch Crunch|reps",
+            "3-Point Squat Press with Med Ball|reps",
+            "Slo-Mo Balance Climber|reps",
+            "X2 Diver|reps",
+            "Ryan Sphinx Twist Crunch|reps",
+            "One Leg Med Ball Burpee|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x2-plyocide",
+      "name": "X2 Plyocide",
+      "group": "Plyo",
+      "style": "completion",
+      "minutes": 57,
+      "effort": "hiit"
+    },
+    {
+      "key": "x2-total-body",
+      "name": "X2 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 64,
+      "effort": "strength",
+      "gear": [
+        "dumbbells",
+        "pull-up-bar",
+        "stability-ball",
+        "medicine-ball",
+        "chair",
+        "foam-roller"
+      ],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "1-Arm Chest Press",
+            "4-Position Pull-Up|reps",
+            "Push-Up Side Arm Balance|reps",
+            "Switch Lunge Press",
+            "Warrior 3 Kickback",
+            "Warrior 3 Curl",
+            "Boing Push-Up|reps",
+            "Crunchy Lever Pull-Up|reps",
+            "Mule Kick Burpee|reps",
+            "Swimmer's Curl Press in 1/2 Chair",
+            "Balance Kickback on Stability Ball",
+            "Rocket Launcher Preacher Curl"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x2-ab-ripper",
+      "name": "X2 Ab Ripper",
+      "group": "Core",
+      "style": "strength",
+      "minutes": 18,
+      "effort": "strength",
+      "gear": ["mat"],
+      "blocks": [
+        {
+          "name": "Part 1",
+          "rounds": 1,
+          "reps": [20],
+          "moves": ["Scissor Twist|reps", "Row Your Boat|reps"]
+        },
+        {
+          "name": "Part 2",
+          "rounds": 1,
+          "moves": ["Superman Banana X|reps", "Oblique Roll Crunch|reps"]
+        },
+        { "name": "Part 3", "rounds": 1, "reps": [10], "moves": ["Roll V Hold|reps"] },
+        {
+          "name": "Part 4",
+          "rounds": 1,
+          "moves": ["Abrinome|reps", "Gate Bridge Lift|reps", "Phelon Twist|reps"]
+        },
+        { "name": "Part 5", "rounds": 1, "reps": [30], "moves": ["Scissor Clapper|reps"] },
+        { "name": "Part 6", "rounds": 1, "reps": [10], "moves": ["Tornado|reps"] },
+        { "name": "Part 7", "rounds": 1, "moves": ["Balance Bike Crunch|reps"] }
+      ]
+    },
+    {
+      "key": "x2-yoga",
+      "name": "X2 Yoga",
+      "group": "Yoga",
+      "style": "completion",
+      "minutes": 68,
+      "effort": "yoga"
+    },
+    {
+      "key": "x2-balance-power",
+      "name": "X2 Balance + Power",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 63,
+      "effort": "circuit",
+      "gear": [
+        "dumbbells",
+        "push-up-stands",
+        "stability-ball",
+        "medicine-ball",
+        "mat",
+        "foam-roller"
+      ],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "moves": [
+            "Sphinx to Plank Plyo Bounce|reps",
+            "1-Leg Plyo Squat Reach|reps",
+            "Russian Twist|reps",
+            "Sphinx to Plank Roll Up|reps",
+            "4-Direction 1-Leg Squat Hop|reps",
+            "Forearm Alt Side Plank|reps"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 1,
+          "moves": [
+            "Decline Sphinx Plank Press|reps",
+            "Weighted Katherine",
+            "Plank X Crunch|reps",
+            "Renegade Row 1/2 Lolasana",
+            "Glute Bridge Roll Out|reps",
+            "Over/Under Boat|reps"
+          ]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 1,
+          "moves": [
+            "Warrior Row Press",
+            "Split Lunge|reps",
+            "Crawly Crab Press",
+            "Lateral Plyo Push-Up|reps",
+            "Lunge Kneel Knee Raise",
+            "X Plank Spider Twist|reps"
+          ]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 1,
+          "moves": ["Dumbbell Row to Side Plank", "Dumbbell Super Burpee", "Plank Ball Crunch|reps"]
+        }
+      ]
+    },
+    {
+      "key": "x2-chest-back-balance",
+      "name": "Chest + Back + Balance",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 60,
+      "effort": "strength",
+      "gear": [
+        "pull-up-bar",
+        "push-up-stands",
+        "stability-ball",
+        "medicine-ball",
+        "chair",
+        "mat",
+        "towel",
+        "foam-roller"
+      ],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "moves": [
+            "Pull-Up X|reps",
+            "Plyo Stability Ball Push-Up|reps",
+            "Core Crunch Chin-Up|reps",
+            "Push-Up Side Arm Balance|reps",
+            "Lever|reps",
+            "4-Ball Push-Up|reps",
+            "Chin Pull|reps",
+            "The Impossible/Possible|reps",
+            "L Pull-Up|reps",
+            "3-Ball Plyo Push-Up|reps"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 1,
+          "moves": [
+            "Vaulter Pull-Up|reps",
+            "Elevated Stability Ball Push-Up|reps",
+            "In & Out Pull-Up|reps",
+            "Swimmer's Push-Up|reps",
+            "4-Grip Pull-Up|reps",
+            "Double Wide Push-Up|reps",
+            "Double Wide Pull-Up|reps",
+            "Chattarocker Push-Up|reps",
+            "Towel Pull-Up|reps",
+            "Med Ball Plyo Push-Up|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x2-shoulders-arms",
+      "name": "X2 Shoulders + Arms",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 53,
+      "effort": "strength",
+      "gear": ["dumbbells", "push-up-stands", "stability-ball", "chair", "foam-roller"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 3,
+          "moves": [
+            "Balance Curl",
+            "Arnold Press",
+            "Overhead Tricep Pull",
+            "Six Direction Shoulder Fly",
+            "Crazy Eight",
+            "Y-T Fly",
+            "Rocket Launcher Tricep Kickback"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x2-base-back",
+      "name": "Base + Back",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 56,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar", "stability-ball", "chair", "foam-roller"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "No Kip Pull-Up|reps",
+            "Plyo Frog Squat|reps",
+            "Wide Leg Close Grip Chin-Up|reps",
+            "Chair Jump|reps",
+            "Chin Pull|reps",
+            "Plyo Lunge Press",
+            "V Pull-Up|reps",
+            "Surfer Spin|reps",
+            "Kippy Cross Fugly Pull|reps",
+            "Jack-in-the-Box Knee Tuck|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x2-pap-lower",
+      "name": "P.A.P. Lower",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 63,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "bands", "medicine-ball", "mat", "towel", "foam-roller"],
+      "blocks": [
+        {
+          "name": "Complex 1",
+          "rounds": 4,
+          "moves": ["Step-Up Convict", "Skater Plyo|reps", "Tony's Triangle|reps"]
+        },
+        {
+          "name": "Complex 2",
+          "rounds": 4,
+          "moves": ["Squat Cross Reach", "Split Squat Jump|reps", "Side Bridge Leg Lift|sec"]
+        }
+      ]
+    },
+    {
+      "key": "x2-pap-upper",
+      "name": "P.A.P. Upper",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 53,
+      "effort": "strength",
+      "gear": [
+        "dumbbells",
+        "pull-up-bar",
+        "bench",
+        "bands",
+        "stability-ball",
+        "medicine-ball",
+        "chair",
+        "towel",
+        "foam-roller"
+      ],
+      "blocks": [
+        {
+          "name": "Complex 1",
+          "rounds": 4,
+          "moves": ["Renegade Row", "Plyo Push-Up|reps", "Plank on Med Ball|sec", "Superman|sec"]
+        },
+        {
+          "name": "Complex 2",
+          "rounds": 4,
+          "moves": [
+            "Towel Pull-Up|reps",
+            "Med Ball Pike",
+            "Step-Up Hammer Press",
+            "Roller Angel|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "x2-recovery-mobility",
+      "name": "X2 Recovery + Mobility",
+      "group": "Mobility",
+      "style": "bonus",
+      "minutes": 58,
+      "effort": "mobility"
+    },
+    {
+      "key": "x2-chest-shoulders-tris",
+      "name": "X2 Chest + Shoulders + Tris",
+      "group": "Upper Body",
+      "style": "bonus",
+      "minutes": 50,
+      "effort": "strength",
+      "gear": [
+        "dumbbells",
+        "push-up-stands",
+        "stability-ball",
+        "medicine-ball",
+        "chair",
+        "mat",
+        "foam-roller"
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "phase": 1,
+      "days": [
+        "x2-core",
+        "x2-plyocide",
+        "rest",
+        ["x2-total-body", "x2-ab-ripper"],
+        "x2-yoga",
+        "x2-balance-power",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "x2-core",
+        "x2-plyocide",
+        "rest",
+        ["x2-total-body", "x2-ab-ripper"],
+        "x2-yoga",
+        "x2-balance-power",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "x2-core",
+        "x2-plyocide",
+        "rest",
+        ["x2-total-body", "x2-ab-ripper"],
+        "x2-yoga",
+        "x2-balance-power",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "x2-core",
+        "x2-plyocide",
+        "rest",
+        ["x2-total-body", "x2-ab-ripper"],
+        "x2-yoga",
+        "x2-balance-power",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        ["x2-chest-back-balance", "x2-ab-ripper"],
+        "x2-plyocide",
+        "rest",
+        ["x2-shoulders-arms", "x2-ab-ripper"],
+        "x2-yoga",
+        ["x2-base-back", "x2-ab-ripper"],
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        ["x2-chest-back-balance", "x2-ab-ripper"],
+        "x2-plyocide",
+        "rest",
+        ["x2-shoulders-arms", "x2-ab-ripper"],
+        "x2-yoga",
+        ["x2-base-back", "x2-ab-ripper"],
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        ["x2-chest-back-balance", "x2-ab-ripper"],
+        "x2-plyocide",
+        "rest",
+        ["x2-shoulders-arms", "x2-ab-ripper"],
+        "x2-yoga",
+        ["x2-base-back", "x2-ab-ripper"],
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        ["x2-chest-back-balance", "x2-ab-ripper"],
+        "x2-plyocide",
+        "rest",
+        ["x2-shoulders-arms", "x2-ab-ripper"],
+        "x2-yoga",
+        ["x2-base-back", "x2-ab-ripper"],
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "x2-yoga",
+        "rest",
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "x2-yoga",
+        "rest",
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "x2-yoga",
+        "rest",
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "x2-yoga",
+        "rest",
+        "x2-pap-lower",
+        "x2-pap-upper",
+        "rest"
+      ]
+    }
+  ]
+}
