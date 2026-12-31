@@ -2,6 +2,7 @@ import { applyNutritionPatch } from '@/lib/nutrition'
 import {
   applyFeatureToggle,
   applyWorkoutLink,
+  mergeWorkoutLinks,
   type FeatureKey,
   type MediaKind,
   type ScoringSettings,
@@ -85,6 +86,15 @@ export function updateWorkoutLink(workoutKey: string, kind: MediaKind, url: stri
   useStore.getState().mutate((draft) => {
     applyWorkoutLink(draft.settings.workoutLinks, workoutKey, kind, url)
   })
+}
+
+/** E45: merge a loaded links file; returns the number of workouts it covered. */
+export function loadWorkoutLinks(incoming: Settings['workoutLinks']): number {
+  let count = 0
+  useStore.getState().mutate((draft) => {
+    count = mergeWorkoutLinks(draft.settings.workoutLinks, incoming)
+  })
+  return count
 }
 
 /**

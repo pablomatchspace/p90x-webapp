@@ -110,6 +110,45 @@ test('stores workout deeplinks and offers them as new-tab launch buttons (E23)',
   ).toHaveCount(0)
 })
 
+test('loads the links of every program from one file (E45)', async ({ page }) => {
+  await openSettings(page)
+  const file = page.getByLabel('Workout links file')
+  const json = (body: string) => ({
+    name: 'links.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(body),
+  })
+
+  // a file that is not a links file changes nothing
+  await file.setInputFiles(json('{"schemaVersion":16}'))
+  await expect(page.getByRole('alert')).toHaveText(/not a workout links file/)
+
+  await file.setInputFiles(
+    json(
+      JSON.stringify({
+        workoutLinks: {
+          'chest-back': { video: 'https://media.example/v', audio: 'https://media.example/a' },
+          'x3-cvx': { video: 'https://media.example/x3' },
+        },
+      }),
+    ),
+  )
+  await expect(page.getByText('Links loaded for 2 workouts.')).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page.getByRole('textbox', { name: 'Chest & Back audio link' })).toHaveValue(
+    'https://media.example/a',
+  )
+
+  await page.goto('#/day/2026-01-05')
+  for (const [kind, href] of [
+    ['video', 'https://media.example/v'],
+    ['audio', 'https://media.example/a'],
+  ])
+    await expect(
+      page.getByRole('link', { name: `Open Chest & Back ${kind} in a new tab` }),
+    ).toHaveAttribute('href', href)
+})
+
 test('confirms a start-date change on a program that already has data', async ({ page }) => {
   await openSettings(page)
 

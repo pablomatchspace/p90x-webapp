@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { FileUp } from 'lucide-react'
 import { InfoTip } from '@/components/InfoTip'
 import { Card } from '@/components/Page'
-import { MEDIA_KINDS, parseLinkInput, type MediaKind } from '@/lib/shared'
+import { MEDIA_KINDS, parseLinkInput, parseLinksFile, type MediaKind } from '@/lib/shared'
 import { workoutsFor } from '@/lib/shared'
-import { updateWorkoutLink } from '@/state/actions'
+import { loadWorkoutLinks, updateWorkoutLink } from '@/state/actions'
 import { useFeature, useSettings } from '@/state/selectors'
 
 /**
@@ -77,6 +78,63 @@ function LinkField({
   )
 }
 
+/**
+ * E45: load the links of every program from one private JSON file. The file stays with
+ * the athlete, because this app and its code are public.
+ */
+function LoadLinksFile() {
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null)
+
+  async function onFile(file: File) {
+    // an unreadable file (a Drive file while offline) gets the same error as a wrong one
+    const parsed = parseLinksFile(await file.text().catch(() => ''))
+    if (!parsed.ok) {
+      setResult({ ok: false, text: parsed.error })
+      return
+    }
+    const count = loadWorkoutLinks(parsed.links)
+    setResult({ ok: true, text: `Links loaded for ${count} workout${count === 1 ? '' : 's'}.` })
+  }
+
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-3">
+      <input
+        ref={fileRef}
+        type="file"
+        accept=".json,application/json"
+        aria-label="Workout links file"
+        className="hidden"
+        onChange={(e) => {
+          const f = e.target.files?.[0]
+          if (f) void onFile(f)
+          e.target.value = ''
+        }}
+      />
+      <button
+        type="button"
+        onClick={() => fileRef.current?.click()}
+        className="flex items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+      >
+        <FileUp className="h-4 w-4" aria-hidden />
+        Load links file…
+      </button>
+      {result !== null ? (
+        <p
+          role={result.ok ? 'status' : 'alert'}
+          className={`text-sm ${
+            result.ok
+              ? 'text-emerald-700 dark:text-emerald-400'
+              : 'text-rose-600 dark:text-rose-400'
+          }`}
+        >
+          {result.text}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
 export function WorkoutLinksCard() {
   const { workoutLinks: links, program } = useSettings()
   const enabled = useFeature('workoutLinks')
@@ -85,7 +143,7 @@ export function WorkoutLinksCard() {
     <Card>
       <InfoTip
         label="Workout links"
-        help="Paste a video and/or audio link for each routine — a launch button then appears on that workout’s cards and opens the session in a new tab. Links must be full http(s) URLs (a streaming site, your media server…). Blank a field to remove its button."
+        help="Paste a video and/or audio link for each routine — a launch button then appears on that workout’s cards and opens the session in a new tab. Links must be full http(s) URLs (a streaming site, your media server…). Blank a field to remove its button. A links file fills in every program at once: its links replace yours for the same workout, and your other links stay."
       >
         {(toggle) => (
           <div className="flex items-center gap-1">
@@ -94,6 +152,7 @@ export function WorkoutLinksCard() {
           </div>
         )}
       </InfoTip>
+      <LoadLinksFile />
       <div className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800">
         {workoutsFor(program.suite)
           .filter((w) => w.style !== 'rest')

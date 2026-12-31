@@ -24,6 +24,7 @@ import {
   updateScoring,
   updateSettings,
   updateTargets,
+  loadWorkoutLinks,
   updateWorkoutLink,
   upsertBodyEntry,
 } from '@/state/actions'
@@ -252,6 +253,39 @@ describe('startProgram (US-084)', () => {
   it('ignores a malformed start date', () => {
     startProgram('05/01/2026', { suite: 'p90x', variant: 'classic' })
     expect(useStore.getState().data.settings.startDate).toBeNull()
+  })
+})
+
+describe('loadWorkoutLinks (E45)', () => {
+  const links = () => useStore.getState().data.settings.workoutLinks
+
+  it('adds links for workouts of every program, whichever one is running', () => {
+    expect(
+      loadWorkoutLinks({
+        'chest-back': { video: 'https://a.example/v', audio: 'https://a.example/a' },
+        'x3-cvx': { video: 'https://a.example/x3' },
+      }),
+    ).toBe(2)
+    expect(links()).toEqual({
+      'chest-back': { video: 'https://a.example/v', audio: 'https://a.example/a' },
+      'x3-cvx': { video: 'https://a.example/x3' },
+    })
+  })
+
+  it('replaces what the file names and keeps every other link', () => {
+    updateWorkoutLink('chest-back', 'video', 'https://mine.example/old')
+    updateWorkoutLink('chest-back', 'audio', 'https://mine.example/keep')
+    updateWorkoutLink('yoga-x', 'video', 'https://mine.example/yoga')
+    loadWorkoutLinks({ 'chest-back': { video: 'https://a.example/new' } })
+    expect(links()).toEqual({
+      'chest-back': { video: 'https://a.example/new', audio: 'https://mine.example/keep' },
+      'yoga-x': { video: 'https://mine.example/yoga' },
+    })
+  })
+
+  it('ignores and does not count workouts the app does not know', () => {
+    expect(loadWorkoutLinks({ 'no-such-workout': { video: 'https://a.example/v' } })).toBe(0)
+    expect(links()).toEqual({})
   })
 })
 

@@ -364,3 +364,9 @@ Post-v1.0.0. Full write-up: [`docs/epics/E43-program-library.md`](../epics/E43-p
 - ✅ US-193 · 6 Weeks of THE WORK (M, P0)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E44-liift-more-the-work.md`](../epics/E44-liift-more-the-work.md).
+
+## E45 — Workout links from one file
+
+- ✅ US-194 · Load a private links file in Settings → Workout links (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E45-links-file.md`](../epics/E45-links-file.md).

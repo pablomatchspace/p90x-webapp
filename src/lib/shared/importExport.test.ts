@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { exportFilename, parseImport, serializeExport, summarize } from './importExport'
+import {
+  exportFilename,
+  parseImport,
+  parseLinksFile,
+  serializeExport,
+  summarize,
+} from './importExport'
 import { emptyState } from './schema'
 import { kg } from './units'
 
@@ -65,5 +71,34 @@ describe('parseImport / serializeExport', () => {
 describe('exportFilename', () => {
   it('stamps the local date', () => {
     expect(exportFilename(new Date(2026, 6, 6))).toBe('p90x-data-20260706.json')
+  })
+})
+
+describe('parseLinksFile (E45)', () => {
+  it('reads the links of every workout in the file', () => {
+    const workoutLinks = {
+      'x3-cvx': { video: 'https://drive.example/v', audio: 'https://drive.example/a' },
+      'chest-back': { video: 'https://drive.example/c' },
+    }
+    expect(parseLinksFile(JSON.stringify({ workoutLinks }))).toEqual({
+      ok: true,
+      links: workoutLinks,
+    })
+  })
+
+  it('rejects the whole file when one link is not http(s)', () => {
+    const workoutLinks = {
+      'x3-cvx': { video: 'https://drive.example/v' },
+      'chest-back': { video: 'javascript:alert(1)' },
+    }
+    expect(parseLinksFile(JSON.stringify({ workoutLinks }))).toMatchObject({ ok: false })
+  })
+
+  it('rejects broken JSON, other documents and an empty file with a readable error', () => {
+    for (const text of ['{oops', '[]', 'null', '{"schemaVersion":16}', '{"workoutLinks":{}}']) {
+      const result = parseLinksFile(text)
+      expect(result.ok).toBe(false)
+      if (!result.ok) expect(result.error).toContain('links file')
+    }
   })
 })
