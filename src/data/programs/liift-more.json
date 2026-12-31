@@ -1,0 +1,456 @@
+{
+  "id": "liift-more",
+  "label": "LIIFT MORE Super Block",
+  "trainer": "Joel Freeman",
+  "hint": "Heavy lifting five days a week, plus short HIIT or a burnout, and an UP Week.",
+  "rolling": true,
+  "workouts": [
+    {
+      "key": "lm-w1d1",
+      "name": "W1D1 Chest: LIFT/HIIT",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Incline Chest Press", "Supinated Incline Chest Fly"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Chest Press", "Half Pullover"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w1d2",
+      "name": "W1D2 Legs: LIFT",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Goblet Squat", "Single-Leg Deadlift"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bulgarian Split Squat", "Hip Thrust"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 2,
+          "moves": ["Banded Side Leg Lift|reps", "Banded Kickback|reps"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w1d3",
+      "name": "W1D3 Back: LIFT/HIIT",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Single-Arm Row", "Reverse Fly"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bent-Over Row", "Wide Row"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w1d4",
+      "name": "W1D4 More Legs: LIFT",
+      "group": "More Legs",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Wide-Leg Deadlift", "Side Lunge"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Step-Up", "Calf Raise"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 3,
+          "moves": ["Banded Forward-Back Walk|reps", "Banded Squat to Calf Raise|reps"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w1d5",
+      "name": "W1D5 Shoulders & Arms: LIFT/HIIT",
+      "group": "Shoulders & Arms",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Shoulder Press", "Bicep Swimmer"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Lateral Raise", "Single Side Crusher"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w2d1",
+      "name": "W2D1 Chest: LIFT",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 30,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Chest Press", "Half Pullover"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Incline Chest Press", "Incline Squeeze Press"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Supinated Incline Chest Fly"] }
+      ]
+    },
+    {
+      "key": "lm-w2d2",
+      "name": "W2D2 Legs: LIFT/HIIT",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Goblet Squat", "Reverse Lunge"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Single-Leg Deadlift", "Calf Raise"]
+        },
+        {
+          "name": "Core",
+          "rounds": 3,
+          "moves": ["Dumbbell Overhead Leg Extension|2", "Dumbbell Crunch"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w2d3",
+      "name": "W2D3 Back: LIFT",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Single-Arm Row", "Wide Row"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bent-Over Row", "Reverse Fly"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Renegade Row"] }
+      ]
+    },
+    {
+      "key": "lm-w2d4",
+      "name": "W2D4 More Legs: LIFT/HIIT",
+      "group": "More Legs",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Side Lunge", "Wide-Leg Deadlift"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bulgarian Split Squat", "Hip Thrust"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w2d5",
+      "name": "W2D5 Shoulders & Arms: LIFT",
+      "group": "Shoulders & Arms",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Arnold Press", "Hammer Curl"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Front Raise", "Triceps Press"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Bicep Swimmer"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Oblique Drop"] }
+      ]
+    },
+    {
+      "key": "lm-w3d1",
+      "name": "W3D1 Chest: LIFT/HIIT",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["1 1/4 Chest Press", "Squeeze Press"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["1 1/4 Incline Chest Press", "Supinated Incline Chest Fly"]
+        },
+        {
+          "name": "Core",
+          "rounds": 3,
+          "moves": ["Dumbbell Overhead Leg Extension", "Dumbbell Crunch"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w3d2",
+      "name": "W3D2 Legs: LIFT",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "resistance-loops", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Step-Up", "Hip Thrust"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Wide-Leg Deadlift", "Single-Leg Deadlift"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 3,
+          "moves": ["Banded Side Walk|reps", "Banded Kickback|reps|2"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w3d3",
+      "name": "W3D3 Back: LIFT/HIIT",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bent-Over Row", "Reverse Fly"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Single-Arm Row", "Wide Row"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Oblique Drop"] }
+      ]
+    },
+    {
+      "key": "lm-w3d4",
+      "name": "W3D4 More Legs: LIFT",
+      "group": "More Legs",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Goblet Squat", "Reverse Lunge"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bulgarian Split Squat", "Calf Raise"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 3,
+          "moves": ["Banded Side Leg Lift|reps|2", "Banded Squat to Calf Raise|reps"]
+        }
+      ]
+    },
+    {
+      "key": "lm-w3d5",
+      "name": "W3D5 Shoulders & Arms: LIFT/HIIT",
+      "group": "Shoulders & Arms",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Lateral Raise", "1 1/4 Bicep Curl"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Arnold Press", "Single Side Crusher"]
+        }
+      ]
+    },
+    {
+      "key": "lm-more-upper",
+      "name": "MORE Upper: LIFT",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Rotating Chest Press", "Single-Arm Row"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["High Row", "Lateral-to-Front Raise"]
+        },
+        { "name": "Burnout", "rounds": 3, "moves": ["Bicep Swimmer"] }
+      ]
+    },
+    {
+      "key": "lm-more-lower",
+      "name": "MORE Lower: LIFT",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Step-Up", "Wide-Leg Deadlift"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bulgarian Split Squat", "Hip Thrust"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 2,
+          "moves": ["Banded Kickback|reps", "Banded Squat to Side Leg Lift|reps"]
+        },
+        {
+          "name": "Core",
+          "rounds": 2,
+          "moves": [
+            "Dumbbell Overhead Leg Extension",
+            "Single-Arm Dumbbell Crunch|1",
+            "Dumbbell Crunch|1"
+          ]
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    { "days": ["lm-w1d1", "lm-w1d2", "lm-w1d3", "lm-w1d4", "lm-w1d5", "rest", "rest"] },
+    { "days": ["lm-w2d1", "lm-w2d2", "lm-w2d3", "lm-w2d4", "lm-w2d5", "rest", "rest"] },
+    { "days": ["lm-w3d1", "lm-w3d2", "lm-w3d3", "lm-w3d4", "lm-w3d5", "rest", "rest"] },
+    { "days": ["lm-more-upper", "rest", "lm-more-lower", "rest", "rest", "rest", "rest"] }
+  ]
+}

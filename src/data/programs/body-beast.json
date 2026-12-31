@@ -373,7 +373,7 @@
       "gear": ["dumbbells", "mat"],
       "blocks": [
         { "name": "Part 1", "rounds": 1, "reps": [20], "moves": ["Crunch|reps"] },
-        { "name": "Part 2", "rounds": 1, "moves": ["Weighted Russian Twist"] },
+        { "name": "Part 2", "rounds": 1, "moves": ["Weighted Russian Twist"], "reps": [20] },
         { "name": "Part 3", "rounds": 1, "reps": [20], "moves": ["Hip Raise|reps"] },
         {
           "name": "Part 4",

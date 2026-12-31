@@ -25,9 +25,10 @@ steppers, focus mode, rest timer), and more programs than P90X.
 
 - **Start in one step** — pick the date of your first workout and a program, and
   the whole schedule builds itself. No spreadsheet, no import, no account.
-- **Ten programs** — P90X Classic, Lean and Generation Next, P90X3, P90X2, Body
-  Beast, MAX BUILT, 10 Minute MAX BUILT, LIIFT4 and 25 Minute Speed Train, each with
-  its own calendar, exercises, sets and rep targets.
+- **Twelve programs** — P90X Classic, Lean and Generation Next, P90X3, P90X2, Body
+  Beast, MAX BUILT, 10 Minute MAX BUILT, LIIFT4, LIIFT MORE Super Block, 25 Minute
+  Speed Train and 6 Weeks of THE WORK, each with its own calendar, exercises, sets
+  and rep targets.
 - **Today & Schedule** — a calendar with per-day status, phase bands, and
   one-tap logging; four rescheduling modes (skip/shift, move/swap, pull-forward,
   weekly template remap) with preview, undo, and an audit trail.

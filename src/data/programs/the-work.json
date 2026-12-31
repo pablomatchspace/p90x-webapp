@@ -1,0 +1,790 @@
+{
+  "id": "the-work",
+  "label": "6 Weeks of THE WORK",
+  "trainer": "Amoila Cesar",
+  "hint": "Strength circuits, slow holds, cardio and rep challenges, plus a weekly mobility day.",
+  "rolling": true,
+  "workouts": [
+    {
+      "key": "tw-w1d1",
+      "name": "W1D1 Push",
+      "group": "Push",
+      "style": "strength",
+      "minutes": 43,
+      "effort": "circuit",
+      "gear": ["dumbbells", "sliders", "towel"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Double Push-Up Twist",
+            "Landmine Rotation",
+            "Dead Bug Press",
+            "Slider Clap Push-Up|reps",
+            "Half-Kneeling Iso Press",
+            "Alternating Triceps Kickback",
+            "Squat Hold Jammer Press"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w1d2",
+      "name": "W1D2 Legs",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 42,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "sliders"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": ["Alternating Swing Lunge", "Crossover Curtsy Lunge", "Jumping Sumo Squat"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": [
+            "Slider Hamstring Curl|reps",
+            "Banded Side Plank Clamshell|reps",
+            "Banded Side-to-Side Lunge Hop|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w1d4",
+      "name": "W1D4 Endurance & Agility",
+      "group": "Endurance & Agility",
+      "style": "strength",
+      "minutes": 46,
+      "effort": "circuit",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": [
+            "Ground-to-Overhead",
+            "Reverse Lunge Knee Drive",
+            "Renegade Row",
+            "Alternating Lateral Lunge"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w1d5",
+      "name": "W1D5 Pull",
+      "group": "Pull",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Switch-Grip Pull-Up|reps", "Plank Jack Row"] },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": ["Alternating Lunge Row to Upright Row", "Iso Hammer Curl"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "moves": ["Walkout Commando|reps", "Bent-Over Curl to Reverse-Grip Row"]
+        }
+      ]
+    },
+    {
+      "key": "tw-w1d6",
+      "name": "W1D6 Full Body Tempo",
+      "group": "Full Body Tempo",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar", "sliders", "towel"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Pull-Up|reps", "Hanging Knee Raise|reps"] },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Squat Power Snatch", "Side Plank Elbow-to-Knee|reps"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["Single-Arm Thruster", "Lateral Lunge Hop"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 3,
+          "reps": [20, 20, 20],
+          "moves": ["Alternating Falling Lunge|reps", "Push-Up Knee Drive|reps"]
+        }
+      ]
+    },
+    {
+      "key": "tw-w1d7",
+      "name": "W1D7 Range & Repair",
+      "group": "Range & Repair",
+      "style": "completion",
+      "minutes": 22,
+      "effort": "mobility"
+    },
+    {
+      "key": "tw-w2d1",
+      "name": "W2D1 Total Body Push/Pull",
+      "group": "Total Body Push/Pull",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar", "resistance-loops", "sliders"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Devil's Press",
+            "Chin-Up with Knee Drive|reps",
+            "Banded Archer Push-Up|reps",
+            "Curtsy Lunge Curl",
+            "Push-Up Circle|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w2d2",
+      "name": "W2D2 Strength & Power",
+      "group": "Strength & Power",
+      "style": "strength",
+      "minutes": 43,
+      "effort": "circuit",
+      "gear": ["dumbbells", "towel"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": [
+            "Single-Leg Deadlift to Curl",
+            "Curtsy Lunge Hop",
+            "Squat Twist",
+            "Squat Jack Tuck|reps"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [20, 20, 20],
+          "moves": [
+            "Alternating Reverse Lunge with Lateral Raise",
+            "Single-Arm Shoulder Press",
+            "Side Plank Elbow-to-Knee|reps",
+            "Push-Up to Lateral Raise"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w2d4",
+      "name": "W2D4 Cardio & Core",
+      "group": "Cardio & Core",
+      "style": "completion",
+      "minutes": 51,
+      "effort": "hiit",
+      "gear": ["resistance-loops", "mat"]
+    },
+    {
+      "key": "tw-w2d5",
+      "name": "W2D5 Isometrics",
+      "group": "Isometrics",
+      "style": "strength",
+      "minutes": 44,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar", "towel"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Alternating Lateral Raise",
+            "Alternating Hammer Curl",
+            "Squat to Split Jump",
+            "Chin-Up Hold|sec",
+            "Hollow Body Chest Press",
+            "Serving Curl",
+            "Side Plank Snatch"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w2d6",
+      "name": "W2D6 The Crucible",
+      "group": "The Crucible",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "circuit",
+      "gear": ["dumbbells", "sliders", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "reps": [50],
+          "moves": [
+            "Slider Burpee|reps",
+            "Weighted Jump Lunge",
+            "Arnold Press",
+            "Jump Goblet Squat",
+            "Alternating Floor Press",
+            "Diamond Push-Up|reps",
+            "T-Plank Row",
+            "Sprinter Hop|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w2d7",
+      "name": "W2D7 Range & Repair",
+      "group": "Range & Repair",
+      "style": "completion",
+      "minutes": 21,
+      "effort": "mobility"
+    },
+    {
+      "key": "tw-w3d1",
+      "name": "W3D1 Push",
+      "group": "Push",
+      "style": "strength",
+      "minutes": 44,
+      "effort": "circuit",
+      "gear": ["dumbbells", "resistance-loops", "sliders", "towel"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Push-Up Commando Pike|reps",
+            "Push Press",
+            "Single-Arm Hollow Body Chest Press",
+            "Banded L-Tap Plank|reps",
+            "Dumbbell Skater",
+            "Push-Up Jammer",
+            "Side Plank Lateral Raise",
+            "Alternating Jump Split Press"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w3d2",
+      "name": "W3D2 Legs",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 50,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": [
+            "Jump Lunge Snatch",
+            "Lateral Lunge Knee Drive",
+            "Banded Single-Leg Deadlift|reps"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": ["Jumping Lunge Knee Tap|reps", "Glute Bridge March", "Hinge to Reverse Lunge"]
+        }
+      ]
+    },
+    {
+      "key": "tw-w3d4",
+      "name": "W3D4 Endurance & Agility",
+      "group": "Endurance & Agility",
+      "style": "strength",
+      "minutes": 48,
+      "effort": "circuit",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": [
+            "Overhead Dumbbell Swing",
+            "Renegade Row",
+            "Single-Leg Deadlift",
+            "Runner Lunge Row"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w3d5",
+      "name": "W3D5 Pull",
+      "group": "Pull",
+      "style": "strength",
+      "minutes": 42,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar", "sliders"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Switch-Grip Pull-Up|reps", "Plank Row Tuck"] },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Bent-Over Row to Reverse Fly", "Split Squat Hold with Curl"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "moves": ["Walkout Spider Commando|reps", "Romanian Deadlift to Snatch"]
+        }
+      ]
+    },
+    {
+      "key": "tw-w3d6",
+      "name": "W3D6 Full Body Tempo",
+      "group": "Full Body Tempo",
+      "style": "strength",
+      "minutes": 44,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar", "sliders"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": ["Chair Chin-Up|reps", "Hanging Iso Knee Raise|reps"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": ["Split Squat to Press", "Push-Up Bear Crawl|reps"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "moves": ["Slider Lateral Lunge", "Sumo Squat to Upright Row"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 3,
+          "moves": ["Alternating Goblet Curtsy Lunge", "Dumbbell Skater"]
+        }
+      ]
+    },
+    {
+      "key": "tw-w3d7",
+      "name": "W3D7 Range & Repair",
+      "group": "Range & Repair",
+      "style": "completion",
+      "minutes": 23,
+      "effort": "mobility"
+    },
+    {
+      "key": "tw-w4d1",
+      "name": "W4D1 Total Body Push/Pull",
+      "group": "Total Body Push/Pull",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Push-Up to Bent-Over Row",
+            "Curl to Rotating Press",
+            "Banded Commando Jack|reps",
+            "Sumo Swing Thruster",
+            "Hinge Lunge Matrix"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w4d2",
+      "name": "W4D2 Strength & Power",
+      "group": "Strength & Power",
+      "style": "strength",
+      "minutes": 45,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": [
+            "Power Lunge Rotation",
+            "Hanging Knee Wiper|reps",
+            "Alternating Crossover Lunge Curl",
+            "Jump Squat Ground-to-Overhead"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": [
+            "Hanging Leg Raise|reps",
+            "Jump Lunge Curl to Press",
+            "Dynamic Plank Tap|reps",
+            "Dumbbell Swing"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w4d4",
+      "name": "W4D4 Cardio & Core",
+      "group": "Cardio & Core",
+      "style": "completion",
+      "minutes": 49,
+      "effort": "hiit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "tw-w4d5",
+      "name": "W4D5 Isometrics",
+      "group": "Isometrics",
+      "style": "strength",
+      "minutes": 46,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Chin-Up Chair Hold|sec",
+            "Squat Hold Jammer Press",
+            "Plank Dumbbell Drag",
+            "Push-Up Bottom Hold|sec",
+            "Bicep Curl with 90-Degree Hold",
+            "Single-Leg Bridge Chest Fly",
+            "Forearm Bird Dog|sec"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w4d6",
+      "name": "W4D6 The Crucible",
+      "group": "The Crucible",
+      "style": "strength",
+      "minutes": 43,
+      "effort": "circuit",
+      "gear": ["dumbbells", "sliders", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "reps": [75],
+          "moves": [
+            "Slider Burpee|reps",
+            "Arnold Press",
+            "Weighted Jump Lunge",
+            "Alternating Floor Press",
+            "Jump Goblet Squat",
+            "Diamond Push-Up|reps",
+            "Sprinter Hop|reps",
+            "T-Plank Row"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w4d7",
+      "name": "W4D7 Range & Repair",
+      "group": "Range & Repair",
+      "style": "completion",
+      "minutes": 22,
+      "effort": "mobility"
+    },
+    {
+      "key": "tw-w5d1",
+      "name": "W5D1 Push",
+      "group": "Push",
+      "style": "strength",
+      "minutes": 46,
+      "effort": "circuit",
+      "gear": ["dumbbells", "resistance-loops", "sliders", "mat", "towel"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Suitcase Clean to Press",
+            "Banded Walking Swing",
+            "Saw Pike|reps",
+            "Half-Kneeling Alternating Press",
+            "Slider Pushback|reps",
+            "Banded Glute Bridge",
+            "Banded Hammer Press",
+            "Push-Up Knee Tuck|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w5d2",
+      "name": "W5D2 Legs",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 46,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": [
+            "Single-Leg Deadlift to Curtsy Lunge",
+            "Split Squat Pulse",
+            "Double Lunge to Squat Jump",
+            "Lateral Lunge Swing"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": [
+            "Dumbbell Burpee to Squat",
+            "Banded Side Leg Raise|reps",
+            "Banded Front Squat",
+            "Lateral Lunge Swing"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w5d4",
+      "name": "W5D4 Endurance & Agility",
+      "group": "Endurance & Agility",
+      "style": "strength",
+      "minutes": 45,
+      "effort": "circuit",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "reps": [10, 10],
+          "moves": [
+            "Reverse Lunge to Single-Arm Press",
+            "Goblet Squat Knee Drive",
+            "Close-Grip Press to Chest Fly",
+            "Alternating Forward Lunge",
+            "Shoulder Press"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w5d5",
+      "name": "W5D5 Pull",
+      "group": "Pull",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar", "sliders"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": ["Narrow-to-Wide Pull-Up|reps", "Plank Row Drag"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": ["Zottman Curl", "Slider Knee Tuck to Pike|reps"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "moves": ["Bear Row Hip Escape", "Alternating Hammer Curl"]
+        }
+      ]
+    },
+    {
+      "key": "tw-w5d6",
+      "name": "W5D6 Full Body Tempo",
+      "group": "Full Body Tempo",
+      "style": "strength",
+      "minutes": 44,
+      "effort": "circuit",
+      "gear": ["dumbbells", "sliders"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": ["Thruster", "Slider Reverse Lunge with Lateral Raise"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Push-Up Circle|reps", "Iso Curl to Arnold Press"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Split Squat", "Slider Push-Up to Pike|reps"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 3,
+          "moves": ["Dead Bug Pullover", "Falling Lateral Lunge|reps"]
+        }
+      ]
+    },
+    {
+      "key": "tw-w5d7",
+      "name": "W5D7 Range & Repair",
+      "group": "Range & Repair",
+      "style": "completion",
+      "minutes": 24,
+      "effort": "mobility"
+    },
+    {
+      "key": "tw-w6d1",
+      "name": "W6D1 Total Body Push/Pull",
+      "group": "Total Body Push/Pull",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar", "resistance-loops", "sliders"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Man Maker",
+            "Hanging Alternating Knee Raise|reps",
+            "Single-Arm Swing to Press",
+            "Push-Up Lunge Clap|reps",
+            "Jump Lunge Jammer"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w6d2",
+      "name": "W6D2 Strength & Power",
+      "group": "Strength & Power",
+      "style": "strength",
+      "minutes": 44,
+      "effort": "circuit",
+      "gear": ["dumbbells", "towel"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": [
+            "Jump Split Press",
+            "Plank Shoulder-Knee-Toe Tap|reps",
+            "Lateral Lunge Sprinter Press",
+            "Side Plank Snatch"
+          ]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": [
+            "Drop Swing to Lunge",
+            "Upright Row to Bent-Over Row",
+            "Jumping Landmine Rotation",
+            "Plank Hip Dip|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w6d4",
+      "name": "W6D4 Cardio & Core",
+      "group": "Cardio & Core",
+      "style": "strength",
+      "minutes": 51,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        { "name": "Cardio", "rounds": 3, "moves": ["Pogo Hip Switch", "Weighted L-Bound"] }
+      ]
+    },
+    {
+      "key": "tw-w6d5",
+      "name": "W6D5 Isometrics",
+      "group": "Isometrics",
+      "style": "strength",
+      "minutes": 48,
+      "effort": "strength",
+      "gear": ["dumbbells", "pull-up-bar", "towel"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "moves": [
+            "Pull-Up Chair Hold|sec",
+            "Side Plank Snatch to Lateral Raise",
+            "Split Squat Hold with Curl",
+            "Front Raise",
+            "Squat-Lunge Hold|sec",
+            "Bear Hold to Push-Up|sec",
+            "Hanging Chair Hold|sec"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w6d6",
+      "name": "W6D6 The Crucible",
+      "group": "The Crucible",
+      "style": "strength",
+      "minutes": 46,
+      "effort": "circuit",
+      "gear": ["dumbbells", "sliders"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "reps": [100],
+          "moves": [
+            "Sprinter Hop|reps",
+            "Diamond Push-Up|reps",
+            "Arnold Press",
+            "Jump Goblet Squat",
+            "T-Plank Row",
+            "Alternating Floor Press",
+            "Weighted Jump Lunge",
+            "Slider Burpee|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tw-w6d7",
+      "name": "W6D7 Range & Repair",
+      "group": "Range & Repair",
+      "style": "completion",
+      "minutes": 23,
+      "effort": "mobility"
+    }
+  ],
+  "weeks": [
+    { "days": ["tw-w1d1", "tw-w1d2", "rest", "tw-w1d4", "tw-w1d5", "tw-w1d6", "tw-w1d7"] },
+    { "days": ["tw-w2d1", "tw-w2d2", "rest", "tw-w2d4", "tw-w2d5", "tw-w2d6", "tw-w2d7"] },
+    { "days": ["tw-w3d1", "tw-w3d2", "rest", "tw-w3d4", "tw-w3d5", "tw-w3d6", "tw-w3d7"] },
+    { "days": ["tw-w4d1", "tw-w4d2", "rest", "tw-w4d4", "tw-w4d5", "tw-w4d6", "tw-w4d7"] },
+    { "days": ["tw-w5d1", "tw-w5d2", "rest", "tw-w5d4", "tw-w5d5", "tw-w5d6", "tw-w5d7"] },
+    { "days": ["tw-w6d1", "tw-w6d2", "rest", "tw-w6d4", "tw-w6d5", "tw-w6d6", "tw-w6d7"] }
+  ]
+}

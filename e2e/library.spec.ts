@@ -50,6 +50,16 @@ test('rest days are plain rest, with the optional workouts one tap away', async 
   await expect(page.getByText('P90X booklet plan')).toHaveCount(0)
 })
 
+test('P90X3 offers Dynamix on its "Rest or Dynamix" days', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-11T09:00:00Z') })
+  await start(page, /P90X3/, '2026-01-05')
+  await expect(page.getByRole('heading', { name: 'Rest day' })).toBeVisible()
+  await page.getByRole('button', { name: '+ Dynamix' }).click()
+  await expect(page.getByRole('heading', { name: 'Dynamix' })).toBeVisible()
+  await page.goto('#/schedule')
+  await expect(page.getByRole('link', { name: /Jan 11: Rest — Done/ })).toBeVisible()
+})
+
 test('a 63-day round completes and the next program can start', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-03-09T09:00:00Z') })
   await start(page, /^MAX BUILT/, '2026-01-05')
@@ -67,7 +77,7 @@ test('a 63-day round completes and the next program can start', async ({ page })
 test('the picker shows each program once and keeps one selected', async ({ page }) => {
   await page.goto('#/start')
   const options = page.getByRole('radiogroup', { name: 'Program' }).getByRole('radio')
-  await expect(options).toHaveCount(10)
+  await expect(options).toHaveCount(12)
   await page.getByRole('radio', { name: /P90X3/ }).click()
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
   await expect(page.getByRole('radio', { name: /P90X3/ })).toBeChecked()

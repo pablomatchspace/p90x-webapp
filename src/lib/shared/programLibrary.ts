@@ -1,10 +1,12 @@
 import bodyBeast from '@/data/programs/body-beast.json'
 import liift4 from '@/data/programs/liift4.json'
+import liiftMore from '@/data/programs/liift-more.json'
 import maxBuilt from '@/data/programs/max-built.json'
 import p90x2 from '@/data/programs/p90x2.json'
 import p90x3 from '@/data/programs/p90x3.json'
 import speedTrain from '@/data/programs/speed-train.json'
 import tenMaxBuilt from '@/data/programs/ten-max-built.json'
+import theWork from '@/data/programs/the-work.json'
 import type { CatalogExercise, TemplateDay, WorkoutDef } from './programData'
 
 /**
@@ -23,7 +25,9 @@ export const LIBRARY_SUITES = [
   'max-built',
   'ten-max-built',
   'liift4',
+  'liift-more',
   'speed-train',
+  'the-work',
 ] as const
 export type LibrarySuite = (typeof LIBRARY_SUITES)[number]
 
@@ -50,6 +54,8 @@ export interface ProgramFile {
   /** most videos appear once, so "last time" and progress look across workouts */
   rolling: boolean
   phases?: string[]
+  /** the X of the calendar's "Rest or X" days, when X is also a scheduled workout elsewhere */
+  restOptions?: string[]
   workouts: {
     key: string
     name: string
@@ -68,6 +74,7 @@ export interface LibraryProgram extends Pick<
   'label' | 'trainer' | 'hint' | 'rolling'
 > {
   phases: string[]
+  restOptions: string[]
   workouts: WorkoutDef[]
   template: TemplateDay[]
 }
@@ -137,6 +144,7 @@ export function expandProgram(file: ProgramFile): LibraryProgram {
     hint: file.hint,
     rolling: file.rolling,
     phases: file.phases ?? [],
+    restOptions: file.restOptions ?? [],
     workouts: [
       ...file.workouts.map(({ blocks, ...w }): WorkoutDef =>
         blocks === undefined ? w : { ...w, ...expandBlocks(blocks) },
@@ -155,7 +163,9 @@ export const LIBRARY_FILES = {
   'max-built': maxBuilt,
   'ten-max-built': tenMaxBuilt,
   liift4,
+  'liift-more': liiftMore,
   'speed-train': speedTrain,
+  'the-work': theWork,
 } as unknown as Record<LibrarySuite, ProgramFile>
 
 export const LIBRARY = Object.fromEntries(

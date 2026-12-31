@@ -5,6 +5,7 @@
   "hint": "Thirty-minute workouts for 90 days, in three blocks.",
   "rolling": false,
   "phases": ["Block 1", "Block 2", "Block 3"],
+  "restOptions": ["x3-dynamix"],
   "workouts": [
     {
       "key": "x3-total-synergistics",
@@ -305,7 +306,7 @@
         "x3-the-challenge",
         "x3-cvx",
         "x3-the-warrior",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -317,7 +318,7 @@
         "x3-the-challenge",
         "x3-cvx",
         "x3-the-warrior",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -329,7 +330,7 @@
         "x3-the-challenge",
         "x3-cvx",
         "x3-the-warrior",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -342,7 +343,7 @@
         "x3-pilates-x",
         "x3-cvx",
         "x3-yoga",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -354,7 +355,7 @@
         "x3-eccentric-lower",
         "x3-incinerator",
         "x3-mmx",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -366,7 +367,7 @@
         "x3-eccentric-lower",
         "x3-incinerator",
         "x3-mmx",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -378,7 +379,7 @@
         "x3-eccentric-lower",
         "x3-incinerator",
         "x3-mmx",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -391,7 +392,7 @@
         "x3-pilates-x",
         "x3-cvx",
         "x3-yoga",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -403,7 +404,7 @@
         "x3-yoga",
         "x3-triometrics",
         "x3-total-synergistics",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -415,7 +416,7 @@
         "x3-triometrics",
         "x3-pilates-x",
         "x3-eccentric-lower",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -427,7 +428,7 @@
         "x3-yoga",
         "x3-triometrics",
         "x3-total-synergistics",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
@@ -439,20 +440,12 @@
         "x3-triometrics",
         "x3-pilates-x",
         "x3-eccentric-lower",
-        "x3-dynamix"
+        "rest"
       ]
     },
     {
       "phase": 3,
-      "recovery": true,
-      "days": [
-        "x3-isometrix",
-        "x3-accelerator",
-        "x3-pilates-x",
-        "x3-yoga",
-        "x3-dynamix",
-        "x3-dynamix"
-      ]
+      "days": ["x3-isometrix", "x3-accelerator", "x3-pilates-x", "x3-yoga", "x3-dynamix", "rest"]
     }
   ]
 }

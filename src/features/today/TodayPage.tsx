@@ -3,7 +3,15 @@ import { Link, useParams } from 'react-router-dom'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
 import { addDays, compareISO, formatLong, isISODate, todayISO, type ISODate } from '@/lib/shared'
-import { getWorkout, phaseLabel, REST_DAY, workoutsFor, type ProgramSuite } from '@/lib/shared'
+import {
+  getWorkout,
+  isLibrarySuite,
+  LIBRARY,
+  phaseLabel,
+  REST_DAY,
+  workoutsFor,
+  type ProgramSuite,
+} from '@/lib/shared'
 import { p90xPlanPhase } from '@/lib/nutrition'
 import { gearForWorkouts, hasTimeline } from '@/lib/workouts'
 import type { ProgramDay } from '@/lib/schedule'
@@ -32,9 +40,15 @@ import { useSchedule, useSessionIndex } from '@/state/selectors'
  * completion buttons to undo.
  */
 function BonusAddOns({ day, suite }: { day: ProgramDay; suite: ProgramSuite }) {
+  // "Rest or Dynamix": the calendar's own choice for its rest days (E44)
+  const restOptions =
+    isLibrarySuite(suite) && day.workouts.includes(REST_DAY.key) ? LIBRARY[suite].restOptions : []
   const index = useSessionIndex()
   const sessions = index.get(day.programDayId)
-  const bonuses = workoutsFor(suite).filter((w) => w.style === 'bonus')
+  const bonuses = [
+    ...restOptions.map(getWorkout),
+    ...workoutsFor(suite).filter((w) => w.style === 'bonus'),
+  ]
   const added = bonuses.filter((w) => sessions?.get(w.key) !== undefined)
   const available = bonuses.filter((w) => sessions?.get(w.key) === undefined)
   return (
