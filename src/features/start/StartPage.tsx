@@ -2,29 +2,56 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
 import { formatLong, isISODate, todayISO } from '@/lib/shared'
-import { getTemplate, getWorkout, type ProgramRef } from '@/lib/shared'
+import { getTemplate, getWorkout, LIBRARY, LIBRARY_SUITES, type ProgramRef } from '@/lib/shared'
 import { startProgram } from '@/state/actions'
 import { useSettings } from '@/state/selectors'
 
-const VARIANTS: { value: ProgramRef; label: string; hint: string }[] = [
+const PROGRAMS: { value: ProgramRef; label: string; hint: string }[] = [
   {
     value: { suite: 'p90x', variant: 'classic' },
-    label: 'Classic',
+    label: 'P90X Classic',
     hint: 'The standard rotation — resistance-heavy.',
   },
   {
     value: { suite: 'p90x', variant: 'lean' },
-    label: 'Lean',
+    label: 'P90X Lean',
     hint: 'More cardio, less resistance.',
   },
   {
     value: { suite: 'gennext', variant: 'standard' },
-    label: 'Generation Next',
+    label: 'P90X Generation Next',
     hint: 'BODi 2026 — strength, athletic and recovery pillars, 7 days a week. Dumbbells, bench, foam roller.',
   },
+  // E43: every program of the library, with the facts from its own file
+  ...LIBRARY_SUITES.map((suite) => ({
+    value: { suite, variant: 'standard' } as const,
+    label: LIBRARY[suite].label,
+    hint: `${LIBRARY[suite].trainer} — ${LIBRARY[suite].hint}`,
+  })),
 ]
 
-/** The workouts scheduled on day 1, so the variant choice is concrete. */
+const isSame = (a: ProgramRef, b: ProgramRef) => a.suite === b.suite && a.variant === b.variant
+
+/** "8 weeks · 4 days a week · 31–42 min" — session length only where the program file has it. */
+function factsOf(program: ProgramRef): string {
+  const template = getTemplate(program)
+  const scheduled = template
+    .flatMap((d) => d.workouts.map(getWorkout))
+    .filter((w) => w.style !== 'rest')
+  const week1 = template.filter((d) => d.week === 1)
+  const active = week1.filter((d) => d.workouts.some((k) => getWorkout(k).style !== 'rest')).length
+  const minutes = scheduled.flatMap((w) => w.minutes ?? [])
+  const [min, max] = [Math.min(...minutes), Math.max(...minutes)]
+  return [
+    `${Math.ceil(template.length / 7)} weeks`,
+    `${active} days a week`,
+    minutes.length > 0 ? (min === max ? `${min} min` : `${min}–${max} min`) : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+
+/** The workouts scheduled on day 1, so the choice is concrete. */
 function day1Of(program: ProgramRef): string {
   return getTemplate(program)[0]
     .workouts.map((key) => getWorkout(key).name)
@@ -37,7 +64,7 @@ const secondaryButton =
   'inline-flex min-h-11 items-center rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
 
 /**
- * The no-import entry path (US-085): pick a start date, pick a variant, go. Body
+ * The no-import entry path (US-085): pick a start date, pick a program, go. Body
  * stats and targets stay optional — the schedule only needs the date, and Settings
  * covers the rest whenever the user gets to it.
  */
@@ -112,27 +139,30 @@ export function StartPage() {
           <div
             role="radiogroup"
             aria-label="Program"
-            className="mt-3 flex flex-col gap-2 sm:flex-row"
+            className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {VARIANTS.map((variant) => (
+            {PROGRAMS.map((option) => (
               <button
-                key={variant.value.variant}
+                key={`${option.value.suite}:${option.value.variant}`}
                 type="button"
                 role="radio"
-                aria-checked={program.variant === variant.value.variant}
-                onClick={() => setProgram(variant.value)}
-                className={`flex-1 rounded-lg border p-3 text-left transition-colors ${
-                  program.variant === variant.value.variant
+                aria-checked={isSame(program, option.value)}
+                onClick={() => setProgram(option.value)}
+                className={`flex flex-col items-start rounded-lg border p-3 text-left transition-colors ${
+                  isSame(program, option.value)
                     ? 'border-red-600 bg-red-50 dark:bg-red-950/30'
                     : 'border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800'
                 }`}
               >
-                <span className="text-sm font-semibold">{variant.label}</span>
+                <span className="text-sm font-semibold">{option.label}</span>
+                <span className="mt-0.5 block text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                  {factsOf(option.value)}
+                </span>
                 <span className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400">
-                  {variant.hint}
+                  {option.hint}
                 </span>
                 <span className="mt-1 block text-xs text-zinc-500 dark:text-zinc-400">
-                  Day 1: {day1Of(variant.value)}
+                  Day 1: {day1Of(option.value)}
                 </span>
               </button>
             ))}

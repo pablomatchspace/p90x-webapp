@@ -1,3 +1,4 @@
+import { getWorkout } from '@/lib/shared'
 import type { DayStatus, WorkoutState } from '@/lib/schedule'
 import type { ChipTone } from './Chip'
 
@@ -16,6 +17,7 @@ export const SHORT_CODES: Record<string, string> = {
   'cardio-x': 'CARD',
   'x-stretch': 'STR',
   rest: 'REST',
+  'rest-day': 'REST',
   // E33 Generation Next
   'gn-push-strength': 'PUSH',
   'gn-pull-strength': 'PULL',
@@ -33,8 +35,16 @@ export const SHORT_CODES: Record<string, string> = {
   'gn-myofascial-release': 'MFR',
 }
 
+/**
+ * Library workouts (E43) are coded by their group: "Chest" → CHEST, initials for
+ * longer names ("Lower Body" → LB, "Legs & Glutes" → L&G, "Back/Biceps" → B/B).
+ */
 export function shortCode(workoutKey: string): string {
-  return SHORT_CODES[workoutKey] ?? workoutKey.slice(0, 4).toUpperCase()
+  const code = SHORT_CODES[workoutKey]
+  if (code !== undefined) return code
+  const group = getWorkout(workoutKey).group ?? workoutKey
+  const parts = group.split(/\s*([/&])\s*|\s+/).filter(Boolean)
+  return (parts.length === 1 ? group.slice(0, 5) : parts.map((p) => p[0]).join('')).toUpperCase()
 }
 
 export const DAY_STATUS_LABELS: Record<DayStatus, string> = {

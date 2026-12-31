@@ -51,7 +51,9 @@ export function ProgramStatusBar() {
         <span className="font-semibold">{headline}</span>
         {current?.kind === 'program' ? (
           <span className="text-sm text-zinc-500 dark:text-zinc-400">
-            {[`Week ${current.week}`, phaseLabel(current.phase)].filter(Boolean).join(' · ')}
+            {[`Week ${current.week}`, phaseLabel(schedule.program, current.phase)]
+              .filter(Boolean)
+              .join(' · ')}
           </span>
         ) : null}
         {current?.kind === 'program' && current.recovery ? (

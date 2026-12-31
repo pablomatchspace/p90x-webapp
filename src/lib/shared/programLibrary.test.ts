@@ -1,0 +1,238 @@
+import { describe, expect, it } from 'vitest'
+import {
+  getTemplate,
+  getWorkout,
+  hasWorkoutIn,
+  loggableWorkoutsFor,
+  phaseLabel,
+  programLabel,
+  workouts,
+  workoutsFor,
+  type ProgramRef,
+} from './programData'
+import {
+  expandBlocks,
+  LIBRARY,
+  LIBRARY_FILES,
+  LIBRARY_SUITES,
+  type LibrarySuite,
+} from './programLibrary'
+import { appStateSchema, emptyState } from './schema'
+
+const ref = (suite: LibrarySuite): ProgramRef => ({ suite, variant: 'standard' })
+
+describe('expandBlocks (E43)', () => {
+  it('turns a circuit into rows and plays it round by round', () => {
+    const { exercises, focusOrder } = expandBlocks([
+      { name: 'Block 1', rounds: 2, reps: [12, 10], moves: ['Chest Press', 'Push-Up|reps'] },
+    ])
+    expect(exercises).toMatchObject([
+      { id: 'chest-press', rounds: 2, secondary: 'weight', block: 'Block 1', targets: [12, 10] },
+      { id: 'push-up', rounds: 2, secondary: 'mod', block: 'Block 1' },
+    ])
+    expect(focusOrder).toEqual([
+      ['chest-press', 0],
+      ['push-up', 0],
+      ['chest-press', 1],
+      ['push-up', 1],
+    ])
+  })
+
+  it('finishes every set of a move first when the block is straight sets', () => {
+    const { focusOrder } = expandBlocks([
+      { name: 'Sets', rounds: 2, straight: true, moves: ['Row', 'Curl'] },
+    ])
+    expect(focusOrder.map(([id]) => id)).toEqual(['row', 'row', 'curl', 'curl'])
+  })
+
+  it('lets one move of a superset have fewer sets', () => {
+    const { exercises, focusOrder } = expandBlocks([
+      { name: 'Super Set', rounds: 3, reps: [15, 12, 8], moves: ['Fly|2', 'Press'] },
+    ])
+    expect(exercises.map((e) => [e.id, e.rounds, e.targets])).toEqual([
+      ['fly', 2, [15, 12]],
+      ['press', 3, [15, 12, 8]],
+    ])
+    expect(focusOrder.map(([id, r]) => `${id}${r}`)).toEqual([
+      'fly0',
+      'press0',
+      'fly1',
+      'press1',
+      'press2',
+    ])
+  })
+
+  it('logs holds in seconds and keeps a repeated move apart', () => {
+    const { exercises } = expandBlocks([
+      { name: 'A', rounds: 1, reps: [10], moves: ['Curl', 'Plank|sec'] },
+      { name: 'B', rounds: 1, moves: ['Curl'] },
+    ])
+    expect(exercises.map((e) => [e.id, e.name, e.secondary, e.targets])).toEqual([
+      ['curl', 'Curl', 'weight', [10]],
+      ['plank-sec', 'Plank (sec)', undefined, undefined],
+      ['curl-2', 'Curl (2)', 'weight', undefined],
+    ])
+  })
+})
+
+describe.each(LIBRARY_SUITES)('%s data (E43)', (suite) => {
+  const file = LIBRARY_FILES[suite]
+  const program = LIBRARY[suite]
+
+  it('is filed under its own id and has unique workout keys across every program', () => {
+    expect(file.id).toBe(suite)
+    for (const w of file.workouts) {
+      expect(
+        workouts.filter((x) => x.key === w.key),
+        w.key,
+      ).toHaveLength(1)
+    }
+  })
+
+  it('schedules exactly its required workouts, in full weeks', () => {
+    const scheduled = new Set(getTemplate(ref(suite)).flatMap((d) => d.workouts))
+    for (const key of scheduled) expect(hasWorkoutIn(suite, key), key).toBe(true)
+    for (const w of file.workouts) {
+      expect(scheduled.has(w.key), `${w.key} (${w.style})`).toBe(w.style !== 'bonus')
+    }
+    file.weeks.forEach((week, i) => {
+      if (i < file.weeks.length - 1) expect(week.days, `week ${i + 1}`).toHaveLength(7)
+      expect(week.phase !== undefined, `week ${i + 1}`).toBe(program.phases.length > 0)
+    })
+    expect(program.template.map((d) => d.day)).toEqual(program.template.map((_, i) => i + 1))
+  })
+
+  it('gives every strength workout loggable rows that focus mode plays once per set', () => {
+    for (const w of program.workouts) {
+      expect(w.exercises !== undefined, w.key).toBe(w.style === 'strength')
+      const exercises = w.exercises ?? []
+      expect(new Set(exercises.map((e) => e.id)).size, w.key).toBe(exercises.length)
+      for (const e of exercises) {
+        expect(e.rounds, `${w.key}/${e.id}`).toBeGreaterThanOrEqual(1)
+        expect(e.rounds, `${w.key}/${e.id}`).toBeLessThanOrEqual(10)
+        if (e.targets !== undefined) expect(e.targets, `${w.key}/${e.id}`).toHaveLength(e.rounds)
+      }
+      const sets = exercises.reduce((n, e) => n + e.rounds, 0)
+      expect(new Set((w.focusOrder ?? []).map(String)).size, w.key).toBe(sets)
+      expect(w.focusOrder ?? [], w.key).toHaveLength(sets)
+    }
+  })
+
+  it.runIf(file.rolling)(
+    'uses one name for one kind of move, so "last time" compares like with like',
+    () => {
+      const kinds = new Map<string, Set<string>>()
+      for (const e of program.workouts.flatMap((w) => w.exercises ?? [])) {
+        const id = e.id.replace(/-\d+$/, '')
+        kinds.set(id, (kinds.get(id) ?? new Set()).add(e.secondary ?? 'single'))
+      }
+      expect([...kinds].filter(([, k]) => k.size > 1).map(([id]) => id)).toEqual([])
+    },
+  )
+
+  it('can be stored as the running program', () => {
+    const state = emptyState()
+    state.settings.program = ref(suite)
+    expect(appStateSchema.safeParse(state).success).toBe(true)
+  })
+})
+
+describe('library calendars (E43, golden master vs the official calendars)', () => {
+  const week = (suite: LibrarySuite, n: number) =>
+    getTemplate(ref(suite))
+      .filter((d) => d.week === n)
+      .map((d) => d.workouts.map((k) => getWorkout(k).name).join(' + '))
+
+  it.each([
+    ['p90x3', 90],
+    ['p90x2', 84],
+    ['body-beast', 84],
+    ['max-built', 63],
+    ['ten-max-built', 28],
+    ['liift4', 56],
+    ['speed-train', 56],
+  ] as const)('%s runs %i days', (suite, days) => {
+    expect(getTemplate(ref(suite))).toHaveLength(days)
+  })
+
+  it('P90X3 Classic: weeks 1, 10 and the six-day transition week 13', () => {
+    expect(week('p90x3', 1)).toEqual([
+      'Total Synergistics',
+      'Agility X',
+      'X3 Yoga',
+      'The Challenge',
+      'CVX',
+      'The Warrior',
+      'Dynamix',
+    ])
+    expect(week('p90x3', 10)).toEqual([
+      'Decelerator',
+      'MMX',
+      'Eccentric Upper',
+      'Triometrics',
+      'Pilates X',
+      'Eccentric Lower',
+      'Dynamix',
+    ])
+    expect(week('p90x3', 13)).toEqual([
+      'Isometrix',
+      'Accelerator',
+      'Pilates X',
+      'X3 Yoga',
+      'Dynamix',
+      'Dynamix',
+    ])
+    const recovery = getTemplate(ref('p90x3')).filter((d) => d.recovery)
+    expect([...new Set(recovery.map((d) => d.week))]).toEqual([4, 8, 13])
+  })
+
+  it('P90X2: four weeks per phase', () => {
+    expect(getTemplate(ref('p90x2')).map((d) => d.phase)).toEqual(
+      Array.from({ length: 84 }, (_, i) => Math.floor(i / 28) + 1),
+    )
+    expect(week('p90x2', 5)).toEqual([
+      'Chest + Back + Balance + X2 Ab Ripper',
+      'X2 Plyocide',
+      'Rest',
+      'X2 Shoulders + Arms + X2 Ab Ripper',
+      'X2 Yoga',
+      'Base + Back + X2 Ab Ripper',
+      'Rest',
+    ])
+  })
+
+  it('Body Beast HUGE: the rest day moves through the weeks', () => {
+    const rests = getTemplate(ref('body-beast'))
+      .filter((d) => d.workouts[0] === 'rest-day')
+      .map((d) => d.day)
+    expect(rests).toEqual([6, 11, 16, 27, 33, 39, 45, 51, 57, 63, 68, 74, 81])
+  })
+
+  it('MAX BUILT: five lifting days, rest on days 4 and 7', () => {
+    expect(week('max-built', 7)).toEqual([
+      'Chest 3',
+      'Arms 3',
+      'Back 3',
+      'Rest',
+      'Shoulders 3',
+      'Legs & Glutes 3',
+      'Rest',
+    ])
+  })
+})
+
+describe('library programs in the program API (E43)', () => {
+  it('labels programs and phases by their own names', () => {
+    expect(programLabel(ref('liift4'))).toBe('LIIFT4')
+    expect(phaseLabel(ref('liift4'), 2)).toBe('Shred It')
+    expect(phaseLabel(ref('speed-train'), null)).toBeNull()
+    expect(phaseLabel({ suite: 'p90x', variant: 'lean' }, 2)).toBe('Phase 2')
+  })
+
+  it('scopes workouts to the program', () => {
+    expect(hasWorkoutIn('liift4', 'l4-w1d1')).toBe(true)
+    expect(hasWorkoutIn('p90x', 'l4-w1d1')).toBe(false)
+    expect(workoutsFor('max-built').some((w) => w.key === 'chest-back')).toBe(false)
+    expect(loggableWorkoutsFor('max-built')).toHaveLength(15)
+  })
+})

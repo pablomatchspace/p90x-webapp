@@ -95,7 +95,7 @@ describe('appStateSchema', () => {
     expect(appStateSchema.safeParse(badRemap).success).toBe(false)
   })
 
-  it('accepts 5-round exercise entries (E33 finishers) but not 6', () => {
+  it('accepts up to 10 rounds per exercise (E43 pyramids and drop sets) but not 11', () => {
     const entryWith = (n: number) => ({
       ...emptyState(),
       workoutLogs: {
@@ -111,8 +111,8 @@ describe('appStateSchema', () => {
         },
       },
     })
-    expect(appStateSchema.safeParse(entryWith(5)).success).toBe(true)
-    expect(appStateSchema.safeParse(entryWith(6)).success).toBe(false)
+    expect(appStateSchema.safeParse(entryWith(10)).success).toBe(true)
+    expect(appStateSchema.safeParse(entryWith(11)).success).toBe(false)
   })
 
   it('stores the program as a suite/variant ref (E33)', () => {

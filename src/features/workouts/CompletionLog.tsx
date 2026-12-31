@@ -4,7 +4,7 @@ import { formatLong, phaseLabel, todayISO } from '@/lib/shared'
 import type { WorkoutDef } from '@/lib/shared'
 import type { ProgramDay } from '@/lib/schedule'
 import { setSessionNotes } from '@/state/actions'
-import { useWorkoutSessions } from '@/state/selectors'
+import { useSettings, useWorkoutSessions } from '@/state/selectors'
 import { hasTimeline } from '@/lib/workouts'
 import { CompletionButtons } from './CompletionButtons'
 
@@ -20,6 +20,7 @@ export function CompletionLog({
   occurrences: ProgramDay[]
 }) {
   const sessions = useWorkoutSessions(def.key)
+  const { program } = useSettings()
   const today = todayISO()
 
   return (
@@ -40,7 +41,7 @@ export function CompletionLog({
                   </Link>
                 </h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  {[`Day ${day.day}`, phaseLabel(day.phase)].filter(Boolean).join(' · ')}
+                  {[`Day ${day.day}`, phaseLabel(program, day.phase)].filter(Boolean).join(' · ')}
                   {day.recovery ? ' · Recovery week' : ''}
                 </p>
               </div>

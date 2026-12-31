@@ -60,6 +60,7 @@ Single persona: **the athlete-owner** — metric units, digital-scale user, mid-
 | D8  | Extras                  | **All in**: free-form notes page, Lean-variant toggle, body-fat calculators (Navy/3-site/7-site)                                                                |
 | D9  | Generation Next scoring | **Reuse the Classic engine** (E33): dumbbell rows are R×W/rwDivisor averaged over 3–5 rounds; the 2-round drop penalty never applies                            |
 | D10 | Generation Next logging | **Follow the videos** (E36): bodyweight moves log reps + modified reps (scored like knee/chair rows), holds log seconds; focus mode plays rounds in video order |
+| D11 | Library scoring         | **Classic engine without the drop penalty** (E43): library programs plan later sets with fewer reps, so a lower second set is not fatigue                       |
 
 Supporting defaults: Tailwind CSS for styling; Zustand for state; hand-rolled SVG for charts (no chart library); Zod for import validation; `vite-plugin-pwa` for the service worker; dates handled as local-calendar ISO strings (`YYYY-MM-DD`, no UTC conversion); light/dark theme via system preference.
 
@@ -387,6 +388,7 @@ The table below is a snapshot; the **living record** is the story index
 | [E40 — FFMI statistic, scale and validated TDEE](epics/E40-ffmi-tdee-science.md)      | US-177 → US-179 | ✅ delivered |
 | [E41 — Feature switches](epics/E41-feature-switches.md)                               | US-180 → US-184 | ✅ delivered |
 | [E42 — Programs of any length](epics/E42-any-length-programs.md)                      | US-185 → US-186 | ✅ delivered |
+| [E43 — BODi program library](epics/E43-program-library.md)                            | US-187 → US-191 | ✅ delivered |
 
 E22/E24 carve an exception out of the §3 "Nutrition" non-goal: the excluded
 workbook nutrition _sheets_ stay excluded, but the app now derives calorie and

@@ -1,9 +1,8 @@
 import type { Pt } from '@/lib/shared'
 import { diffDays } from '@/lib/shared'
-import { getWorkout } from '@/lib/shared'
-import { workoutTotalTrend } from '@/lib/workouts'
+import { progressTracksFor, type ProgramSuite, type WorkoutDef } from '@/lib/shared'
+import { sessionsByDay, workoutTotalTrend } from '@/lib/workouts'
 import { materialize } from '@/lib/schedule'
-import type { Session } from '@/lib/shared'
 import { bodyValue, type BodyOutcomeKey, type RoundData } from './roundReport'
 
 /**
@@ -41,31 +40,30 @@ export function bodySeriesByDay(data: RoundData, key: BodyOutcomeKey): Pt[] {
   return points
 }
 
-/** A workout's session net totals across a round, x = occurrence index (1-based). */
-export function netSeriesByOccurrence(data: RoundData, workoutKey: string): Pt[] {
+/** The progress track (a workout, or a rolling program's group) behind a comparison key. */
+export function comparedTrack(suite: ProgramSuite, key: string): WorkoutDef {
+  const track = progressTracksFor(suite).find((t) => t.key === key)
+  if (track === undefined) throw new Error(`Unknown progress track: ${key}`)
+  return track
+}
+
+/** A track's session net totals across a round, x = occurrence index (1-based). */
+export function netSeriesByOccurrence(data: RoundData, key: string): Pt[] {
   const schedule = materialize(data.program, data.startDate, data.scheduleOps)
-  const sessions: ReadonlyMap<string, Session> = new Map(
-    (data.workoutLogs[workoutKey]?.sessions ?? []).map((s) => [s.programDayId, s]),
-  )
-  const { totals } = workoutTotalTrend(
-    schedule,
-    getWorkout(workoutKey),
-    sessions,
-    data.snapshot.scoring,
-  )
+  const track = comparedTrack(data.program.suite, key)
+  const sessions = sessionsByDay(data.workoutLogs, track.members ?? [track.key])
+  const { totals } = workoutTotalTrend(schedule, track, sessions, data.snapshot.scoring)
   return totals.map((total, i) => ({ x: i + 1, y: total }))
 }
 
-/** Workout keys with at least one logged net total in either round. */
+/** Track keys with at least one logged net total in either round (both of the same suite, E33). */
 export function comparableWorkouts(a: RoundData, b: RoundData): string[] {
-  const keys = new Set([...Object.keys(a.workoutLogs), ...Object.keys(b.workoutLogs)])
-  return [...keys]
-    .filter((key) => {
-      const style = getWorkout(key).style
-      if (style !== 'strength' && style !== 'arx') return false
-      return [a, b].some((data) =>
-        netSeriesByOccurrence(data, key).some((point) => point.y !== null),
-      )
-    })
-    .sort((x, y) => getWorkout(x).name.localeCompare(getWorkout(y).name))
+  return progressTracksFor(a.program.suite)
+    .filter((track) =>
+      [a, b].some((data) =>
+        netSeriesByOccurrence(data, track.key).some((point) => point.y !== null),
+      ),
+    )
+    .sort((x, y) => x.name.localeCompare(y.name))
+    .map((track) => track.key)
 }

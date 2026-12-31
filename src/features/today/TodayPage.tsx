@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
 import { addDays, compareISO, formatLong, isISODate, todayISO, type ISODate } from '@/lib/shared'
-import { getWorkout, phaseLabel, workoutsFor } from '@/lib/shared'
+import { getWorkout, phaseLabel, REST_DAY, workoutsFor, type ProgramSuite } from '@/lib/shared'
 import { p90xPlanPhase } from '@/lib/nutrition'
 import { gearForWorkouts, hasTimeline } from '@/lib/workouts'
 import type { ProgramDay } from '@/lib/schedule'
@@ -26,14 +26,15 @@ import { setCompletionStatus, setWorkoutCompleted } from '@/state/actions'
 import { useSchedule, useSessionIndex } from '@/state/selectors'
 
 /**
- * E33 U165: Generation Next's optional 5-minute fivers. Adding one logs it done
- * on this program day (its own session, never part of the day's status or
- * adherence); its card then offers the usual completion buttons to undo.
+ * E33 U165: optional add-ons — Generation Next's 5-minute fivers and the
+ * library programs' extras (E43). Adding one logs it done on this program day
+ * (its own session, never part of adherence); its card then offers the usual
+ * completion buttons to undo.
  */
-function BonusAddOns({ day }: { day: ProgramDay }) {
+function BonusAddOns({ day, suite }: { day: ProgramDay; suite: ProgramSuite }) {
   const index = useSessionIndex()
   const sessions = index.get(day.programDayId)
-  const bonuses = workoutsFor('gennext').filter((w) => w.style === 'bonus')
+  const bonuses = workoutsFor(suite).filter((w) => w.style === 'bonus')
   const added = bonuses.filter((w) => sessions?.get(w.key) !== undefined)
   const available = bonuses.filter((w) => sessions?.get(w.key) === undefined)
   return (
@@ -48,7 +49,9 @@ function BonusAddOns({ day }: { day: ProgramDay }) {
       ))}
       {available.length > 0 ? (
         <Card>
-          <h2 className="text-sm font-semibold">Add a 5-minute bonus</h2>
+          <h2 className="text-sm font-semibold">
+            {suite === 'gennext' ? 'Add a 5-minute bonus' : 'Add an optional workout'}
+          </h2>
           <div className="mt-2 flex flex-wrap gap-2">
             {available.map((w) => (
               <button
@@ -234,7 +237,7 @@ export function TodayPage() {
           ? [
               `Day ${day.day} of ${schedule.programDays}`,
               `Week ${day.week}`,
-              phaseLabel(day.phase),
+              phaseLabel(schedule.program, day.phase),
               day.recovery ? 'Recovery week' : null,
             ]
               .filter(Boolean)
@@ -283,6 +286,16 @@ export function TodayPage() {
             later.
           </p>
         </Card>
+      ) : day.workouts.includes(REST_DAY.key) ? (
+        <>
+          <Card>
+            <h2 className="font-semibold">Rest day</h2>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              Nothing scheduled — recover for the next workout.
+            </p>
+          </Card>
+          <BonusAddOns day={day} suite={schedule.program.suite} />
+        </>
       ) : day.workouts.every((k) => getWorkout(k).style === 'rest') ? (
         <WorkoutCard
           day={day}
@@ -302,7 +315,7 @@ export function TodayPage() {
           {day.workouts.map((key) => (
             <WorkoutCard key={key} day={day} workoutKey={key} />
           ))}
-          {schedule.program.suite === 'gennext' ? <BonusAddOns day={day} /> : null}
+          <BonusAddOns day={day} suite={schedule.program.suite} />
         </>
       )}
 

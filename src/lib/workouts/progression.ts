@@ -47,7 +47,7 @@ export function workoutTotalTrend(
   sessions: ReadonlyMap<string, Session>,
   scoring: ScoringSettings,
 ): { occurrences: ProgramDay[]; totals: (number | null)[] } {
-  const occurrences = workoutOccurrences(schedule, workout.key)
+  const occurrences = workoutOccurrences(schedule, workout.members ?? workout.key)
   const totals = occurrences.map((occ) => {
     const t = sessionTotals(sessions.get(occ.programDayId), workout, scoring)
     return t.entered > 0 ? t.net : null
@@ -61,7 +61,7 @@ export function workoutProgression(
   sessions: ReadonlyMap<string, Session>,
   scoring: ScoringSettings,
 ): Progression {
-  const occurrences = workoutOccurrences(schedule, workout.key)
+  const occurrences = workoutOccurrences(schedule, workout.members ?? workout.key)
 
   const series: ProgressionSeries[] = (workout.exercises ?? []).map((exercise) => ({
     exerciseId: exercise.id,

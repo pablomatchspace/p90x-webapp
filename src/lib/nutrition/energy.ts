@@ -1,4 +1,5 @@
 import type { Sex } from '@/lib/body'
+import { getWorkout, hasWorkout, type Effort } from '@/lib/shared'
 
 /**
  * Factorial energy expenditure (E40) — replaces the flat BMR × 1.55 of E22.
@@ -139,9 +140,28 @@ export const WORKOUT_ENERGY: Record<string, WorkoutEnergySpec> = {
   'gn-myofascial-release': { minutes: 25, met: 2.3, source: `${MOBILITY}; ≈ authored timeline` },
 }
 
+/** E43: library workouts store minutes and an effort class; same Compendium entries as above. */
+const EFFORT_MET: Record<Effort, number> = {
+  strength: 6.0,
+  circuit: 5.8,
+  hiit: 7.5,
+  cardio: 6.0,
+  martial: 5.3,
+  yoga: 4.0,
+  mobility: 2.3,
+}
+
+function energySpec(key: string): Pick<WorkoutEnergySpec, 'minutes' | 'met'> | undefined {
+  if (Object.hasOwn(WORKOUT_ENERGY, key)) return WORKOUT_ENERGY[key]
+  if (!hasWorkout(key)) return undefined
+  const { style, minutes, effort } = getWorkout(key)
+  if (style === 'bonus' || minutes === undefined || effort === undefined) return undefined
+  return { minutes, met: EFFORT_MET[effort] }
+}
+
 /** Net exercise kcal for one session of `key` at `weightKg`; 0 for rest, bonus and unknown keys. */
 export function workoutKcal(key: string, weightKg: number): number {
-  const spec = WORKOUT_ENERGY[key]
+  const spec = energySpec(key)
   if (spec === undefined) return 0
   return (spec.met - 1) * weightKg * (spec.minutes / 60)
 }

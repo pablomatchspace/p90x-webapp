@@ -1,0 +1,534 @@
+{
+  "id": "max-built",
+  "label": "MAX BUILT",
+  "trainer": "Shaun T",
+  "hint": "Nine weeks of heavy dumbbell lifting, five days a week, one body part a day.",
+  "rolling": false,
+  "phases": ["Foundational Strength", "Muscle Density Development", "Maximum Growth"],
+  "workouts": [
+    {
+      "key": "mb-chest-1",
+      "name": "Chest 1",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [8, 8, 8, 8],
+          "moves": ["Bench Press", "Pullover", "Incline Bench Fly", "Incline Press"],
+          "straight": true
+        },
+        {
+          "name": "Superset",
+          "rounds": 4,
+          "reps": [8, 8, 8, 8],
+          "moves": ["Standing Squeeze Press", "Push-Up|reps"]
+        }
+      ]
+    },
+    {
+      "key": "mb-arms-1",
+      "name": "Arms 1",
+      "group": "Arms",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [8, 8, 8, 8],
+          "moves": [
+            "Incline Curl",
+            "Dual Hammer Curl",
+            "1 1/2 Wide Curl",
+            "Overhead Tricep Extension",
+            "Close Grip Press"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-back-1",
+      "name": "Back 1",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [8, 8, 8, 8],
+          "moves": [
+            "Close Grip Bent Over Row",
+            "Pullover",
+            "Bent Over Fly",
+            "Incline Chest Supported Row",
+            "Single Arm Dead Stop Row",
+            "J Row"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-shoulders-1",
+      "name": "Shoulders 1",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [8, 8, 8, 8],
+          "moves": [
+            "Single Arm Arnold Press",
+            "Upright Row",
+            "Lateral Raise",
+            "Rear Delt Raise",
+            "Front Raise",
+            "Push Press"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-legs-glutes-1",
+      "name": "Legs & Glutes 1",
+      "group": "Legs & Glutes",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [8, 8, 8, 8],
+          "moves": [
+            "Romanian Deadlift",
+            "Alternating Squat Pull",
+            "Bulgarian Split Squat",
+            "Butterfly Glute Bridge",
+            "Suitcase Squat",
+            "Pulse Squat"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-chest-2",
+      "name": "Chest 2",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [12, 12, 12, 12],
+          "moves": [
+            "Incline Press",
+            "Flat Bench Fly",
+            "Reverse Grip Press",
+            "Bench Press With Pulse",
+            "Dual Raise"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-arms-2",
+      "name": "Arms 2",
+      "group": "Arms",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [12, 12, 12, 12],
+          "moves": [
+            "Dual Curl",
+            "Cross Body Hammer Curl",
+            "Close Grip Curl",
+            "Overhead Tricep Extension",
+            "Bent Over Tricep Extension"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-back-2",
+      "name": "Back 2",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [12, 12, 12, 12],
+          "moves": [
+            "Single Arm Row",
+            "Pullover",
+            "Hip Fly",
+            "Chest Supported Fly",
+            "Underhand Row",
+            "Rack Pull"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-shoulders-2",
+      "name": "Shoulders 2",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [12, 12, 12, 12],
+          "moves": [
+            "Arnold Press",
+            "Front Raise",
+            "Shoulder Press",
+            "Lateral Raise",
+            "Upright Row",
+            "Rear Delt Fly"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-legs-glutes-2",
+      "name": "Legs & Glutes 2",
+      "group": "Legs & Glutes",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [12, 12, 12, 12],
+          "moves": [
+            "Sumo Squat",
+            "Single Leg Kickstand Romanian Deadlift",
+            "Dead Stop Squat Pull",
+            "Elevated Glute Bridge",
+            "Goblet Bench Squat",
+            "Goblet Deep Squat"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-chest-3",
+      "name": "Chest 3",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [18, 18, 8, 8],
+          "moves": ["Pullover", "Incline Press", "Flat Bench Fly", "Rotating Press", "Crush Press"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-arms-3",
+      "name": "Arms 3",
+      "group": "Arms",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [18, 18, 8, 8],
+          "moves": ["Bicep Curl", "Skull Crusher", "M Curl", "Reciprocating Hammer Curl"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-back-3",
+      "name": "Back 3",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 4,
+          "reps": [18, 18, 8, 8],
+          "moves": ["Bent Over Fly", "Chest Supported Row"],
+          "straight": true
+        },
+        {
+          "name": "Row sets 1-2",
+          "rounds": 2,
+          "reps": [18, 18],
+          "moves": ["Dual Bent Over Row"],
+          "straight": true
+        },
+        {
+          "name": "Row sets 3-4",
+          "rounds": 2,
+          "reps": [8, 8],
+          "moves": ["Single Arm Dead Stop Row"],
+          "straight": true
+        },
+        {
+          "name": "Block 2",
+          "rounds": 4,
+          "reps": [18, 18, 8, 8],
+          "moves": ["Pullover", "J Row", "Hip Fly"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-shoulders-3",
+      "name": "Shoulders 3",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Sets",
+          "rounds": 4,
+          "reps": [18, 18, 8, 8],
+          "moves": [
+            "Upright Row",
+            "Rear Delt Fly",
+            "Shoulder Press",
+            "Front Raise",
+            "Lateral Raise",
+            "Arnold Press"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-legs-glutes-3",
+      "name": "Legs & Glutes 3",
+      "group": "Legs & Glutes",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Squat sets 1-2",
+          "rounds": 2,
+          "reps": [18, 18],
+          "moves": ["Goblet Squat"],
+          "straight": true
+        },
+        {
+          "name": "Squat sets 3-4",
+          "rounds": 2,
+          "reps": [8, 8],
+          "moves": ["1 1/2 Goblet Squat"],
+          "straight": true
+        },
+        {
+          "name": "Split sets 1-2",
+          "rounds": 2,
+          "reps": [18, 18],
+          "moves": ["Pulse Split Squat"],
+          "straight": true
+        },
+        {
+          "name": "Split sets 3-4",
+          "rounds": 2,
+          "reps": [8, 8],
+          "moves": ["Bulgarian Split Squat"],
+          "straight": true
+        },
+        {
+          "name": "Pull sets 1-2",
+          "rounds": 2,
+          "reps": [18, 18],
+          "moves": ["Alternating Squat Pull"],
+          "straight": true
+        },
+        {
+          "name": "Pull sets 3-4",
+          "rounds": 2,
+          "reps": [8, 8],
+          "moves": ["Single Arm Dead Stop Squat Pull"],
+          "straight": true
+        },
+        {
+          "name": "Finish",
+          "rounds": 4,
+          "reps": [18, 18, 8, 8],
+          "moves": ["Glute Bridge", "Suitcase Squat", "Deep Sumo Squat"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "mb-abs",
+      "name": "Abs",
+      "group": "Abs",
+      "style": "bonus",
+      "minutes": 10,
+      "effort": "strength"
+    }
+  ],
+  "weeks": [
+    {
+      "phase": 1,
+      "days": [
+        "mb-chest-1",
+        "mb-arms-1",
+        "mb-back-1",
+        "rest",
+        "mb-shoulders-1",
+        "mb-legs-glutes-1",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "mb-chest-1",
+        "mb-arms-1",
+        "mb-back-1",
+        "rest",
+        "mb-shoulders-1",
+        "mb-legs-glutes-1",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "mb-chest-1",
+        "mb-arms-1",
+        "mb-back-1",
+        "rest",
+        "mb-shoulders-1",
+        "mb-legs-glutes-1",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "mb-chest-2",
+        "mb-arms-2",
+        "mb-back-2",
+        "rest",
+        "mb-shoulders-2",
+        "mb-legs-glutes-2",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "mb-chest-2",
+        "mb-arms-2",
+        "mb-back-2",
+        "rest",
+        "mb-shoulders-2",
+        "mb-legs-glutes-2",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "mb-chest-2",
+        "mb-arms-2",
+        "mb-back-2",
+        "rest",
+        "mb-shoulders-2",
+        "mb-legs-glutes-2",
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "mb-chest-3",
+        "mb-arms-3",
+        "mb-back-3",
+        "rest",
+        "mb-shoulders-3",
+        "mb-legs-glutes-3",
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "mb-chest-3",
+        "mb-arms-3",
+        "mb-back-3",
+        "rest",
+        "mb-shoulders-3",
+        "mb-legs-glutes-3",
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "mb-chest-3",
+        "mb-arms-3",
+        "mb-back-3",
+        "rest",
+        "mb-shoulders-3",
+        "mb-legs-glutes-3",
+        "rest"
+      ]
+    }
+  ]
+}

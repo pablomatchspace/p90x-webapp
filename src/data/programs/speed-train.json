@@ -1,0 +1,1052 @@
+{
+  "id": "speed-train",
+  "label": "25 Minute Speed Train",
+  "trainer": "Joel Freeman",
+  "hint": "25-minute timed strength workouts, six days a week plus mobility.",
+  "rolling": true,
+  "workouts": [
+    {
+      "key": "st-w1d1",
+      "name": "W1D1 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Goblet Squat", "Squat Pulse|sec"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Romanian Deadlift", "Banded Deadlift|reps"] },
+        {
+          "name": "Block 3",
+          "rounds": 1,
+          "moves": ["Split Squat", "Banded Single-Leg Deadlift|reps"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": ["Front Leg Pulse|sec", "Pigeon Calf Raise|reps", "Duck Calf Raise|reps"]
+        }
+      ]
+    },
+    {
+      "key": "st-w1d2",
+      "name": "W1D2 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Rotating Row"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Bow Pull|reps"] },
+        { "name": "Block 2", "rounds": 3, "moves": ["Chest Press"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Chest Pullover|reps"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Lateral Raise"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Banded Lateral Raise Pulse|sec"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Bicep Curl"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Hammer Curl Pulse|sec"] }
+      ]
+    },
+    {
+      "key": "st-w1d3",
+      "name": "W1D3 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "cardio",
+      "gear": ["dumbbells"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 1, "moves": ["Kneeling Chop"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Kneeling Rainbow"] },
+        { "name": "Block 4", "rounds": 1, "moves": ["Single-Leg Crunch"] }
+      ]
+    },
+    {
+      "key": "st-w1d4",
+      "name": "W1D4 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Sumo Squat"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Kickback|reps"] },
+        { "name": "Block 2", "rounds": 3, "moves": ["Single-Leg Deadlift"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Negative Lunge"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Split Squat Pulse|sec"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Glute Bridge"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Bridge Knee Opener|reps"] }
+      ]
+    },
+    {
+      "key": "st-w1d5",
+      "name": "W1D5 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Push-Up|reps", "Single-Arm Row|1"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Shoulder Press", "Reverse Fly"] },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["W Triceps Kickback", "Banded Lat Pulldown|reps"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Shoulder Extension Pulse|sec",
+            "Banded Row|reps",
+            "Banded Triceps Extension|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w1d6",
+      "name": "W1D6 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": ["Single-Arm Squat Clean|1", "Catcher to Plank|reps"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 2,
+          "moves": ["Hammer Curl to Press", "Plank Knee-to-Elbow|reps"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 1,
+          "moves": ["Split Squat to Row", "Reverse Lunge to Calf Raise|reps"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 2,
+          "moves": ["Push-Up with Leg Lift|reps", "Free Fall|reps"]
+        }
+      ]
+    },
+    {
+      "key": "st-w2d1",
+      "name": "W2D1 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Romanian Deadlift"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
+        { "name": "Block 2", "rounds": 3, "moves": ["Split Squat"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Front Leg Pulse|sec"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Goblet Squat"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Squat Pulse|sec"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Glute Bridge"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Single-Leg Bridge Pulse|sec"] }
+      ]
+    },
+    {
+      "key": "st-w2d2",
+      "name": "W2D2 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 25,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Shoulder Press", "Reverse Fly"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Push-Up|reps", "Single-Arm Row|1"] },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["Hammer Curl", "Hand-Release Triceps Push-Up|reps"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Lat Pulldown|reps",
+            "Banded Chest Fly Pulse|sec",
+            "Banded Bicep Curl Pulse|sec",
+            "Banded Lateral Raise Pulse|sec"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w2d3",
+      "name": "W2D3 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 25,
+      "effort": "cardio",
+      "gear": ["dumbbells"],
+      "blocks": [
+        { "name": "Block 2", "rounds": 2, "moves": ["Weighted Scissor Kick"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Kneeling Halo"] }
+      ]
+    },
+    {
+      "key": "st-w2d4",
+      "name": "W2D4 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 25,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Single-Leg Deadlift|1", "Dumbbell Swing"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Negative Lunge|1", "Reverse Lunge"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Sumo Squat", "Calf Raise"] },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Split Squat Pulse|sec",
+            "Duck Calf Raise|reps",
+            "Pigeon Calf Raise|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w2d5",
+      "name": "W2D5 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Chest Press"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Chest Pullover|reps"] },
+        { "name": "Block 2", "rounds": 3, "moves": ["Lateral Raise"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Rear Delt Pull|reps"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Rotating Row"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Banded Bow Pull|reps"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Bicep Curl"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Bicep Curl Pulse|sec"] }
+      ]
+    },
+    {
+      "key": "st-w2d6",
+      "name": "W2D6 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "moves": ["Split Squat to Floating Row", "Forward Lunge to Side Lunge|reps"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 2,
+          "moves": ["Wide Chest Press", "Triceps Push-Up to Frog|reps"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["Single-Arm Squat Clean|1", "Sumo Squat Pulse Jump|reps"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 2,
+          "moves": ["Bicep Curl to Lateral Raise", "Pike Knee-to-Elbow|reps"]
+        }
+      ]
+    },
+    {
+      "key": "st-w3d1",
+      "name": "W3D1 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Rotating Row"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Bow Pull|reps"] },
+        { "name": "Block 2 Single-Arm", "rounds": 1, "moves": ["Single-Arm Bicep Curl"] },
+        { "name": "Block 2", "rounds": 1, "moves": ["Bicep Curl"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Bicep Curl Pulse|sec"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Chest Fly"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Hand-Release Push-Up|reps"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Lateral Raise"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Lateral Raise Pulse|sec"] }
+      ]
+    },
+    {
+      "key": "st-w3d2",
+      "name": "W3D2 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Sumo Squat", "Lateral Lunge|1"] },
+        {
+          "name": "Block 2",
+          "rounds": 2,
+          "moves": ["Romanian Deadlift", "Banded Single-Leg Deadlift|reps|1"]
+        },
+        { "name": "Block 3", "rounds": 2, "moves": ["Calf Raise", "Split Squat|1"] },
+        { "name": "Burnout", "rounds": 1, "moves": ["Front Leg Pulse|sec", "Banded Kickback|reps"] }
+      ]
+    },
+    {
+      "key": "st-w3d3",
+      "name": "W3D3 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 25,
+      "effort": "cardio",
+      "gear": ["dumbbells"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Weighted Flutter Kick"] },
+        { "name": "Block 4", "rounds": 1, "moves": ["Single-Leg Crunch"] }
+      ]
+    },
+    {
+      "key": "st-w3d4",
+      "name": "W3D4 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 25,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Squeeze Press", "Pullover"] },
+        {
+          "name": "Block 2",
+          "rounds": 1,
+          "moves": ["Single-Arm Shoulder Press", "Single-Arm Front Raise"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["Single-Arm W Triceps Kickback|1", "Hammer Curl"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": ["Push-Up|reps", "Banded Rear Delt Pull|reps", "Banded Triceps Extension|reps"]
+        }
+      ]
+    },
+    {
+      "key": "st-w3d5",
+      "name": "W3D5 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Reverse Lunge"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Reverse Lunge to Calf Raise|reps"] },
+        { "name": "Block 2", "rounds": 3, "moves": ["Dumbbell Swing"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Goblet Squat"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Banded Side-Step Squat Pulse|reps"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Glute Bridge"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Bear Kickback|reps"] }
+      ]
+    },
+    {
+      "key": "st-w3d6",
+      "name": "W3D6 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": ["Narrow Squat to Press", "Lateral Lunge to Reverse Fly|1"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 2,
+          "moves": ["Romanian Deadlift to Row", "Reverse Lunge to Hammer Curl|1"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 1,
+          "moves": ["Pike Twisted Knee|reps", "Kneeling Front-to-Lateral Raise"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 2,
+          "moves": ["Push-Up with Leg Lift|reps", "Free Fall|reps"]
+        }
+      ]
+    },
+    {
+      "key": "st-w4d1",
+      "name": "W4D1 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Push-Up|reps", "Chest Fly"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Lateral Raise", "Single-Arm Bicep Curl|1"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Rotating Row", "Reverse Fly"] },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Lateral Raise Pulse|sec",
+            "Banded Wide Row|reps",
+            "Banded Triceps Extension|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w4d2",
+      "name": "W4D2 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Romanian Deadlift"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
+        { "name": "Block 2", "rounds": 3, "moves": ["Glute Bridge"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Bridge Knee Opener|reps"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Lateral Lunge"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Banded Side-Step Squat Pulse|reps"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Sumo Squat"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Front Leg Pulse|sec"] }
+      ]
+    },
+    {
+      "key": "st-w4d3",
+      "name": "W4D3 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "cardio",
+      "gear": ["dumbbells"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Kneeling Rainbow"] },
+        { "name": "Block 2", "rounds": 1, "moves": ["Kneeling Chop"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Weighted V-Up"] }
+      ]
+    },
+    {
+      "key": "st-w4d4",
+      "name": "W4D4 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Shoulder Press"] },
+        { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Straight-Arm Pulse|sec"] },
+        { "name": "Block 2 Single-Arm", "rounds": 1, "moves": ["Single-Arm Row"] },
+        { "name": "Block 2", "rounds": 1, "moves": ["Bent-Over Row"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Row|reps"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Chest Press"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Hand-Release Triceps Push-Up|reps"] },
+        { "name": "Block 4 Single-Arm", "rounds": 1, "moves": ["Single-Arm Hammer Curl"] },
+        { "name": "Block 4", "rounds": 1, "moves": ["Hammer Curl"] },
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Reverse Curl"] }
+      ]
+    },
+    {
+      "key": "st-w4d5",
+      "name": "W4D5 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Goblet Squat", "Reverse Lunge|1"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Dumbbell Swing", "Single-Leg Deadlift|1"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Calf Raise", "Split Squat|1"] },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Side Kick|reps",
+            "Banded Kickback|reps",
+            "Pigeon Calf Raise|reps",
+            "Duck Calf Raise|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w4d6",
+      "name": "W4D6 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": ["Hammer Curl to Press", "Forward Lunge to Side Lunge|reps|1"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 2,
+          "moves": ["Narrow-to-Regular Squat Pulse|reps", "High-Low Plank to Pike|reps"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["Sumo Squat Triple Pulse|reps", "Reverse Lunge to Calf Raise|reps|1"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 2,
+          "moves": ["Triceps Push-Up to Frog|reps", "Plank Hip Drop|reps"]
+        }
+      ]
+    },
+    {
+      "key": "st-w5d1",
+      "name": "W5D1 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Dirty Mofo",
+          "rounds": 5,
+          "moves": ["Goblet Squat", "Sumo Deadlift", "Glute Bridge", "Reverse Lunge"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "st-w5d2",
+      "name": "W5D2 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "mat"],
+      "blocks": [
+        {
+          "name": "Shoulders",
+          "rounds": 1,
+          "moves": ["Single-Arm Shoulder Press", "Shoulder Press"]
+        },
+        { "name": "Shoulders Burnout", "rounds": 1, "moves": ["Banded Straight-Arm Pulse|sec"] },
+        { "name": "Chest", "rounds": 3, "moves": ["Squeeze Press"] },
+        { "name": "Chest Burnout", "rounds": 1, "moves": ["Push-Up|reps"] },
+        { "name": "Back", "rounds": 1, "moves": ["Single-Arm Rotating Row", "Rotating Row"] },
+        { "name": "Back Burnout", "rounds": 1, "moves": ["Banded Bow Pull|reps"] },
+        {
+          "name": "Triceps",
+          "rounds": 1,
+          "moves": ["Single-Arm Triceps Kickback", "Triceps Kickback"]
+        },
+        { "name": "Triceps Burnout", "rounds": 1, "moves": ["Triceps Push-Up|reps"] }
+      ]
+    },
+    {
+      "key": "st-w5d3",
+      "name": "W5D3 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": ["Side Squat to Press", "Hammer Curl to Lateral Raise"]
+        },
+        { "name": "Block 2", "rounds": 2, "moves": ["Catcher|reps", "Split Squat to Row|1"] },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["Wide Chest Press", "Push-Up with Leg Lift|reps"]
+        },
+        {
+          "name": "Block 4",
+          "rounds": 2,
+          "moves": ["Super Bear Walkout|reps", "Weighted Bird Dog|1"]
+        }
+      ]
+    },
+    {
+      "key": "st-w5d4",
+      "name": "W5D4 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Sumo Squat", "Lateral Lunge|1"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Romanian Deadlift", "Split Squat|1"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Dumbbell Swing", "Calf Raise"] },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Forward Kick Pulse|sec",
+            "Banded Kickback|reps",
+            "Banded Side-Step Squat Pulse|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w5d5",
+      "name": "W5D5 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Dirty Mofo",
+          "rounds": 5,
+          "moves": ["Chest Press", "Lateral Raise", "Reverse Fly", "Bicep Curl"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "st-w5d6",
+      "name": "W5D6 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "cardio",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Weighted Flutter Kick"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Pullover Crunch"] }
+      ]
+    },
+    {
+      "key": "st-w6d1",
+      "name": "W6D1 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 1,
+          "moves": ["Single-Leg Deadlift", "Banded Single-Leg Deadlift|reps"]
+        },
+        { "name": "Block 2", "rounds": 2, "moves": ["Goblet Squat", "Sumo Deadlift"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Calf Raise", "Pulse Reverse Lunge|1"] },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Side-to-Back Kick|reps",
+            "Pigeon Calf Raise|reps",
+            "Duck Calf Raise|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w6d2",
+      "name": "W6D2 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Dirty Mofo",
+          "rounds": 5,
+          "moves": ["Squeeze Press", "Reverse Fly", "Shoulder Press", "Hammer Curl"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "st-w6d3",
+      "name": "W6D3 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": ["Single-Arm Squat Clean to Press|1", "Side Step Pulse Squat|reps"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 2,
+          "moves": ["Sumo Squat Pulse Jump|reps", "Forward Lunge to Hammer Curl|1"]
+        },
+        {
+          "name": "Block 3",
+          "rounds": 2,
+          "moves": ["Pike Knee-to-Elbow|reps", "Reverse Lunge to Calf Raise|reps|1"]
+        },
+        { "name": "Burnout", "rounds": 2, "moves": ["Triceps Push-Up|reps", "Free Fall|reps"] }
+      ]
+    },
+    {
+      "key": "st-w6d4",
+      "name": "W6D4 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Dirty Mofo",
+          "rounds": 5,
+          "moves": ["Dumbbell Swing", "Pulse Forward Lunge", "Sumo Squat", "Glute Bridge"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "st-w6d5",
+      "name": "W6D5 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "mat"],
+      "blocks": [
+        { "name": "Shoulders", "rounds": 1, "moves": ["Single-Arm Front Raise", "Front Raise"] },
+        { "name": "Shoulders Burnout", "rounds": 1, "moves": ["Banded Lateral Raise Pulse|sec"] },
+        { "name": "Back", "rounds": 3, "moves": ["Pullover"] },
+        { "name": "Back Burnout", "rounds": 1, "moves": ["Banded Pullover|reps"] },
+        { "name": "Chest", "rounds": 3, "moves": ["Squeeze Press"] },
+        { "name": "Chest Burnout", "rounds": 1, "moves": ["Banded Chest Fly|reps"] },
+        {
+          "name": "Triceps",
+          "rounds": 1,
+          "moves": ["Single-Arm Triceps Kickback", "Triceps Kickback"]
+        },
+        { "name": "Triceps Burnout", "rounds": 1, "moves": ["Hand-Release Triceps Push-Up|reps"] }
+      ]
+    },
+    {
+      "key": "st-w6d6",
+      "name": "W6D6 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "cardio",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Kneeling Rainbow"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Dumbbell Overhead Leg Extension"] },
+        { "name": "Block 4", "rounds": 2, "moves": ["Weighted Scissor Kick"] }
+      ]
+    },
+    {
+      "key": "st-w7d1",
+      "name": "W7D1 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "mat"],
+      "blocks": [
+        { "name": "Block 1 Pre-Fatigue", "rounds": 1, "moves": ["Push-Up|reps"] },
+        { "name": "Block 1", "rounds": 4, "moves": ["Chest Press"] },
+        { "name": "Block 2 Pre-Fatigue", "rounds": 1, "moves": ["Banded Bow Pull|reps"] },
+        { "name": "Block 2", "rounds": 4, "moves": ["Rotating Row"] },
+        { "name": "Block 3 Pre-Fatigue", "rounds": 1, "moves": ["Banded Lateral Raise Pulse|sec"] },
+        { "name": "Block 3", "rounds": 4, "moves": ["Lateral Raise"] },
+        { "name": "Block 4 Pre-Fatigue", "rounds": 1, "moves": ["Banded W Curl Pulse|sec"] },
+        { "name": "Block 4", "rounds": 4, "moves": ["Bicep Curl"] }
+      ]
+    },
+    {
+      "key": "st-w7d2",
+      "name": "W7D2 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 3, "moves": ["Sumo Deadlift"] },
+        { "name": "Block 1 Burnout", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Pulse Split Squat"] },
+        { "name": "Block 2 Burnout", "rounds": 1, "moves": ["Banded Forward Kick Pulse|sec"] },
+        { "name": "Block 3", "rounds": 3, "moves": ["Lateral Lunge"] },
+        { "name": "Block 3 Burnout", "rounds": 1, "moves": ["Banded Side Kick Pulse|sec"] },
+        { "name": "Block 4", "rounds": 3, "moves": ["Calf Raise"] },
+        { "name": "Block 4 Burnout", "rounds": 1, "moves": ["Pigeon Calf Raise|reps"] }
+      ]
+    },
+    {
+      "key": "st-w7d3",
+      "name": "W7D3 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Dirty Mofo",
+          "rounds": 5,
+          "moves": [
+            "Hammer Curl to Press",
+            "Plank Push-Up to Pike|reps",
+            "Goblet Squat to Reverse Lunge",
+            "Deadlift to Rotating Row"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "st-w7d4",
+      "name": "W7D4 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 25,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "mat"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Chest Fly", "Pullover"] },
+        {
+          "name": "Block 2",
+          "rounds": 1,
+          "moves": ["Single-Arm Shoulder Press", "Single-Arm Hammer Curl"]
+        },
+        { "name": "Block 3", "rounds": 2, "moves": ["Reverse Fly", "Pulse Triceps Kickback"] },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Straight-Arm Pulse|sec",
+            "Banded Row|reps",
+            "Banded Triceps Extension|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w7d5",
+      "name": "W7D5 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1 Pre-Fatigue",
+          "rounds": 1,
+          "moves": ["Banded Side-Step Squat Pulse|reps"]
+        },
+        { "name": "Block 1", "rounds": 4, "moves": ["Goblet Squat"] },
+        { "name": "Block 2 Pre-Fatigue", "rounds": 1, "moves": ["Banded Kickback|reps"] },
+        { "name": "Block 2", "rounds": 4, "moves": ["Pulse Reverse Lunge"] },
+        { "name": "Block 3 Pre-Fatigue", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
+        { "name": "Block 3", "rounds": 4, "moves": ["Romanian Deadlift"] },
+        { "name": "Block 4 Pre-Fatigue", "rounds": 1, "moves": ["Banded Glute Bridge March|reps"] },
+        { "name": "Block 4", "rounds": 4, "moves": ["Glute Bridge"] }
+      ]
+    },
+    {
+      "key": "st-w7d6",
+      "name": "W7D6 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "cardio",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Pullover Crunch with Leg Extension"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Reverse Lunge with Chop"] }
+      ]
+    },
+    {
+      "key": "st-w8d1",
+      "name": "W8D1 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Dirty Mofo",
+          "rounds": 5,
+          "moves": [
+            "Chest Press",
+            "Front Raise",
+            "Reverse Fly",
+            "Hand-Release Triceps Push-Up|reps"
+          ],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "st-w8d2",
+      "name": "W8D2 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 25,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 1, "moves": ["Single-Leg Deadlift", "Lateral Lunge"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Sumo Squat", "Romanian Deadlift"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Dumbbell Swing", "Split Squat|1"] },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": [
+            "Banded Side-to-Back Kick|reps",
+            "Banded Side-Step Squat Pulse|reps",
+            "Pigeon Calf Raise|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "st-w8d3",
+      "name": "W8D3 Total Body",
+      "group": "Total Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "mat"],
+      "blocks": [
+        { "name": "Block 1 Pre-Fatigue", "rounds": 1, "moves": ["Banded High Row|reps"] },
+        { "name": "Block 1", "rounds": 2, "moves": ["Split Squat to Row"] },
+        { "name": "Block 2 Pre-Fatigue", "rounds": 1, "moves": ["Banded Chest Pulse|sec"] },
+        { "name": "Block 2", "rounds": 4, "moves": ["Wide-to-Triceps Push-Up|reps"] },
+        {
+          "name": "Block 3 Pre-Fatigue",
+          "rounds": 1,
+          "moves": ["Banded Side-Step Squat Pulse|reps"]
+        },
+        { "name": "Block 3", "rounds": 4, "moves": ["Hammer Curl to Squat Press"] },
+        { "name": "Block 4 Pre-Fatigue", "rounds": 1, "moves": ["Banded Bear Kickback|reps"] },
+        { "name": "Block 4", "rounds": 4, "moves": ["Low Plank Knee-to-Elbow|reps"] }
+      ]
+    },
+    {
+      "key": "st-w8d4",
+      "name": "W8D4 Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells", "resistance-loops", "mat"],
+      "blocks": [
+        { "name": "Chest", "rounds": 3, "moves": ["Squeeze Press"] },
+        { "name": "Chest Burnout", "rounds": 1, "moves": ["Push-Up|reps"] },
+        { "name": "Shoulders", "rounds": 3, "moves": ["Lateral Raise"] },
+        { "name": "Shoulders Burnout", "rounds": 1, "moves": ["Banded Lateral Raise Pulse|sec"] },
+        { "name": "Back", "rounds": 1, "moves": ["Single-Arm Rotating Row", "Rotating Row"] },
+        { "name": "Back Burnout", "rounds": 1, "moves": ["Banded Bow Pull|reps"] },
+        { "name": "Biceps", "rounds": 3, "moves": ["Bicep Curl"] },
+        { "name": "Biceps Burnout", "rounds": 1, "moves": ["Banded W Curl Pulse|sec"] }
+      ]
+    },
+    {
+      "key": "st-w8d5",
+      "name": "W8D5 Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "strength",
+      "gear": ["dumbbells"],
+      "blocks": [
+        {
+          "name": "Dirty Mofo",
+          "rounds": 5,
+          "moves": ["Goblet Squat", "Forward Lunge", "Sumo Deadlift", "Calf Raise"],
+          "straight": true
+        }
+      ]
+    },
+    {
+      "key": "st-w8d6",
+      "name": "W8D6 Core Cardio",
+      "group": "Core Cardio",
+      "style": "strength",
+      "minutes": 26,
+      "effort": "cardio",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        { "name": "Block 1", "rounds": 2, "moves": ["Weighted Bird Dog"] },
+        { "name": "Block 2", "rounds": 4, "moves": ["Dumbbell Overhead Leg Extension"] },
+        { "name": "Block 4", "rounds": 4, "moves": ["Weighted Flutter Kick"] }
+      ]
+    },
+    {
+      "key": "st-mobility-1",
+      "name": "Flexibility & Mobility 1",
+      "group": "Mobility",
+      "style": "completion",
+      "minutes": 25,
+      "effort": "mobility"
+    },
+    {
+      "key": "st-mobility-2",
+      "name": "Flexibility & Mobility 2",
+      "group": "Mobility",
+      "style": "completion",
+      "minutes": 25,
+      "effort": "mobility"
+    }
+  ],
+  "weeks": [
+    { "days": ["st-w1d1", "st-w1d2", "st-w1d3", "st-w1d4", "st-w1d5", "st-w1d6", "st-mobility-1"] },
+    { "days": ["st-w2d1", "st-w2d2", "st-w2d3", "st-w2d4", "st-w2d5", "st-w2d6", "st-mobility-2"] },
+    { "days": ["st-w3d1", "st-w3d2", "st-w3d3", "st-w3d4", "st-w3d5", "st-w3d6", "st-mobility-1"] },
+    { "days": ["st-w4d1", "st-w4d2", "st-w4d3", "st-w4d4", "st-w4d5", "st-w4d6", "st-mobility-2"] },
+    { "days": ["st-w5d1", "st-w5d2", "st-w5d3", "st-w5d4", "st-w5d5", "st-w5d6", "st-mobility-1"] },
+    { "days": ["st-w6d1", "st-w6d2", "st-w6d3", "st-w6d4", "st-w6d5", "st-w6d6", "st-mobility-2"] },
+    { "days": ["st-w7d1", "st-w7d2", "st-w7d3", "st-w7d4", "st-w7d5", "st-w7d6", "st-mobility-1"] },
+    { "days": ["st-w8d1", "st-w8d2", "st-w8d3", "st-w8d4", "st-w8d5", "st-w8d6", "st-mobility-2"] }
+  ]
+}

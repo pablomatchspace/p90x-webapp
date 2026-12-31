@@ -168,6 +168,10 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => void> = {
       if (settings.disabledFeatures === undefined) settings.disabledFeatures = []
     }
   },
+  // v15 → v16 (E43): library programs, up to 10 rounds per exercise, remaps past
+  // week 13. Only accepts more, so nothing to convert — the bump makes an older
+  // app ask for an update instead of calling such a document corrupt.
+  15: () => {},
 }
 
 export function migrateToCurrent(raw: unknown): MigrationResult {

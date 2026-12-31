@@ -1,18 +1,11 @@
 import { computeAdherence, type Adherence } from '@/lib/schedule'
 import { deriveBody } from '@/lib/body'
 import { compareISO, type ISODate } from '@/lib/shared'
-import { loggableWorkoutsFor, type ProgramRef, type WorkoutStyle } from '@/lib/shared'
-import { workoutProgression, workoutTotalTrend, type TopMover } from '@/lib/workouts'
+import { progressTracksFor, type ProgramRef, type WorkoutStyle } from '@/lib/shared'
+import { sessionsByDay, workoutProgression, workoutTotalTrend, type TopMover } from '@/lib/workouts'
 import { materialize, type Schedule } from '@/lib/schedule'
 import { indexSessions } from '@/lib/schedule'
-import type {
-  AppState,
-  ArchivedRound,
-  BodyEntry,
-  RoundSnapshot,
-  ScheduleOp,
-  Session,
-} from '@/lib/shared'
+import type { AppState, ArchivedRound, BodyEntry, RoundSnapshot, ScheduleOp } from '@/lib/shared'
 
 /**
  * End-of-round report (E28 US-144). One pure roll-up per round — live or
@@ -177,10 +170,8 @@ export function buildRoundReport(data: RoundData, today?: ISODate): RoundReport 
 
   const workouts: WorkoutOutcome[] = []
   const topMovers: RoundTopMover[] = []
-  for (const workout of loggableWorkoutsFor(data.program.suite)) {
-    const sessions: ReadonlyMap<string, Session> = new Map(
-      (data.workoutLogs[workout.key]?.sessions ?? []).map((s) => [s.programDayId, s]),
-    )
+  for (const workout of progressTracksFor(data.program.suite)) {
+    const sessions = sessionsByDay(data.workoutLogs, workout.members ?? [workout.key])
     const { occurrences, totals } = workoutTotalTrend(
       schedule,
       workout,

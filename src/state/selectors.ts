@@ -4,6 +4,7 @@ import { todayISO } from '@/lib/shared'
 import { materialize, type Schedule } from '@/lib/schedule'
 import { previewOp, type OpPreview } from '@/lib/schedule'
 import { indexSessions, type SessionIndex } from '@/lib/schedule'
+import { exerciseHistory } from '@/lib/workouts'
 import type {
   AppState,
   FeatureKey,
@@ -34,6 +35,19 @@ export function useWorkoutLogs(): AppState['workoutLogs'] {
 export function useWorkoutSessions(workoutKey: string): Map<string, Session> {
   const log = useStore((s) => s.data.workoutLogs[workoutKey])
   return useMemo(() => new Map((log?.sessions ?? []).map((s) => [s.programDayId, s])), [log])
+}
+
+/** Where "last time" comes from for a workout's exercises (E43). */
+export function useExerciseHistory(workoutKey: string): ReturnType<typeof exerciseHistory> {
+  const schedule = useSchedule()
+  const logs = useWorkoutLogs()
+  return useMemo(
+    () =>
+      schedule === null
+        ? { occurrences: [], sessions: new Map() }
+        : exerciseHistory(schedule, workoutKey, logs),
+    [schedule, workoutKey, logs],
+  )
 }
 
 export function useScoringSettings(): ScoringSettings {

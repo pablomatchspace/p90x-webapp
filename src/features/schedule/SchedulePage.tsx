@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Page } from '@/components/Page'
 import { formatLong, formatShort, todayISO } from '@/lib/shared'
-import { getTemplate, getWorkout, phaseLabel } from '@/lib/shared'
+import { getTemplate, getWorkout, phaseLabel, type ProgramRef } from '@/lib/shared'
 import { groupByWeek, type ScheduleDay, type WeekSection } from '@/lib/schedule'
 import { dayStatus, type DayStatus, type SessionIndex } from '@/lib/schedule'
 import { useSchedule, useSessionIndex, useSettings } from '@/state/selectors'
@@ -49,11 +49,13 @@ function DayCell({
 }
 
 function Week({
+  program,
   section,
   index,
   today,
   todayRef,
 }: {
+  program: ProgramRef
   section: WeekSection
   index: SessionIndex
   today: string
@@ -67,7 +69,9 @@ function Week({
       <header className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
         <span className="font-semibold">Week {section.week}</span>
         {section.phase !== null ? (
-          <span className="text-zinc-500 dark:text-zinc-400">{phaseLabel(section.phase)}</span>
+          <span className="text-zinc-500 dark:text-zinc-400">
+            {phaseLabel(program, section.phase)}
+          </span>
         ) : null}
         {section.recovery ? (
           <span className="text-amber-700 dark:text-amber-400">Recovery</span>
@@ -151,6 +155,7 @@ export function SchedulePage() {
         {weeks.map((section) => (
           <Week
             key={section.week}
+            program={schedule.program}
             section={section}
             index={index}
             today={today}

@@ -347,3 +347,13 @@ Post-v1.0.0. Full write-up: [`docs/epics/E41-feature-switches.md`](../epics/E41-
 - ✅ US-186 · Screens show the program's own length and phases (S, P0)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E42-any-length-programs.md`](../epics/E42-any-length-programs.md).
+
+## E43 — BODi program library
+
+- ✅ US-187 · Nine program files, expansion and data tests (L, P0)
+- ✅ US-188 · Program API and schema v16 (M, P0)
+- ✅ US-189 · Program picker and program-aware screens (M, P0)
+- ✅ US-190 · "Last time" and progress across weeks in rolling programs (M, P0)
+- ✅ US-191 · E2E, visual baselines & release (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E43-program-library.md`](../epics/E43-program-library.md).

@@ -7,7 +7,12 @@ import type { WorkoutDef } from '@/lib/shared'
 import type { ProgramDay } from '@/lib/schedule'
 import { formatScore, scoreExercise, sessionTotals, type ExerciseScore } from '@/lib/workouts'
 import { setSessionAnnotation, setSessionNotes, setWorkoutCompleted } from '@/state/actions'
-import { useScoringSettings, useWorkoutSessions } from '@/state/selectors'
+import {
+  useExerciseHistory,
+  useScoringSettings,
+  useSettings,
+  useWorkoutSessions,
+} from '@/state/selectors'
 import { RoundInputs } from './entryUi'
 
 function initialIndex(occurrences: ProgramDay[], dayParam: string | null, today: string): number {
@@ -63,6 +68,8 @@ const ghostBtn =
  */
 export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrences: ProgramDay[] }) {
   const sessions = useWorkoutSessions(def.key)
+  const history = useExerciseHistory(def.key)
+  const { program } = useSettings()
   const scoring = useScoringSettings()
   const today = todayISO()
   const [searchParams] = useSearchParams()
@@ -73,6 +80,7 @@ export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrence
   const index = Math.min(occIndex, occurrences.length - 1)
   const day = occurrences[index]
   const session = sessions.get(day.programDayId)
+  const historyIndex = history.occurrences.findIndex((d) => d.programDayId === day.programDayId)
   const exercises = def.exercises ?? []
   const totals = sessionTotals(session, def, scoring)
   const isArx = def.style === 'arx'
@@ -117,7 +125,7 @@ export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrence
           </button>
         </div>
         <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-          {[`Day ${day.day}`, phaseLabel(day.phase)].filter(Boolean).join(' · ')}
+          {[`Day ${day.day}`, phaseLabel(program, day.phase)].filter(Boolean).join(' · ')}
           {day.recovery ? ' · Recovery week' : ''} ·{' '}
           <Link to={`/day/${day.date}`} className="underline-offset-2 hover:underline">
             {formatLong(day.date)}
@@ -137,7 +145,7 @@ export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrence
         <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
           {exercises.map((exercise, i) => {
             const result = scoreExercise(session?.entries?.[exercise.id], exercise, scoring)
-            // E33: Generation Next rows are grouped like the Dumbbell Tracker
+            // E33/E43: rows are grouped by block, like the program's own tracker sheet
             const blockStart =
               exercise.block !== undefined && exercises[i - 1]?.block !== exercise.block
             return (
@@ -155,9 +163,9 @@ export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrence
                   <RoundInputs
                     workoutKey={def.key}
                     exercise={exercise}
-                    occurrences={occurrences}
-                    occIndex={index}
-                    sessions={sessions}
+                    occurrences={history.occurrences}
+                    occIndex={historyIndex}
+                    sessions={history.sessions}
                     drop={result.drop}
                   />
                 </div>

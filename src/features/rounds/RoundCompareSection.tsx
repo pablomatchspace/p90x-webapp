@@ -2,9 +2,13 @@ import { useMemo, useState } from 'react'
 import { Card } from '@/components/Page'
 import { LineChart, type ChartSeries } from '@/components/LineChart'
 import { fractionToPercent, kgToUnit, weightUnit } from '@/lib/body'
-import { todayISO } from '@/lib/shared'
-import { getWorkout } from '@/lib/shared'
-import { bodySeriesByDay, comparableWorkouts, netSeriesByOccurrence } from '@/lib/rounds'
+import { getTemplate, todayISO } from '@/lib/shared'
+import {
+  bodySeriesByDay,
+  comparableWorkouts,
+  comparedTrack,
+  netSeriesByOccurrence,
+} from '@/lib/rounds'
 import type { Adherence } from '@/lib/schedule'
 import { buildRoundReport, type BodyOutcomeKey, type RoundData } from '@/lib/rounds'
 import { formatScore } from '@/lib/workouts'
@@ -49,8 +53,6 @@ function toDisplaySeries(key: BodyOutcomeKey, points: Pt[], units: Settings['uni
 const selectClass =
   'rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-950'
 
-const DAY_TICKS = [1, 29, 57, 85].map((d) => ({ x: d, label: `D${d}` }))
-
 export function RoundCompareSection({
   currentLabel,
   current,
@@ -86,6 +88,13 @@ export function RoundCompareSection({
   )
 
   if (other === undefined) return null
+
+  const trackName = (key: string) => comparedTrack(current.program.suite, key).name
+  // a tick every four weeks: day 1, 29, 57, 85 for P90X
+  const dayTicks = Array.from(
+    { length: Math.ceil(getTemplate(current.program).length / 28) },
+    (_, i) => ({ x: i * 28 + 1, label: `D${i * 28 + 1}` }),
+  )
 
   const bodyKeysWithData = BODY_KEYS.filter(
     (key) =>
@@ -227,7 +236,7 @@ export function RoundCompareSection({
           <div className="mt-2 max-w-lg">
             <LineChart
               series={bodySeries}
-              xTicks={DAY_TICKS}
+              xTicks={dayTicks}
               xLabel={(x) => `Day ${x}`}
               yFormat={(v) => String(Math.round(v * 10) / 10)}
               showDots
@@ -241,7 +250,7 @@ export function RoundCompareSection({
         <div className="mt-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              Strength — {getWorkout(workout).name} (session net)
+              Strength — {trackName(workout)} (session net)
             </p>
             <select
               value={workout}
@@ -251,7 +260,7 @@ export function RoundCompareSection({
             >
               {workouts.map((key) => (
                 <option key={key} value={key}>
-                  {getWorkout(key).name}
+                  {trackName(key)}
                 </option>
               ))}
             </select>
@@ -264,7 +273,7 @@ export function RoundCompareSection({
               yFormat={formatScore}
               showDots
               includeZero
-              ariaLabel={`${getWorkout(workout).name} net totals by occurrence, ${currentLabel} vs ${other.label}`}
+              ariaLabel={`${trackName(workout)} net totals by occurrence, ${currentLabel} vs ${other.label}`}
             />
           </div>
         </div>

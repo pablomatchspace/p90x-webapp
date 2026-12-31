@@ -56,6 +56,7 @@ export function RoundInputs({
       {Array.from({ length: exercise.rounds }, (_, round) => round)
         .filter((round) => rounds === undefined || rounds.includes(round))
         .map((round) => {
+          const target = exercise.targets?.[round]
           const verdict =
             round === 1 && exercise.rounds === 2 && drop !== null
               ? drop
@@ -64,9 +65,10 @@ export function RoundInputs({
               : 'text-zinc-500 dark:text-zinc-400'
           return (
             <div key={round}>
-              {exercise.rounds > 1 ? (
+              {exercise.rounds > 1 || target !== undefined ? (
                 <p className={`mb-1 text-[10px] font-semibold tracking-wide uppercase ${verdict}`}>
                   Round {round + 1}
+                  {target !== undefined ? ` · ${target} reps` : null}
                 </p>
               ) : null}
               <div className="flex flex-wrap items-start gap-3">

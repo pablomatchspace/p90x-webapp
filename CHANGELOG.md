@@ -15,6 +15,19 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E43.U191.B00 (package 1.43.191) — 2026-12-31
+
+- **New: nine more programs.** Start a round with P90X3, P90X2, Body Beast, MAX BUILT, 10 Minute MAX
+  BUILT, LIIFT4, LIIFT MORE Super Block, 25 Minute Speed Train or 6 Weeks of THE WORK. The start screen
+  lists every program with its length, days a week, minutes, trainer and first workout.
+- **Weights from day one.** Every lifting workout has its real exercises, sets and rep targets, in the
+  order of the video. In programs where each video comes up once, the app still shows the weight you last
+  used for an exercise, whichever workout it was in, and charts progress per body part.
+- Rest days, phases, optional extras and gear follow the program. The P90X booklet's macro phases show only
+  for P90X and Generation Next; the goal-tuned calorie target works for all.
+- Library exercises have no round-2 drop penalty (D11), because their later sets are planned with fewer reps.
+- Schema **v16**: library programs and up to 10 sets per exercise. Existing data is unchanged.
+
 ## 1.E42.U186.B00 (package 1.42.186) — 2026-12-31
 
 - **Programs of any length.** The schedule, the weekly editor, adherence, "day X of N", the planning

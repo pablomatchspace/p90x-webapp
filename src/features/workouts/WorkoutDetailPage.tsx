@@ -65,7 +65,7 @@ export function WorkoutDetailPage() {
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {def.style === 'bonus' ? (
               <>
-                Bonus fivers aren't scheduled — add one from any program day on{' '}
+                Optional workouts aren't scheduled — add one from any program day on{' '}
                 <Link to="/today" className="underline">
                   Today
                 </Link>

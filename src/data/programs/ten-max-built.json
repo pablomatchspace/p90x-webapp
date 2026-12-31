@@ -1,0 +1,246 @@
+{
+  "id": "ten-max-built",
+  "label": "10 Minute MAX BUILT",
+  "trainer": "Shaun T",
+  "hint": "Ten-minute muscle-group lifting sessions, six days a week.",
+  "rolling": false,
+  "workouts": [
+    {
+      "key": "mt-upper-body",
+      "name": "Upper Body",
+      "group": "Upper Body",
+      "style": "strength",
+      "minutes": 11,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "Incline Rotating Press",
+            "Hip Fly",
+            "Hammer Curl To Press",
+            "Single Arm Overhead Tricep Extension"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mt-lower-body",
+      "name": "Lower Body",
+      "group": "Lower Body",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": ["Goblet Squat", "Romanian Deadlift", "1 1/2 Goblet Squat", "Hip Thrust"]
+        }
+      ]
+    },
+    {
+      "key": "mt-abs",
+      "name": "Abs",
+      "group": "Abs",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "Alternating Straight Leg Twist|reps",
+            "Low Plank|sec",
+            "Dumbbell Reach Crunch",
+            "High Plank|sec"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mt-arms",
+      "name": "Arms",
+      "group": "Arms",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "Dual Hammer Curl",
+            "Tricep Push-Up|reps",
+            "Incline Curl",
+            "Overhead Tricep Extension"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mt-back",
+      "name": "Back",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "Single Arm Dead Stop Row",
+            "Pullover",
+            "Chest Supported Row",
+            "Rear Delt Raise"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mt-full-body-sculpt",
+      "name": "Full Body Sculpt",
+      "group": "Full Body",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": ["Goblet Squat", "Tricep Dip|reps", "Seated Knee Tap|reps", "Lateral Raise"]
+        }
+      ]
+    },
+    {
+      "key": "mt-chest-and-back",
+      "name": "Chest & Back",
+      "group": "Chest & Back",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "Incline Press",
+            "Dual Bent Over Row",
+            "Alternating Cross Body Raise",
+            "Upright Row"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mt-shoulders",
+      "name": "Shoulders",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": ["Arnold Press", "Single Arm Lateral Raise", "Front Raise", "Rear Delt Raise"]
+        },
+        { "name": "Finisher", "rounds": 1, "moves": ["Push Press"] }
+      ]
+    },
+    {
+      "key": "mt-chest",
+      "name": "Chest",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 11,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": ["Bench Press", "Crush Press", "Push-Up|reps", "Flat Bench Fly"]
+        }
+      ]
+    },
+    {
+      "key": "mt-full-body-strength",
+      "name": "Full Body Strength",
+      "group": "Full Body",
+      "style": "strength",
+      "minutes": 10,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Circuit",
+          "rounds": 2,
+          "moves": [
+            "Squat To Arnold Press",
+            "Single Leg Kickstand Romanian Deadlift",
+            "Bench Shoulder Tap Push-Up|reps",
+            "Single Arm Row"
+          ]
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "days": [
+        "mt-upper-body",
+        "mt-lower-body",
+        "mt-abs",
+        "mt-arms",
+        "mt-back",
+        "mt-full-body-sculpt",
+        "rest"
+      ]
+    },
+    {
+      "days": [
+        "mt-chest-and-back",
+        "mt-lower-body",
+        "mt-arms",
+        "mt-shoulders",
+        "mt-chest",
+        "mt-full-body-strength",
+        "rest"
+      ]
+    },
+    {
+      "days": [
+        "mt-upper-body",
+        "mt-lower-body",
+        "mt-abs",
+        "mt-arms",
+        "mt-back",
+        "mt-full-body-sculpt",
+        "rest"
+      ]
+    },
+    {
+      "days": [
+        "mt-chest-and-back",
+        "mt-lower-body",
+        "mt-arms",
+        "mt-shoulders",
+        "mt-chest",
+        "mt-full-body-strength",
+        "rest"
+      ]
+    }
+  ]
+}

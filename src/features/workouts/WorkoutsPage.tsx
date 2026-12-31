@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
-import { programLabel, workoutsFor, type WorkoutDef } from '@/lib/shared'
+import { programLabel, workoutsFor, type ProgramSuite, type WorkoutDef } from '@/lib/shared'
 import { useSettings, useWorkoutLogs } from '@/state/selectors'
 import { GearList } from './GearList'
 
@@ -23,11 +23,28 @@ const GENNEXT_GROUPS: Group[] = [
   { title: 'Active Recovery', match: (w) => w.pillar === 'ART' },
 ]
 
+/** E43: a library program groups by its own body parts and themes; optional extras come last. */
+function libraryGroups(suite: ProgramSuite): Group[] {
+  const names = new Set(
+    workoutsFor(suite).flatMap((w) => (w.style === 'bonus' ? [] : (w.group ?? []))),
+  )
+  return [
+    ...[...names].map((title): Group => ({
+      title,
+      match: (w) => w.group === title && w.style !== 'bonus',
+    })),
+    { title: 'Optional', match: (w) => w.style === 'bonus' },
+  ]
+}
+
+const groupsFor = (suite: ProgramSuite): Group[] =>
+  suite === 'p90x' ? P90X_GROUPS : suite === 'gennext' ? GENNEXT_GROUPS : libraryGroups(suite)
+
 export function WorkoutsPage() {
   const logs = useWorkoutLogs()
   const program = useSettings().program
-  const groups = program.suite === 'gennext' ? GENNEXT_GROUPS : P90X_GROUPS
   const workouts = workoutsFor(program.suite)
+  const groups = groupsFor(program.suite).filter((group) => workouts.some(group.match))
 
   return (
     <Page title="Workouts" subtitle={`${programLabel(program)} — every workout, live-scored`}>

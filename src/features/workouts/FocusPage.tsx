@@ -24,6 +24,7 @@ import {
   updateTimerSettings,
 } from '@/state/actions'
 import {
+  useExerciseHistory,
   useFeature,
   useSchedule,
   useScoringSettings,
@@ -94,9 +95,10 @@ export function FocusPage() {
   const steps = def === null ? [] : focusSteps(def)
 
   const schedule = useSchedule()
-  const sessions = useWorkoutSessions(key)
+  // E43: `occurrences`/`sessions` are the history to look back on (exerciseHistory)
+  const { occurrences, sessions } = useExerciseHistory(key)
+  const session = useWorkoutSessions(key).get(programDayId)
   const scoring = useScoringSettings()
-  const session = sessions.get(programDayId)
   const [idx, setIdx] = useState(() => resumeIndex(steps, session))
   const [finished, setFinished] = useState(false)
   const settings = useSettings()
@@ -195,9 +197,9 @@ export function FocusPage() {
 
   if (!valid) return <Navigate to="/workouts" replace />
   if (schedule === null) return <Navigate to={`/workouts/${key}`} replace />
-  const occurrences = workoutOccurrences(schedule, key)
+  const scheduled = workoutOccurrences(schedule, key).some((d) => d.programDayId === programDayId)
   const occIndex = occurrences.findIndex((d) => d.programDayId === programDayId)
-  if (occIndex < 0) return <Navigate to={`/workouts/${key}`} replace />
+  if (!scheduled) return <Navigate to={`/workouts/${key}`} replace />
 
   const exercises = def?.exercises ?? []
   if (steps.length === 0) return <Navigate to={`/workouts/${key}`} replace />

@@ -30,6 +30,7 @@ import { ffmiSummary, normalizedFfmi, planFromFfmi } from '@/lib/body'
 import {
   currentWeightKg,
   energyAmount,
+  hasP90xPlan,
   LEVEL_CALORIES,
   macroGrams,
   nutritionLevel,
@@ -402,6 +403,7 @@ export function SettingsPage() {
       ? p90xPlanPhase(settings.program, todayDay.phase)
       : null
   const activePhase = settings.nutrition.phaseOverride ?? todayPhase
+  const booklet = hasP90xPlan(settings.program)
   const showKcal = (value: number | null) =>
     value === null ? '—' : Math.round(value).toLocaleString('en-US')
   // E22 evidence-based layer: calories & macros tuned to the stored target.
@@ -912,50 +914,61 @@ export function SettingsPage() {
             <Heading
               title="Nutrition"
               help={
-                <>
-                  The P90X nutrition plan&rsquo;s daily calorie target, from your latest weigh-in
-                  (start weight until you log one): weight (lb) × 10 resting burn, plus 20% daily
-                  activity, plus 600 kcal for the workout — then the level chart picks the plan.
-                  Today&rsquo;s card shows the phase&rsquo;s macro grams.
-                </>
+                booklet ? (
+                  <>
+                    The P90X nutrition plan&rsquo;s daily calorie target, from your latest weigh-in
+                    (start weight until you log one): weight (lb) × 10 resting burn, plus 20% daily
+                    activity, plus 600 kcal for the workout — then the level chart picks the plan.
+                    Today&rsquo;s card shows the phase&rsquo;s macro grams.
+                  </>
+                ) : (
+                  <>
+                    Calories and macros tuned to your body targets and this program&rsquo;s length.
+                  </>
+                )
               }
             />
             <div className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800">
-              <Row
-                label="Nutrition phase"
-                help="Auto follows the training blocks (weeks 1–4 / 5–8 / 9–13); pin a phase to stay in it longer, as the guide allows"
-              >
-                <Segmented
-                  label="Nutrition phase"
-                  value={
-                    settings.nutrition.phaseOverride === null
-                      ? 'auto'
-                      : String(settings.nutrition.phaseOverride)
-                  }
-                  options={[
-                    { value: 'auto', label: 'Auto' },
-                    { value: '1', label: '1' },
-                    { value: '2', label: '2' },
-                    { value: '3', label: '3' },
-                  ]}
-                  onChange={(value) =>
-                    updateNutrition({
-                      phaseOverride: value === 'auto' ? null : (Number(value) as NutritionPhase),
-                    })
-                  }
-                />
-              </Row>
-              <Row
-                label="Custom daily calories (kcal)"
-                help="Replaces the level plan — leave empty to follow the level chart"
-              >
-                <NumberField
-                  label="Custom daily calories (kcal)"
-                  value={settings.nutrition.calorieOverride ?? null}
-                  step={50}
-                  onChange={(value) => updateNutrition({ calorieOverride: value })}
-                />
-              </Row>
+              {booklet ? (
+                <>
+                  <Row
+                    label="Nutrition phase"
+                    help="Auto follows the training blocks (weeks 1–4 / 5–8 / 9–13); pin a phase to stay in it longer, as the guide allows"
+                  >
+                    <Segmented
+                      label="Nutrition phase"
+                      value={
+                        settings.nutrition.phaseOverride === null
+                          ? 'auto'
+                          : String(settings.nutrition.phaseOverride)
+                      }
+                      options={[
+                        { value: 'auto', label: 'Auto' },
+                        { value: '1', label: '1' },
+                        { value: '2', label: '2' },
+                        { value: '3', label: '3' },
+                      ]}
+                      onChange={(value) =>
+                        updateNutrition({
+                          phaseOverride:
+                            value === 'auto' ? null : (Number(value) as NutritionPhase),
+                        })
+                      }
+                    />
+                  </Row>
+                  <Row
+                    label="Custom daily calories (kcal)"
+                    help="Replaces the level plan — leave empty to follow the level chart"
+                  >
+                    <NumberField
+                      label="Custom daily calories (kcal)"
+                      value={settings.nutrition.calorieOverride ?? null}
+                      step={50}
+                      onChange={(value) => updateNutrition({ calorieOverride: value })}
+                    />
+                  </Row>
+                </>
+              ) : null}
               <Row
                 label="Diet style"
                 help="Target-based macros only: low-carb caps carbs at 130 g/day and moves the spare calories into fat"
@@ -971,20 +984,22 @@ export function SettingsPage() {
                 />
               </Row>
             </div>
-            <dl className="mt-3 grid grid-cols-3 gap-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-              <Derived label="Energy amount" value={showKcal(energy)} unit="kcal" />
-              <Derived label="Level" value={level ?? '—'} />
-              <Derived
-                label="Daily target"
-                value={showKcal(dailyCalories)}
-                unit={settings.nutrition.calorieOverride !== null ? 'kcal · custom' : 'kcal'}
-              />
-            </dl>
+            {booklet ? (
+              <dl className="mt-3 grid grid-cols-3 gap-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                <Derived label="Energy amount" value={showKcal(energy)} unit="kcal" />
+                <Derived label="Level" value={level ?? '—'} />
+                <Derived
+                  label="Daily target"
+                  value={showKcal(dailyCalories)}
+                  unit={settings.nutrition.calorieOverride !== null ? 'kcal · custom' : 'kcal'}
+                />
+              </dl>
+            ) : null}
             <details className="mt-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
               <summary className="cursor-pointer text-sm font-medium text-zinc-600 dark:text-zinc-300">
-                Macro breakdown & target-based plan
+                {booklet ? 'Macro breakdown & target-based plan' : 'Target-based plan'}
               </summary>
-              {dailyCalories !== null ? (
+              {!booklet ? null : dailyCalories !== null ? (
                 <ul className="mt-3 space-y-2">
                   {NUTRITION_PHASES.map((phase) => {
                     const split = PHASE_SPLITS[phase]

@@ -1,0 +1,571 @@
+{
+  "id": "body-beast",
+  "label": "Body Beast",
+  "trainer": "Sagi Kalev",
+  "hint": "Muscle-building weight training, HUGE Beast plan, twelve weeks in three blocks.",
+  "rolling": false,
+  "phases": ["Build", "Bulk", "Beast"],
+  "workouts": [
+    {
+      "key": "bb-build-chest-tris",
+      "name": "Build: Chest/Tris",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 49,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench", "chair"],
+      "blocks": [
+        { "name": "Single Set 1", "rounds": 4, "reps": [15, 12, 8, 8], "moves": ["Chest Press"] },
+        {
+          "name": "Super Set 1",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Incline Fly|3", "Incline Press"]
+        },
+        {
+          "name": "Giant Set 1",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["Close-Grip Press", "Partial Chest Fly", "Decline Push-Up|reps"]
+        },
+        {
+          "name": "Single Set 2",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Tricep Extension"]
+        },
+        {
+          "name": "Super Set 2",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Tricep Kickback", "Bodyweight Tricep Extension|reps|3"]
+        },
+        { "name": "Super Set 3", "rounds": 1, "moves": ["Bench Dip|sec", "In and Out|sec"] }
+      ]
+    },
+    {
+      "key": "bb-build-legs",
+      "name": "Build: Legs",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "bench"],
+      "blocks": [
+        { "name": "Single Set 1", "rounds": 4, "reps": [15, 12, 8, 8], "moves": ["Sumo Squat"] },
+        {
+          "name": "Super Set 1",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["Alternating Lunge", "Step-Up to Reverse Lunge"]
+        },
+        {
+          "name": "Giant Set 1",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["Parallel Squat", "Bulgarian Squat", "Stiff-Leg Deadlift"]
+        },
+        {
+          "name": "Giant Set 2",
+          "rounds": 2,
+          "moves": ["Single-Leg Calf Raise|sec", "Seated Calf Raise|sec", "In and Out|sec"]
+        }
+      ]
+    },
+    {
+      "key": "bb-build-back-bis",
+      "name": "Build: Back/Bis",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 51,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "pull-up-bar", "bench"],
+      "blocks": [
+        { "name": "Single Set 1", "rounds": 4, "reps": [15, 12, 8, 8], "moves": ["Deadlift"] },
+        { "name": "Super Set 1A", "rounds": 4, "reps": [15, 12, 8, 8], "moves": ["Pull-Over"] },
+        { "name": "Super Set 1B", "rounds": 3, "reps": [10, 10, 10], "moves": ["Pull-Up|reps"] },
+        {
+          "name": "Giant Set 1",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["EZ Bar Row", "One-Arm Row", "Reverse Fly"]
+        },
+        { "name": "Single Set 2", "rounds": 3, "moves": ["Close-Grip Chin-Up|sec"] },
+        {
+          "name": "Single Set 3",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Seated Bicep Curl"]
+        },
+        {
+          "name": "Single Set 4",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["1,1,2 Hammer Curl"]
+        },
+        {
+          "name": "Single Set 5",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Neutral EZ Bar Curl"]
+        },
+        { "name": "Single Set 6", "rounds": 2, "moves": ["Cobra to Airplane|sec"] }
+      ]
+    },
+    {
+      "key": "bb-build-shoulders",
+      "name": "Build: Shoulders",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "bench"],
+      "blocks": [
+        {
+          "name": "Single Set 1",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Shoulder Press"]
+        },
+        {
+          "name": "Super Set 1",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Lateral Raise|3", "Upright Row"]
+        },
+        {
+          "name": "Giant Set 1",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["EZ Bar Underhand Press", "1,1,2 Front Raise", "Rear Delt Raise"]
+        },
+        {
+          "name": "Super Set 2",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Standing Dumbbell Shrug", "Dumbbell Scap Trap|3"]
+        },
+        { "name": "Super Set 3A", "rounds": 2, "reps": [12, 8], "moves": ["Sagi Six-Way"] },
+        { "name": "Super Set 3B", "rounds": 2, "reps": [15, 15], "moves": ["Tuck and Roll|reps"] }
+      ]
+    },
+    {
+      "key": "bb-bulk-chest",
+      "name": "Bulk: Chest",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "gear": ["dumbbells", "bench"],
+      "blocks": [
+        {
+          "name": "Super Set 1",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Incline Fly|3", "Incline Press"]
+        },
+        {
+          "name": "Force Set 1",
+          "rounds": 5,
+          "reps": [5, 5, 5, 5, 5],
+          "moves": ["Chest Press with Rotation"]
+        },
+        {
+          "name": "Progressive Set 1",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Incline Press"]
+        },
+        {
+          "name": "Combo Set 1",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["Close-Grip Press to Fly"]
+        },
+        {
+          "name": "Multi Set 1A",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["Decline Push-Up|reps"]
+        },
+        { "name": "Multi Set 1B", "rounds": 1, "reps": [10], "moves": ["Cobra to Airplane|reps"] },
+        { "name": "Multi Set 1C", "rounds": 1, "moves": ["Russian Twist|sec"] }
+      ]
+    },
+    {
+      "key": "bb-bulk-legs",
+      "name": "Bulk: Legs",
+      "group": "Legs",
+      "style": "strength",
+      "minutes": 42,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "bench"],
+      "blocks": [
+        {
+          "name": "Single Set 1",
+          "rounds": 3,
+          "reps": [12, 10, 8],
+          "moves": ["Front to Back Lunge"]
+        },
+        {
+          "name": "Progressive Set 1",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Squat"]
+        },
+        {
+          "name": "Force Set 1",
+          "rounds": 5,
+          "reps": [5, 5, 5, 5, 5],
+          "moves": ["Full to Half Sumo Squat"]
+        },
+        {
+          "name": "Progressive Set 2",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["EZ Bar Split Squat"]
+        },
+        {
+          "name": "Super Set 1A",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Stiff-Leg Deadlift"]
+        },
+        {
+          "name": "Super Set 1B",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Alternating Side Squat"]
+        },
+        { "name": "Super Set 2A", "rounds": 2, "reps": [50, 50], "moves": ["Calf Raise"] },
+        { "name": "Super Set 2B", "rounds": 2, "moves": ["Beast Abs|sec"] }
+      ]
+    },
+    {
+      "key": "bb-bulk-back",
+      "name": "Bulk: Back",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 30,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "pull-up-bar", "bench"],
+      "blocks": [
+        { "name": "Super Set 1A", "rounds": 4, "reps": [15, 12, 8, 8], "moves": ["Pull-Over"] },
+        { "name": "Super Set 1B", "rounds": 3, "reps": [10, 10, 10], "moves": ["Pull-Up|reps"] },
+        {
+          "name": "Progressive Set 1",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Reverse-Grip Row"]
+        },
+        { "name": "Force Set 1", "rounds": 5, "reps": [5, 5, 5, 5, 5], "moves": ["One-Arm Row"] },
+        { "name": "Single Set 1", "rounds": 4, "reps": [15, 12, 8, 8], "moves": ["Deadlift"] },
+        { "name": "Super Set 2A", "rounds": 2, "reps": [15, 12], "moves": ["Reverse Fly"] },
+        { "name": "Super Set 2B", "rounds": 2, "moves": ["Plank Rotation|sec"] }
+      ]
+    },
+    {
+      "key": "bb-bulk-arms",
+      "name": "Bulk: Arms",
+      "group": "Arms",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "bench"],
+      "blocks": [
+        {
+          "name": "Progressive Set 1",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Standing Curl"]
+        },
+        {
+          "name": "Single Set 1",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Tricep Extension"]
+        },
+        {
+          "name": "Force Set 1",
+          "rounds": 5,
+          "reps": [5, 5, 5, 5, 5],
+          "moves": ["Wide EZ Bar Curl"]
+        },
+        { "name": "Single Set 2", "rounds": 4, "reps": [15, 12, 8, 8], "moves": ["Skull Crusher"] },
+        {
+          "name": "Progressive Set 2",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Hammer Curl"]
+        },
+        {
+          "name": "Progressive Set 3",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Tricep Kickback"]
+        },
+        { "name": "Single Set 3", "rounds": 1, "reps": [30], "moves": ["Weighted Crunch|reps"] }
+      ]
+    },
+    {
+      "key": "bb-bulk-shoulders",
+      "name": "Bulk: Shoulders",
+      "group": "Shoulders",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "bench"],
+      "blocks": [
+        {
+          "name": "Super Set 1",
+          "rounds": 4,
+          "reps": [15, 12, 8, 8],
+          "moves": ["Lateral Raise|3", "Arnold Press"]
+        },
+        {
+          "name": "Progressive Set 1",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Upright Row"]
+        },
+        {
+          "name": "Super Set 2A",
+          "rounds": 3,
+          "reps": [15, 12, 8],
+          "moves": ["Alternating Front Raise"]
+        },
+        {
+          "name": "Super Set 2B",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Plate Twist-Twist"]
+        },
+        {
+          "name": "Progressive Set 2",
+          "rounds": 6,
+          "reps": [15, 12, 8, 8, 12, 15],
+          "moves": ["Reverse Fly"]
+        },
+        {
+          "name": "Super Set 3A",
+          "rounds": 2,
+          "reps": [10, 10],
+          "moves": ["Superman Stretch|reps"]
+        },
+        { "name": "Super Set 3B", "rounds": 2, "moves": ["Plank Twist-Twist|sec"] }
+      ]
+    },
+    {
+      "key": "bb-cardio",
+      "name": "Beast: Cardio",
+      "group": "Cardio",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "cardio"
+    },
+    {
+      "key": "bb-abs",
+      "name": "Beast: Abs",
+      "group": "Abs",
+      "style": "strength",
+      "minutes": 13,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        { "name": "Part 1", "rounds": 1, "reps": [20], "moves": ["Crunch|reps"] },
+        { "name": "Part 2", "rounds": 1, "moves": ["Weighted Russian Twist"] },
+        { "name": "Part 3", "rounds": 1, "reps": [20], "moves": ["Hip Raise|reps"] },
+        {
+          "name": "Part 4",
+          "rounds": 1,
+          "moves": ["In and Out|sec", "Cobra|reps", "Spider-Man Plank|reps", "Bucket Drop|reps"]
+        },
+        { "name": "Part 5", "rounds": 1, "reps": [10], "moves": ["One Arm Open Plank"] },
+        { "name": "Part 6", "rounds": 1, "reps": [20], "moves": ["Windshield Wiper|reps"] },
+        { "name": "Spell the Beast", "rounds": 2, "moves": ["Spell the Beast|sec"] }
+      ]
+    },
+    {
+      "key": "bb-total-body",
+      "name": "Beast: Total Body",
+      "group": "Total Body",
+      "style": "bonus",
+      "minutes": 41,
+      "effort": "circuit",
+      "gear": ["dumbbells", "pull-up-bar", "bench"]
+    },
+    {
+      "key": "bb-lucky-7",
+      "name": "Lucky 7",
+      "group": "Total Body",
+      "style": "bonus",
+      "minutes": 23,
+      "effort": "circuit",
+      "gear": ["dumbbells", "ez-bar"]
+    },
+    {
+      "key": "bb-tempo-chest-tris",
+      "name": "Tempo: Chest/Tris",
+      "group": "Chest",
+      "style": "bonus",
+      "minutes": 53,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "bench", "chair"]
+    },
+    {
+      "key": "bb-tempo-back-bis",
+      "name": "Tempo: Back/Bis",
+      "group": "Back",
+      "style": "bonus",
+      "minutes": 51,
+      "effort": "strength",
+      "gear": ["dumbbells", "ez-bar", "pull-up-bar", "bench"]
+    }
+  ],
+  "weeks": [
+    {
+      "phase": 1,
+      "days": [
+        "bb-build-chest-tris",
+        "bb-build-legs",
+        "bb-build-back-bis",
+        "bb-build-shoulders",
+        ["bb-cardio", "bb-abs"],
+        "rest",
+        "bb-build-chest-tris"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "bb-build-legs",
+        "bb-build-back-bis",
+        ["bb-build-shoulders", "bb-abs"],
+        "rest",
+        "bb-build-chest-tris",
+        "bb-build-legs",
+        "bb-build-back-bis"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        ["bb-build-shoulders", "bb-abs"],
+        "rest",
+        "bb-build-chest-tris",
+        "bb-build-legs",
+        "bb-build-back-bis",
+        ["bb-build-shoulders", "bb-abs"],
+        ["bb-cardio", "bb-abs"]
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "bb-bulk-chest",
+        "bb-bulk-legs",
+        "bb-bulk-back",
+        ["bb-bulk-arms", "bb-abs"],
+        "bb-bulk-shoulders",
+        "rest",
+        "bb-bulk-chest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "bb-bulk-legs",
+        "bb-bulk-back",
+        ["bb-bulk-arms", "bb-abs"],
+        "bb-bulk-shoulders",
+        "rest",
+        "bb-bulk-chest",
+        "bb-bulk-legs"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "bb-bulk-back",
+        ["bb-bulk-arms", "bb-abs"],
+        "bb-bulk-shoulders",
+        "rest",
+        "bb-bulk-chest",
+        "bb-bulk-legs",
+        "bb-bulk-back"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        ["bb-bulk-arms", "bb-abs"],
+        "bb-bulk-shoulders",
+        "rest",
+        "bb-bulk-chest",
+        "bb-bulk-legs",
+        "bb-bulk-back",
+        ["bb-bulk-arms", "bb-abs"]
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "bb-bulk-shoulders",
+        "rest",
+        "bb-bulk-chest",
+        "bb-bulk-legs",
+        "bb-bulk-back",
+        ["bb-bulk-arms", "bb-abs"],
+        "bb-bulk-shoulders"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "rest",
+        "bb-bulk-chest",
+        "bb-bulk-legs",
+        "bb-bulk-back",
+        ["bb-bulk-arms", "bb-abs"],
+        "bb-bulk-shoulders",
+        "rest"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "bb-build-chest-tris",
+        "bb-bulk-legs",
+        "bb-build-back-bis",
+        ["bb-cardio", "bb-abs"],
+        "rest",
+        "bb-bulk-arms",
+        "bb-build-shoulders"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "bb-bulk-chest",
+        "bb-build-legs",
+        ["bb-cardio", "bb-abs"],
+        "rest",
+        "bb-bulk-back",
+        ["bb-bulk-arms", "bb-abs"],
+        "bb-cardio"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "bb-build-chest-tris",
+        "bb-bulk-legs",
+        ["bb-cardio", "bb-abs"],
+        "rest",
+        "bb-build-back-bis",
+        "bb-bulk-shoulders",
+        ["bb-cardio", "bb-abs"]
+      ]
+    }
+  ]
+}

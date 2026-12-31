@@ -4,10 +4,10 @@ import { Card, Page } from '@/components/Page'
 import { LineChart, type ChartSeries } from '@/components/LineChart'
 import { movingAverage } from '@/lib/shared'
 import { formatShort } from '@/lib/shared'
-import { loggableWorkoutsFor } from '@/lib/shared'
-import { workoutProgression, workoutTotalTrend } from '@/lib/workouts'
+import { progressTracksFor } from '@/lib/shared'
+import { sessionsByDay, workoutProgression, workoutTotalTrend } from '@/lib/workouts'
 import { formatScore } from '@/lib/workouts'
-import { useSchedule, useScoringSettings, useSettings, useWorkoutSessions } from '@/state/selectors'
+import { useSchedule, useScoringSettings, useSettings, useWorkoutLogs } from '@/state/selectors'
 
 /**
  * Strength progression charts (US-063, upgraded in E21): per-exercise net-score
@@ -38,14 +38,18 @@ const PALETTE = [
 
 export function StrengthProgressPage() {
   const suite = useSettings().program.suite
-  const LOGGABLE = useMemo(() => loggableWorkoutsFor(suite), [suite])
+  const LOGGABLE = useMemo(() => progressTracksFor(suite), [suite])
   const schedule = useSchedule()
   const scoring = useScoringSettings()
   const [workoutKey, setWorkoutKey] = useState(LOGGABLE[0]?.key ?? '')
   const [hidden, setHidden] = useState<Set<string>>(() => new Set())
 
   const workout = LOGGABLE.find((w) => w.key === workoutKey) ?? LOGGABLE[0]
-  const sessions = useWorkoutSessions(workout.key)
+  const logs = useWorkoutLogs()
+  const sessions = useMemo(
+    () => sessionsByDay(logs, workout.members ?? [workout.key]),
+    [logs, workout],
+  )
 
   const progression = useMemo(
     () => (schedule === null ? null : workoutProgression(schedule, workout, sessions, scoring)),

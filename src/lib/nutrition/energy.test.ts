@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getTemplate, workouts } from '@/lib/shared'
+import { getTemplate, LIBRARY_SUITES, workoutsFor } from '@/lib/shared'
 import {
   BMR_UNCERTAINTY,
   DAILY_LIFE_FACTOR,
@@ -52,7 +52,7 @@ describe('estimateBmr', () => {
 
 describe('workout energy table', () => {
   it('covers every scheduled workout of every suite (rest and bonus add-ons carry no entry)', () => {
-    for (const w of workouts) {
+    for (const w of [...workoutsFor('p90x'), ...workoutsFor('gennext')]) {
       if (w.style === 'rest' || w.style === 'bonus') {
         expect(WORKOUT_ENERGY[w.key]).toBeUndefined()
       } else {
@@ -68,6 +68,24 @@ describe('workout energy table', () => {
       expect(spec.met, key).toBeGreaterThan(1)
       expect(spec.met, key).toBeLessThanOrEqual(8)
       expect(spec.source.length, key).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('library workout energy (E43)', () => {
+  it('uses the length and effort in the program file; rest and bonus add nothing', () => {
+    // LIIFT4 W1D1: 40 min of strength work at MET 6.0
+    expect(workoutKcal('l4-w1d1', 80)).toBeCloseTo((6.0 - 1) * 80 * (40 / 60), 6)
+    expect(workoutKcal('rest-day', 80)).toBe(0)
+    expect(workoutKcal('l4-stretch', 80)).toBe(0)
+  })
+
+  it('gives every scheduled library workout some energy', () => {
+    for (const suite of LIBRARY_SUITES) {
+      for (const w of workoutsFor(suite)) {
+        if (w.style === 'rest' || w.style === 'bonus') continue
+        expect(workoutKcal(w.key, 80), w.key).toBeGreaterThan(0)
+      }
     }
   })
 })

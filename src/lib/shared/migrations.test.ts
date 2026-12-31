@@ -319,7 +319,6 @@ describe('v14 → v15 (E41): feature switches', () => {
     const result = migrateToCurrent(doc)
     expect(result.ok).toBe(true)
     if (result.ok) {
-      expect(result.migrated).toBe(false)
       expect(result.state.settings.disabledFeatures).toEqual(['notes'])
     }
   })
