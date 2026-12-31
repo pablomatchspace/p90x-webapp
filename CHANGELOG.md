@@ -15,6 +15,13 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E45.U194.B00 (package 1.45.194) — 2027-01-01
+
+- **New: load all video and audio links from one file.** Settings → Workout links has a **Load links file…**
+  button. One private JSON file fills in the Video and Audio buttons of every workout in every program. Its
+  links replace the stored ones for the same workout; every other link stays. The app still ships no media
+  links. No schema change (v16).
+
 ## 1.E44.U193.B00 (package 1.44.193) — 2026-12-31
 
 - **New: LIIFT MORE Super Block and 6 Weeks of THE WORK.** The start screen now offers twelve programs.

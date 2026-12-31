@@ -68,3 +68,18 @@ export function applyWorkoutLink(
     ;(links[workoutKey] ??= {})[kind] = trimmed
   }
 }
+
+/**
+ * E45: merge a loaded links file. A link in the file replaces the stored one of the
+ * same workout and kind; every other link stays. Returns how many workouts it covered.
+ */
+export function mergeWorkoutLinks(
+  links: Record<string, { video?: string; audio?: string }>,
+  incoming: Record<string, { video?: string; audio?: string }>,
+): number {
+  const known = Object.entries(incoming).filter(([key]) => hasWorkout(key))
+  for (const [key, link] of known)
+    for (const kind of MEDIA_KINDS)
+      if (link[kind] !== undefined) applyWorkoutLink(links, key, kind, link[kind])
+  return known.length
+}

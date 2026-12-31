@@ -1,6 +1,7 @@
+import { z } from 'zod'
 import { migrateToCurrent } from './migrations'
 import { programLabel } from './programData'
-import type { AppState } from './schema'
+import { workoutLinkSchema, type AppState, type Settings } from './schema'
 
 export interface ImportSummary {
   program: string
@@ -51,6 +52,30 @@ export function parseImport(text: string): ParseImportResult {
   const migrated = migrateToCurrent(raw)
   if (!migrated.ok) return { ok: false, error: migrated.error }
   return { ok: true, state: migrated.state, summary: summarize(migrated.state) }
+}
+
+/** E45: a links file holds only links, in the shape Settings stores them. */
+const linksFileSchema = z.object({
+  workoutLinks: z
+    .record(z.string(), workoutLinkSchema)
+    .refine((links) => Object.keys(links).length > 0),
+})
+
+export type ParseLinksResult =
+  { ok: true; links: Settings['workoutLinks'] } | { ok: false; error: string }
+
+/** Validate an untrusted links file. All or nothing: one bad link rejects the file. */
+export function parseLinksFile(text: string): ParseLinksResult {
+  let raw: unknown
+  try {
+    raw = JSON.parse(text)
+  } catch {
+    raw = undefined
+  }
+  const parsed = linksFileSchema.safeParse(raw)
+  return parsed.success
+    ? { ok: true, links: parsed.data.workoutLinks }
+    : { ok: false, error: 'This is not a workout links file, so nothing was changed.' }
 }
 
 export function serializeExport(state: AppState): string {
