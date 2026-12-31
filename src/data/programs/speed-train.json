@@ -14,7 +14,7 @@
       "effort": "strength",
       "gear": ["dumbbells", "resistance-loops"],
       "blocks": [
-        { "name": "Block 1", "rounds": 2, "moves": ["Goblet Squat", "Squat Pulse|sec"] },
+        { "name": "Block 1", "rounds": 2, "moves": ["Goblet Squat", "Banded Squat Pulse|sec"] },
         { "name": "Block 2", "rounds": 2, "moves": ["Romanian Deadlift", "Banded Deadlift|reps"] },
         {
           "name": "Block 3",
@@ -24,7 +24,11 @@
         {
           "name": "Burnout",
           "rounds": 1,
-          "moves": ["Front Leg Pulse|sec", "Pigeon Calf Raise|reps", "Duck Calf Raise|reps"]
+          "moves": [
+            "Banded Forward Kick Pulse|sec",
+            "Pigeon Calf Raise|reps",
+            "Duck Calf Raise|reps"
+          ]
         }
       ]
     },
@@ -72,9 +76,9 @@
       "blocks": [
         { "name": "Block 1", "rounds": 3, "moves": ["Sumo Squat"] },
         { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Kickback|reps"] },
-        { "name": "Block 2", "rounds": 3, "moves": ["Single-Leg Deadlift"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Single-Leg Deadlift"] },
         { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
-        { "name": "Block 3", "rounds": 3, "moves": ["Negative Lunge"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Negative Lunge"] },
         { "name": "Burnout 3", "rounds": 1, "moves": ["Split Squat Pulse|sec"] },
         { "name": "Block 4", "rounds": 3, "moves": ["Glute Bridge"] },
         { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Bridge Knee Opener|reps"] }
@@ -149,10 +153,10 @@
       "blocks": [
         { "name": "Block 1", "rounds": 3, "moves": ["Romanian Deadlift"] },
         { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
-        { "name": "Block 2", "rounds": 3, "moves": ["Split Squat"] },
-        { "name": "Burnout 2", "rounds": 1, "moves": ["Front Leg Pulse|sec"] },
+        { "name": "Block 2", "rounds": 2, "moves": ["Split Squat"] },
+        { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Forward Kick Pulse|sec"] },
         { "name": "Block 3", "rounds": 3, "moves": ["Goblet Squat"] },
-        { "name": "Burnout 3", "rounds": 1, "moves": ["Squat Pulse|sec"] },
+        { "name": "Burnout 3", "rounds": 1, "moves": ["Banded Squat Pulse|sec"] },
         { "name": "Block 4", "rounds": 3, "moves": ["Glute Bridge"] },
         { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Single-Leg Bridge Pulse|sec"] }
       ]
@@ -307,7 +311,11 @@
           "moves": ["Romanian Deadlift", "Banded Single-Leg Deadlift|reps|1"]
         },
         { "name": "Block 3", "rounds": 2, "moves": ["Calf Raise", "Split Squat|1"] },
-        { "name": "Burnout", "rounds": 1, "moves": ["Front Leg Pulse|sec", "Banded Kickback|reps"] }
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "moves": ["Banded Forward Kick Pulse|sec", "Banded Kickback|reps"]
+        }
       ]
     },
     {
@@ -359,7 +367,7 @@
       "effort": "strength",
       "gear": ["dumbbells", "resistance-loops"],
       "blocks": [
-        { "name": "Block 1", "rounds": 3, "moves": ["Reverse Lunge"] },
+        { "name": "Block 1", "rounds": 2, "moves": ["Reverse Lunge"] },
         { "name": "Burnout 1", "rounds": 1, "moves": ["Reverse Lunge to Calf Raise|reps"] },
         { "name": "Block 2", "rounds": 3, "moves": ["Dumbbell Swing"] },
         { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
@@ -436,10 +444,10 @@
         { "name": "Burnout 1", "rounds": 1, "moves": ["Banded Deadlift|reps"] },
         { "name": "Block 2", "rounds": 3, "moves": ["Glute Bridge"] },
         { "name": "Burnout 2", "rounds": 1, "moves": ["Banded Bridge Knee Opener|reps"] },
-        { "name": "Block 3", "rounds": 3, "moves": ["Lateral Lunge"] },
+        { "name": "Block 3", "rounds": 2, "moves": ["Lateral Lunge"] },
         { "name": "Burnout 3", "rounds": 1, "moves": ["Banded Side-Step Squat Pulse|reps"] },
         { "name": "Block 4", "rounds": 3, "moves": ["Sumo Squat"] },
-        { "name": "Burnout 4", "rounds": 1, "moves": ["Front Leg Pulse|sec"] }
+        { "name": "Burnout 4", "rounds": 1, "moves": ["Banded Forward Kick Pulse|sec"] }
       ]
     },
     {

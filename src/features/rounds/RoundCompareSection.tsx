@@ -250,7 +250,11 @@ export function RoundCompareSection({
         <div className="mt-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              Strength — {trackName(workout)} (session net)
+              Strength — {trackName(workout)} (
+              {comparedTrack(current.program.suite, workout).members
+                ? 'average per exercise'
+                : 'session net'}
+              )
             </p>
             <select
               value={workout}

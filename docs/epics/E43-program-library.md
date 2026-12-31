@@ -2,7 +2,7 @@
 
 > **Status:** delivered · **Stories:** US-187 → US-191
 > **Ships as:** package **1.43.191**, displayed **`1.E43.U191`** · **Schema:** **v15 → v16** (library programs; up to 10 rounds per exercise)
-> **One-liner:** start a round with any of nine more BODi programs — each with its own
+> **One-liner:** start a round with any of seven more BODi programs (E44 adds two) — each with its own
 > calendar, its own exercises to log weights for, and "last time" values that carry over
 > from week to week.
 
@@ -18,7 +18,7 @@ weight logging from the start.
 
 | Topic | Decision |
 |---|---|
-| Programs | P90X3, P90X2, Body Beast, MAX BUILT, 10 Minute MAX BUILT, LIIFT4, LIIFT MORE Super Block, 25 Minute Speed Train, 6 Weeks of THE WORK — all whose calendar workouts the owner has |
+| Programs | All whose calendar workouts the owner has: P90X3, P90X2, Body Beast, MAX BUILT, 10 Minute MAX BUILT, LIIFT4 and 25 Minute Speed Train here; LIIFT MORE Super Block and 6 Weeks of THE WORK in E44 |
 | Schedule | The main calendar only: P90X3 Classic, Body Beast HUGE; no Doubles, Lean or Mass variants |
 | P90X2 length | 12 weeks, 4 per phase, as on the printed calendar |
 | "Rest or X" days | Rest; X is an optional add-on that never counts toward adherence |
@@ -37,10 +37,10 @@ weight logging from the start.
 - **What is logged:** every weighted or counted move. Warm-ups, cool-downs, stretches and
   timed cardio without weights are not rows; pure cardio, yoga, mobility and HIIT days are
   done / not done. One-sided moves are one row, logged per side.
-- **Rolling programs** (LIIFT4, LIIFT MORE, Speed Train, THE WORK) show most videos once.
+- **Rolling programs** (LIIFT4, Speed Train) show most videos once.
   There, "last time" (ghost values, overload targets, sparklines, PRs) is the same exercise
   in any earlier workout of the program, and progress is charted per group ("Legs") instead
-  of per workout. Programs that repeat their workouts look back at the same workout, as P90X does.
+  of per workout, as the average per exercise because the workouts differ in length. Programs that repeat their workouts look back at the same workout, as P90X does.
 - **D11 — no drop penalty** for library exercises: their later sets are often planned with
   fewer reps (15/12/8/8), so a lower second set is not fatigue. Otherwise the Classic engine
   scores them (D9).
@@ -52,7 +52,7 @@ weight logging from the start.
 ## 4. Stories
 
 ### US-187 — Program files and expansion (L, P0)
-- AC1 Nine program files; every scheduled workout exists, every required workout is scheduled, keys are unique across programs.
+- AC1 Seven program files; every scheduled workout exists, every required workout is scheduled, keys are unique across programs.
 - AC2 Calendars are pinned against the official ones.
 - AC3 Each file's sources, choices and open points are documented.
 

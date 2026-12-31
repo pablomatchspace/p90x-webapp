@@ -18,20 +18,24 @@ export function RoundInputs({
   occurrences,
   occIndex,
   sessions,
+  session,
   drop,
   rounds,
 }: {
   workoutKey: string
   exercise: CatalogExercise
+  /** the history ghosts look back on (exerciseHistory) */
   occurrences: ProgramDay[]
   occIndex: number
   sessions: Map<string, Session>
+  /** this workout's own session on the day being edited */
+  session: Session | undefined
   drop: boolean | null
   /** subset of 0-based rounds to render; omitted = all (grid view) */
   rounds?: number[]
 }) {
   const programDayId = occurrences[occIndex].programDayId
-  const entry = sessions.get(programDayId)?.entries?.[exercise.id]
+  const entry = session?.entries?.[exercise.id]
   const kind = exercise.secondary
 
   const field = (round: number, name: 'reps' | 'assist') => (

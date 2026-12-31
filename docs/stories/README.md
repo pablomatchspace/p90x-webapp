@@ -350,7 +350,7 @@ Post-v1.0.0. Full write-up: [`docs/epics/E42-any-length-programs.md`](../epics/E
 
 ## E43 — BODi program library
 
-- ✅ US-187 · Nine program files, expansion and data tests (L, P0)
+- ✅ US-187 · Seven program files, expansion and data tests (L, P0)
 - ✅ US-188 · Program API and schema v16 (M, P0)
 - ✅ US-189 · Program picker and program-aware screens (M, P0)
 - ✅ US-190 · "Last time" and progress across weeks in rolling programs (M, P0)

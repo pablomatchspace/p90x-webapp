@@ -19,13 +19,16 @@ The Excel workbook works but is painful on a phone mid-workout: rescheduling
 means unprotecting sheets and running VBA macros, the charts are dated, and data
 entry is slow. This app keeps the workbook's proven data model and scoring math,
 and adds first-class rescheduling, a real dashboard, fast entry (ghost prefill,
-steppers, focus mode, rest timer), and a Classic⇄Lean toggle.
+steppers, focus mode, rest timer), and more programs than P90X.
 
 ## Features
 
-- **Start in one step** — pick the date of your first workout and the whole
-  13-week schedule builds itself. No spreadsheet, no import, no account.
-- **Today & Schedule** — 13-week calendar with per-day status, phase bands, and
+- **Start in one step** — pick the date of your first workout and a program, and
+  the whole schedule builds itself. No spreadsheet, no import, no account.
+- **Ten programs** — P90X Classic, Lean and Generation Next, P90X3, P90X2, Body
+  Beast, MAX BUILT, 10 Minute MAX BUILT, LIIFT4 and 25 Minute Speed Train, each with
+  its own calendar, exercises, sets and rep targets.
+- **Today & Schedule** — a calendar with per-day status, phase bands, and
   one-tap logging; four rescheduling modes (skip/shift, move/swap, pull-forward,
   weekly template remap) with preview, undo, and an audit trail.
 - **Workout logging** — the workbook's scoring engine computed live (adjusted
@@ -43,7 +46,7 @@ steppers, focus mode, rest timer), and a Classic⇄Lean toggle.
   days. Beeps distinguish rest from work, spoken announcements name each
   exercise (toggleable), and your video/audio deeplinks stay one tap away
   mid-session.
-- **Rounds** — complete a 90-day round, archive it with one tap and start the
+- **Rounds** — complete a round, archive it with one tap and start the
   next: an end-of-round report (adherence, strength, body deltas), a
   round-over-round comparison, and archived history that feeds the next
   round's targets. Later Settings changes never rewrite an archived round.
@@ -74,7 +77,7 @@ The app **never auto-loads** data, so nothing happens until you choose one of
 three ways in:
 
 1. **Start a program** _(no import)_ — open the app, hit **Start a program**, pick
-   the date of your first workout and choose Classic or Lean. That's it: the
+   the date of your first workout and choose a program. That's it: the
    schedule is derived from the start date, so you're logging immediately. Height,
    weight and targets are optional and can be filled in later under
    **More → Settings**.
@@ -156,7 +159,8 @@ src/lib/        pure logic — scoring, schedule, body/setup math, adherence, ch
 src/state/      Zustand store, actions, localStorage persistence + recovery
 src/features/   screens by area (start, today, schedule, workouts, body, dashboard, more)
 src/components/ shared UI (Layout, Page, NoProgramCard, ErrorBoundary, SystemBanners, LineChart)
-src/data/       generated static assets — Classic/Lean templates + exercise catalog (no personal data)
+src/data/       generated static assets — Classic/Lean templates + exercise catalog, Generation Next and the BODi
+                program library in programs/ (no personal data)
 public/         icons, favicon, and the fabricated sample-data.json
 e2e/            Playwright specs — per-feature + cross-feature journeys
 tools/          xlsm→JSON converter and the program/catalog generator

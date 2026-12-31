@@ -1,7 +1,8 @@
 # 10 Minute MAX BUILT — program data
 
 Where [`src/data/programs/ten-max-built.json`](../../../src/data/programs/ten-max-built.json) comes from (E43). Facts only:
-calendar, exercise names, sets and rep targets. Time stamps are `mm:ss` in the program's video.
+calendar, exercise names, sets and rep targets. Time stamps are `mm:ss` in the program's video. In move names,
+`|reps` means bodyweight reps, `|sec` a timed hold, and no suffix reps and weight.
 
 ## Sources
 

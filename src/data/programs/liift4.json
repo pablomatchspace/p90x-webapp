@@ -132,7 +132,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Chest Press", "Triceps Press", "Chest Fly", "Triceps Kickback"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Flutter Kick"] }
       ]
     },
     {
@@ -228,7 +229,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Skull Crusher", "Triceps Push-Up|reps"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
       ]
     },
     {
@@ -252,7 +254,8 @@
           "reps": [10, 10, 10],
           "moves": ["Wide Row", "Wide Curl", "Traditional Row", "Hammer Curl"]
         },
-        { "name": "Burnout", "rounds": 3, "moves": ["Full Curl"] }
+        { "name": "Burnout", "rounds": 3, "moves": ["Full Curl"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Crunch"] }
       ]
     },
     {
@@ -281,7 +284,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Shoulder Fly", "Swimmers"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Side Crunch"] }
       ]
     },
     {
@@ -429,7 +433,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Chest Press", "Triceps Kickback"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Toe Reach"] }
       ]
     },
     {
@@ -438,7 +443,7 @@
       "group": "Back/Biceps",
       "style": "strength",
       "minutes": 35,
-      "effort": "strength",
+      "effort": "circuit",
       "gear": ["dumbbells", "mat"],
       "blocks": [
         {
@@ -482,7 +487,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Shoulder Fly", "Y Raise"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Driver"] }
       ]
     },
     {
@@ -511,7 +517,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Deadlift", "Alternate Side Lunge"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
       ]
     },
     {
@@ -520,7 +527,7 @@
       "group": "Chest/Triceps",
       "style": "strength",
       "minutes": 38,
-      "effort": "strength",
+      "effort": "circuit",
       "gear": ["dumbbells", "mat"],
       "blocks": [
         {
@@ -534,7 +541,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Chest Press", "Triceps Press", "Decline Press", "Triceps Kickback"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Flutter Kick"] }
       ]
     },
     {
@@ -558,7 +566,13 @@
           "reps": [10, 10, 10],
           "moves": ["Reverse Fly", "Full Curl"]
         },
-        { "name": "Block 3", "rounds": 3, "reps": [10, 10, 10], "moves": ["Pullover", "Wide Curl"] }
+        {
+          "name": "Block 3",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": ["Pullover", "Wide Curl"]
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Toe Reach"] }
       ]
     },
     {
@@ -582,7 +596,8 @@
           "reps": [10, 10, 10],
           "moves": ["Front Raise", "Lateral Raise"]
         },
-        { "name": "Block 3", "rounds": 3, "reps": [10, 10, 10], "moves": ["Y Raise", "Swimmers"] }
+        { "name": "Block 3", "rounds": 3, "reps": [10, 10, 10], "moves": ["Y Raise", "Swimmers"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
       ]
     },
     {
@@ -600,7 +615,7 @@
       "group": "Chest/Back",
       "style": "strength",
       "minutes": 39,
-      "effort": "strength",
+      "effort": "circuit",
       "gear": ["dumbbells", "mat"],
       "blocks": [
         {
@@ -614,7 +629,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Rotating Chest Press", "Decline Press", "Pullover", "Wide Row"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Toe Reach"] }
       ]
     },
     {
@@ -642,7 +658,7 @@
           "name": "Block 3",
           "rounds": 3,
           "reps": [10, 10, 10],
-          "moves": ["Goblet Sumo", "Reverse Alternate Lunge"]
+          "moves": ["Goblet Sumo", "Reverse Lunge"]
         }
       ]
     },
@@ -652,7 +668,7 @@
       "group": "Shoulders/Arms",
       "style": "strength",
       "minutes": 35,
-      "effort": "strength",
+      "effort": "circuit",
       "gear": ["dumbbells", "mat"],
       "blocks": [
         {
@@ -667,7 +683,8 @@
           "reps": [10, 10, 10],
           "moves": ["Shoulder Press", "Hammer Curl", "Upright Row", "Skull Crusher"]
         },
-        { "name": "Burnout", "rounds": 3, "moves": ["Swimmers", "Full Curl"] }
+        { "name": "Burnout", "rounds": 3, "moves": ["Swimmers", "Full Curl"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Driver", "Dumbbell Flutter Kick"] }
       ]
     },
     {
@@ -685,7 +702,7 @@
       "group": "Chest/Back",
       "style": "strength",
       "minutes": 37,
-      "effort": "strength",
+      "effort": "circuit",
       "gear": ["dumbbells", "mat"],
       "blocks": [
         {
@@ -699,7 +716,8 @@
           "rounds": 3,
           "reps": [10, 10, 10],
           "moves": ["Chest Press", "Chest Fly", "Traditional Row", "Reverse Fly"]
-        }
+        },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Prayer Crunch"] }
       ]
     },
     {
@@ -727,7 +745,7 @@
           "name": "Block 3",
           "rounds": 3,
           "reps": [10, 10, 10],
-          "moves": ["Goblet Sumo", "Reverse Alternate Lunge"]
+          "moves": ["Goblet Sumo", "Reverse Lunge"]
         }
       ]
     },
@@ -737,7 +755,7 @@
       "group": "Shoulders/Arms",
       "style": "strength",
       "minutes": 35,
-      "effort": "strength",
+      "effort": "circuit",
       "gear": ["dumbbells", "mat"],
       "blocks": [
         {
@@ -752,7 +770,8 @@
           "reps": [10, 10, 10],
           "moves": ["Front Raise", "Wide Curl", "Lateral Raise", "Triceps Kickback"]
         },
-        { "name": "Burnout", "rounds": 3, "moves": ["Swimmers", "Full Curl"] }
+        { "name": "Burnout", "rounds": 3, "moves": ["Swimmers", "Full Curl"] },
+        { "name": "Core", "rounds": 3, "moves": ["Dumbbell Extension"] }
       ]
     },
     {

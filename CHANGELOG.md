@@ -17,9 +17,9 @@ that was actually shipped.
 
 ## 1.E43.U191.B00 (package 1.43.191) — 2026-12-31
 
-- **New: nine more programs.** Start a round with P90X3, P90X2, Body Beast, MAX BUILT, 10 Minute MAX
-  BUILT, LIIFT4, LIIFT MORE Super Block, 25 Minute Speed Train or 6 Weeks of THE WORK. The start screen
-  lists every program with its length, days a week, minutes, trainer and first workout.
+- **New: seven more programs.** Start a round with P90X3, P90X2, Body Beast, MAX BUILT, 10 Minute MAX
+  BUILT, LIIFT4 or 25 Minute Speed Train. The start screen lists every program with its length, days a
+  week, minutes, trainer and first workout.
 - **Weights from day one.** Every lifting workout has its real exercises, sets and rep targets, in the
   order of the video. In programs where each video comes up once, the app still shows the weight you last
   used for an exercise, whichever workout it was in, and charts progress per body part.

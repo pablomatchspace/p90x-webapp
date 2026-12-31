@@ -166,6 +166,7 @@ export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrence
                     occurrences={history.occurrences}
                     occIndex={historyIndex}
                     sessions={history.sessions}
+                    session={session}
                     drop={result.drop}
                   />
                 </div>

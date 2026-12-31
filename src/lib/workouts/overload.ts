@@ -1,7 +1,7 @@
 import { getWorkout, type CatalogExercise } from '@/lib/shared'
 import { materialize, type ProgramDay } from '@/lib/schedule'
-import { workoutOccurrences } from '@/lib/schedule'
 import type { ArchivedRound, ScoringSettings, Session } from '@/lib/shared'
+import { exerciseHistory } from './history'
 import { scoreExercise } from './scoring'
 
 /**
@@ -64,11 +64,9 @@ export function archiveLatestNets(
   const nets = new Map<string, number>()
   for (let r = rounds.length - 1; r >= 0 && nets.size < exercises.length; r--) {
     const round = rounds[r]
-    const roundSessions = round.workoutLogs[workoutKey]?.sessions
-    if (roundSessions === undefined || roundSessions.length === 0) continue
     const schedule = materialize(round.program, round.startDate, round.scheduleOps)
-    const occurrences = workoutOccurrences(schedule, workoutKey)
-    const sessions = new Map(roundSessions.map((s) => [s.programDayId, s]))
+    const { occurrences, sessions } = exerciseHistory(schedule, workoutKey, round.workoutLogs)
+    if (sessions.size === 0) continue
     for (const exercise of exercises) {
       if (nets.has(exercise.id)) continue
       for (let i = occurrences.length - 1; i >= 0; i--) {

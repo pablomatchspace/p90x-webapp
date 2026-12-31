@@ -142,18 +142,21 @@ export function StartPage() {
             className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
           >
             {PROGRAMS.map((option) => (
-              <button
+              <label
                 key={`${option.value.suite}:${option.value.variant}`}
-                type="button"
-                role="radio"
-                aria-checked={isSame(program, option.value)}
-                onClick={() => setProgram(option.value)}
-                className={`flex flex-col items-start rounded-lg border p-3 text-left transition-colors ${
+                className={`relative flex flex-col rounded-lg border p-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-red-600 ${
                   isSame(program, option.value)
                     ? 'border-red-600 bg-red-50 dark:bg-red-950/30'
                     : 'border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800'
                 }`}
               >
+                <input
+                  type="radio"
+                  name="program"
+                  checked={isSame(program, option.value)}
+                  onChange={() => setProgram(option.value)}
+                  className="absolute inset-0 cursor-pointer appearance-none"
+                />
                 <span className="text-sm font-semibold">{option.label}</span>
                 <span className="mt-0.5 block text-xs font-medium text-zinc-600 dark:text-zinc-300">
                   {factsOf(option.value)}
@@ -164,7 +167,7 @@ export function StartPage() {
                 <span className="mt-1 block text-xs text-zinc-500 dark:text-zinc-400">
                   Day 1: {day1Of(option.value)}
                 </span>
-              </button>
+              </label>
             ))}
           </div>
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">

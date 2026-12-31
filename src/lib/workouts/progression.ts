@@ -39,7 +39,9 @@ export interface Progression {
 /**
  * Whole-session net total at each occurrence (E21): the sum the focus-mode
  * summary shows, charted across the weeks. Occurrences with nothing entered
- * are null (a gap), matching the per-exercise convention above.
+ * are null (a gap), matching the per-exercise convention above. A track of
+ * several workouts (E43) averages over the logged exercises instead: its
+ * workouts have different lengths, so their sums don't compare.
  */
 export function workoutTotalTrend(
   schedule: Schedule,
@@ -50,7 +52,8 @@ export function workoutTotalTrend(
   const occurrences = workoutOccurrences(schedule, workout.members ?? workout.key)
   const totals = occurrences.map((occ) => {
     const t = sessionTotals(sessions.get(occ.programDayId), workout, scoring)
-    return t.entered > 0 ? t.net : null
+    if (t.entered === 0) return null
+    return workout.members === undefined ? t.net : t.net / t.entered
   })
   return { occurrences, totals }
 }

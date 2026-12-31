@@ -41,7 +41,7 @@ test('LIIFT4: weights logged in week 1 come back in week 2, although the video i
 
 test('rest days are plain rest, with the optional workouts one tap away', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-01-08T09:00:00Z') })
-  await start(page, /MAX BUILT/, '2026-01-05')
+  await start(page, /^MAX BUILT/, '2026-01-05')
   await expect(page.getByRole('heading', { name: 'Rest day' })).toBeVisible()
   await expect(page.getByText('X Stretch')).toHaveCount(0)
   await page.getByRole('button', { name: '+ Abs' }).click()
@@ -52,7 +52,7 @@ test('rest days are plain rest, with the optional workouts one tap away', async 
 
 test('a 63-day round completes and the next program can start', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-03-09T09:00:00Z') })
-  await start(page, /MAX BUILT/, '2026-01-05')
+  await start(page, /^MAX BUILT/, '2026-01-05')
   await page.goto('#/')
   await expect(page.getByText('Round complete — 63 days in the books')).toBeVisible()
   await page.goto('#/rounds')
@@ -67,8 +67,10 @@ test('a 63-day round completes and the next program can start', async ({ page })
 test('the picker shows each program once and keeps one selected', async ({ page }) => {
   await page.goto('#/start')
   const options = page.getByRole('radiogroup', { name: 'Program' }).getByRole('radio')
-  await expect(options).toHaveCount(12)
+  await expect(options).toHaveCount(10)
   await page.getByRole('radio', { name: /P90X3/ }).click()
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
-  await expect(page.getByRole('radio', { name: /P90X3/ })).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByRole('radio', { name: /P90X3/ })).toBeChecked()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.getByRole('radio', { name: /P90X2/ })).toBeChecked()
 })

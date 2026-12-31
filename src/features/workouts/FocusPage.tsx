@@ -277,10 +277,10 @@ export function FocusPage() {
     'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
 
   if (finished) {
-    const totals = sessionTotals(sessions.get(programDayId), def as WorkoutDef, scoring)
+    const totals = sessionTotals(session, def as WorkoutDef, scoring)
     const anyHistory = exercises.some((e) => historyNets(e.id, occIndex - 1).length > 0)
     const prs = exercises.filter((e) => {
-      const current = scoreExercise(sessions.get(programDayId)?.entries?.[e.id], e, scoring).net
+      const current = scoreExercise(session?.entries?.[e.id], e, scoring).net
       if (current === null) return false
       const previous = historyNets(e.id, occIndex - 1)
       return previous.length > 0 && current > Math.max(...previous)
@@ -298,7 +298,7 @@ export function FocusPage() {
           t.goal !== null,
       )
     const targetsBeaten = targeted.filter(({ exercise: e, goal }) => {
-      const net = scoreExercise(sessions.get(programDayId)?.entries?.[e.id], e, scoring).net
+      const net = scoreExercise(session?.entries?.[e.id], e, scoring).net
       return net !== null && net > goal.net
     }).length
     return (
@@ -437,6 +437,7 @@ export function FocusPage() {
             occurrences={occurrences}
             occIndex={occIndex}
             sessions={sessions}
+            session={session}
             drop={result.drop}
             rounds={step.rounds}
           />

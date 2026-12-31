@@ -1,7 +1,8 @@
 # 25 Minute Speed Train — program data
 
 Where [`src/data/programs/speed-train.json`](../../../src/data/programs/speed-train.json) comes from (E43). Facts only:
-calendar, exercise names, sets and rep targets. Time stamps are `mm:ss` in the program's video.
+calendar, exercise names, sets and rep targets. Time stamps are `mm:ss` in the program's video. In move names,
+`|reps` means bodyweight reps, `|sec` a timed hold, and no suffix reps and weight.
 
 ## Sources
 
@@ -15,10 +16,10 @@ Time stamps are approximate block starts (the transcript paragraph holding the a
 - W1D1 Lower Body: 02:54 Block 1, 2 rounds; 07:47 Block 2, 2 rounds; 12:52 Block 3, 1 round; 19:48 Burnout, 1 round. Left out: warm-up and cool-down stretches.
 - W1D2 Upper Body: 02:11 Block 1, 3 rounds; 06:47 Burnout 1, 1 round; 07:37 Block 2, 3 rounds; 11:52 Burnout 2, 1 round; 14:17 Block 3, 3 rounds; 17:21 Burnout 3, 1 round; 18:39 Block 4, 3 rounds; 22:45 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
 - W1D3 Core Cardio: 00:57 Block 1, 1 round; 11:19 Block 3, 2 rounds; 15:52 Block 4, 1 round. Left out: warm-up, stretch, block 2 (plank knee-to-elbow, flutter kicks), plank jacks/mountain climbers/plank circles (no weight), bodyweight burnout.
-- W1D4 Lower Body: 03:03 Block 1, 3 rounds; 06:18 Burnout 1, 1 round; 08:03 Block 2, 3 rounds; 12:03 Burnout 2, 1 round; 12:44 Block 3, 3 rounds; 17:21 Burnout 3, 1 round; 18:40 Block 4, 3 rounds; 22:45 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
+- W1D4 Lower Body: 03:03 Block 1, 3 rounds; 06:18 Burnout 1, 1 round; 08:03 Block 2, 2 rounds; 12:03 Burnout 2, 1 round; 12:44 Block 3, 2 rounds; 17:21 Burnout 3, 1 round; 18:40 Block 4, 3 rounds; 22:45 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
 - W1D5 Upper Body: 01:37 Block 1 Push-Up, 2 rounds; 01:37 Block 1 Row, 1 round; 07:26 Block 2, 2 rounds; 13:16 Block 3, 2 rounds; 19:10 Burnout, 1 round. Left out: warm-up and cool-down stretches.
 - W1D6 Total Body: 02:08 Block 1 Clean, 1 round; 02:08 Block 1 Catcher, 2 rounds; 07:07 Block 2, 2 rounds; 12:42 Block 3, 1 round; 18:06 Block 4, 2 rounds. Left out: warm-up and cool-down stretches.
-- W2D1 Lower Body: 02:10 Block 1, 3 rounds; 06:44 Burnout 1, 1 round; 07:15 Block 2, 3 rounds; 11:39 Burnout 2, 1 round; 13:00 Block 3, 3 rounds; 17:24 Burnout 3, 1 round; 18:11 Block 4, 3 rounds; 22:46 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
+- W2D1 Lower Body: 02:10 Block 1, 3 rounds; 06:44 Burnout 1, 1 round; 07:15 Block 2, 2 rounds; 11:39 Burnout 2, 1 round; 13:00 Block 3, 3 rounds; 17:24 Burnout 3, 1 round; 18:11 Block 4, 3 rounds; 22:46 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
 - W2D2 Upper Body: 02:02 Block 1, 2 rounds; 07:28 Block 2 Push-Up, 2 rounds; 07:28 Block 2 Row, 1 round; 13:13 Block 3, 2 rounds; 19:06 Burnout, 1 round. Left out: warm-up and cool-down stretches.
 - W2D3 Core Cardio: 06:33 Block 2, 2 rounds; 10:24 Block 3, 2 rounds. Left out: warm-up, stretch, blocks 1 and 4 (bodyweight), bear drive-through, high-low plank, bodyweight burnout.
 - W2D4 Lower Body: 01:29 Block 1 Deadlift, 1 round; 01:29 Block 1 Swing, 2 rounds; 07:31 Block 2 Negative Lunge, 1 round; 07:31 Block 2 Reverse Lunge, 2 rounds; 12:59 Block 3, 2 rounds; 19:01 Burnout, 1 round. Left out: warm-up and cool-down stretches.
@@ -28,10 +29,10 @@ Time stamps are approximate block starts (the transcript paragraph holding the a
 - W3D2 Lower Body: 01:34 Block 1 Squat, 2 rounds; 01:34 Block 1 Lunge, 1 round; 07:45 Block 2 Deadlift, 2 rounds; 07:45 Block 2 Single-Leg, 1 round; 13:33 Block 3 Calf, 2 rounds; 13:33 Block 3 Lunge, 1 round; 19:04 Burnout, 1 round. Left out: warm-up and cool-down stretches.
 - W3D3 Core Cardio: 01:25 Block 1, 2 rounds; 13:24 Block 4, 1 round. Left out: warm-up, stretch, plank Heisman, blocks 2-3 (bodyweight), low plank swim, bodyweight burnout.
 - W3D4 Upper Body: 01:46 Block 1, 2 rounds; 07:32 Block 2, 1 round; 13:40 Block 3 Kickback, 1 round; 13:40 Block 3 Curl, 2 rounds; 18:44 Burnout, 1 round. Left out: warm-up and cool-down stretches.
-- W3D5 Lower Body: 01:30 Block 1, 3 rounds; 05:52 Burnout 1, 1 round; 07:22 Block 2, 3 rounds; 11:23 Burnout 2, 1 round; 12:44 Block 3, 3 rounds; 17:03 Burnout 3, 1 round; 18:34 Block 4, 3 rounds; 23:03 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
+- W3D5 Lower Body: 01:30 Block 1, 2 rounds; 05:52 Burnout 1, 1 round; 07:22 Block 2, 3 rounds; 11:23 Burnout 2, 1 round; 12:44 Block 3, 3 rounds; 17:03 Burnout 3, 1 round; 18:34 Block 4, 3 rounds; 23:03 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
 - W3D6 Total Body: 01:40 Block 1 Press, 2 rounds; 01:40 Block 1 Lunge, 1 round; 07:19 Block 2 Deadlift, 2 rounds; 07:19 Block 2 Lunge, 1 round; 12:41 Block 3, 1 round; 18:21 Block 4, 2 rounds. Left out: warm-up and cool-down stretches.
 - W4D1 Upper Body: 02:03 Block 1, 2 rounds; 07:54 Block 2 Raise, 2 rounds; 07:54 Block 2 Curl, 1 round; 13:35 Block 3, 2 rounds; 19:41 Burnout, 1 round. Left out: warm-up and cool-down stretches.
-- W4D2 Lower Body: 02:12 Block 1, 3 rounds; 06:00 Burnout 1, 1 round; 07:41 Block 2, 3 rounds; 11:33 Burnout 2, 1 round; 12:44 Block 3, 3 rounds; 17:30 Burnout 3, 1 round; 18:47 Block 4, 3 rounds; 23:19 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
+- W4D2 Lower Body: 02:12 Block 1, 3 rounds; 06:00 Burnout 1, 1 round; 07:41 Block 2, 3 rounds; 11:33 Burnout 2, 1 round; 12:44 Block 3, 2 rounds; 17:30 Burnout 3, 1 round; 18:47 Block 4, 3 rounds; 23:19 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
 - W4D3 Core Cardio: 01:56 Block 1, 2 rounds; 06:10 Block 2, 1 round; 10:39 Block 3, 2 rounds. Left out: warm-up, stretch, mountain climbers, bear drive-through, plank jacks, block 4 and burnout (bodyweight).
 - W4D4 Upper Body: 01:53 Block 1, 3 rounds; 06:17 Burnout 1, 1 round; 07:30 Block 2 Single-Arm, 1 round; 07:30 Block 2, 1 round; 11:58 Burnout 2, 1 round; 13:00 Block 3, 3 rounds; 17:40 Burnout 3, 1 round; 18:15 Block 4 Single-Arm, 1 round; 18:15 Block 4, 1 round; 23:18 Burnout 4, 1 round. Left out: warm-up and cool-down stretches.
 - W4D5 Lower Body: 02:31 Block 1 Squat, 2 rounds; 02:31 Block 1 Lunge, 1 round; 08:39 Block 2 Swing, 2 rounds; 08:39 Block 2 Deadlift, 1 round; 13:59 Block 3 Calf, 2 rounds; 13:59 Block 3 Lunge, 1 round; 19:42 Burnout, 1 round. Left out: warm-up and cool-down stretches.
@@ -70,7 +71,7 @@ Time stamps mark where each block is announced or starts (mm:ss). Warm-up and co
 
 - All lifting and core work is timed (60 s, 45 s on core days and most burnouts; said at W1D1 01:33), so no rep targets.
 - Core Cardio: only weighted core moves are logged; timed bodyweight core moves and burnouts are left out. Banded and bodyweight moves on lifting and Total Body days are kept.
-- One-sided sets: side A 60 s, side B 60 s, then 30 s each was recorded as 3 rounds per side (W1D4 08:03 and 12:44, W2D1 07:54, W3D5 01:30, W4D2 13:32). W1D4 negative lunge is announced as 30 s per side, but the set timing suggests longer sets.
+- One-sided sets: side A 60 s, side B 60 s, then both sides (30 s each or 60 s alternating) is 2 rounds per side, as in weeks 5-8 (W1D4 08:03 and 12:44, W2D1 07:54, W3D5 01:30, W4D2 13:32). W1D4 negative lunge is announced as 30 s per side, but the set timing suggests longer sets.
 - Where the two moves of a superset got different set counts per side, the block was split in two (names like `Block 1 Row`), so the app will not show them as a superset.
 - W1D2 and others: the burnout after each move is its own block of 1 round.
 - Goblet Squat covers what Joel calls a front-loaded squat (one dumbbell at the chest). Sumo Squat covers his goblet sumo (W1D4 01:39 onward).
