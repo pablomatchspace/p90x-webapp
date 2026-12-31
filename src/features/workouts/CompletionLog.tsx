@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Card } from '@/components/Page'
-import { formatLong, todayISO } from '@/lib/shared'
+import { formatLong, phaseLabel, todayISO } from '@/lib/shared'
 import type { WorkoutDef } from '@/lib/shared'
 import type { ProgramDay } from '@/lib/schedule'
 import { setSessionNotes } from '@/state/actions'
@@ -40,7 +40,7 @@ export function CompletionLog({
                   </Link>
                 </h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  Day {day.day} · Phase {day.phase}
+                  {[`Day ${day.day}`, phaseLabel(day.phase)].filter(Boolean).join(' · ')}
                   {day.recovery ? ' · Recovery week' : ''}
                 </p>
               </div>

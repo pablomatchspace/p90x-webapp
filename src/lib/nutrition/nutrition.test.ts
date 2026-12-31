@@ -12,6 +12,7 @@ import {
   nutritionLevel,
   nutritionTargets,
   PHASE_SPLITS,
+  p90xPlanPhase,
   remainingProgramDays,
   targetComposition,
   targetNutrition,
@@ -192,16 +193,30 @@ describe('currentLeanKg', () => {
   })
 })
 
+describe('p90xPlanPhase (E42)', () => {
+  it('follows the training phase only for the programs the booklet plan was made for', () => {
+    expect(p90xPlanPhase({ suite: 'p90x', variant: 'classic' }, 2)).toBe(2)
+    expect(p90xPlanPhase({ suite: 'gennext', variant: 'standard' }, 3)).toBe(3)
+    expect(p90xPlanPhase({ suite: 'p90x', variant: 'classic' }, null)).toBeNull()
+  })
+})
+
 describe('remainingProgramDays', () => {
   it('plans a full 90 for no/future start and a fresh 90 for a finished program', () => {
-    expect(remainingProgramDays(null, '2026-01-20')).toBe(90)
-    expect(remainingProgramDays('2026-02-01', '2026-01-20')).toBe(90) // future start
-    expect(remainingProgramDays('2026-01-01', '2026-05-01')).toBe(90) // long finished → fresh
+    expect(remainingProgramDays(null, '2026-01-20', 90)).toBe(90)
+    expect(remainingProgramDays('2026-02-01', '2026-01-20', 90)).toBe(90) // future start
+    expect(remainingProgramDays('2026-01-01', '2026-05-01', 90)).toBe(90) // long finished → fresh
+  })
+
+  it('uses the length of the program (E42)', () => {
+    expect(remainingProgramDays(null, '2026-01-20', 28)).toBe(28)
+    expect(remainingProgramDays('2026-01-01', '2026-01-15', 28)).toBe(14)
+    expect(remainingProgramDays('2026-01-01', '2026-01-29', 28)).toBe(28) // finished → fresh
   })
 
   it('returns the days left mid-program', () => {
     // day 15 of the program → 90 - 14 = 76 left
-    expect(remainingProgramDays('2026-01-01', '2026-01-15')).toBe(76)
+    expect(remainingProgramDays('2026-01-01', '2026-01-15', 90)).toBe(76)
   })
 })
 

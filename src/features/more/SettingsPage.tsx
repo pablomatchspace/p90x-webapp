@@ -33,6 +33,7 @@ import {
   LEVEL_CALORIES,
   macroGrams,
   nutritionLevel,
+  p90xPlanPhase,
   PHASE_NAMES,
   PHASE_SPLITS,
   targetNutritionFromState,
@@ -40,7 +41,7 @@ import {
   type NutritionGoal,
   type NutritionPhase,
 } from '@/lib/nutrition'
-import { programLabel } from '@/lib/shared'
+import { getTemplate, programLabel } from '@/lib/shared'
 import { setupDerived, settingsWarnings } from '@/lib/body'
 import {
   setStartDate,
@@ -321,12 +322,17 @@ export function SettingsPage() {
           }
         : null
 
-  // A finished program gets a fresh 90-day planning block; future starts and
+  // A finished program gets a fresh planning block of its own length; future starts and
   // missing dates never inflate the comparison beyond one program window.
+  const programDays = getTemplate(settings.program).length
   const rawRemainingDays =
-    settings.startDate === null ? 90 : 90 - diffDays(settings.startDate, todayISO())
+    settings.startDate === null
+      ? programDays
+      : programDays - diffDays(settings.startDate, todayISO())
   const freshBlock = settings.startDate !== null && rawRemainingDays <= 0
-  const horizonDays = freshBlock ? 90 : Math.min(90, Math.max(0, rawRemainingDays))
+  const horizonDays = freshBlock
+    ? programDays
+    : Math.min(programDays, Math.max(0, rawRemainingDays))
   const months = horizonDays / 30
   const weeks = horizonDays / 7
 
@@ -392,7 +398,9 @@ export function SettingsPage() {
     settings.nutrition.calorieOverride ?? (level !== null ? LEVEL_CALORIES[level] : null)
   const todayDay = schedule?.byDate.get(todayISO())
   const todayPhase: NutritionPhase | null =
-    todayDay !== undefined && todayDay.kind === 'program' ? todayDay.phase : null
+    todayDay !== undefined && todayDay.kind === 'program'
+      ? p90xPlanPhase(settings.program, todayDay.phase)
+      : null
   const activePhase = settings.nutrition.phaseOverride ?? todayPhase
   const showKcal = (value: number | null) =>
     value === null ? '—' : Math.round(value).toLocaleString('en-US')
@@ -591,7 +599,7 @@ export function SettingsPage() {
         <div className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800">
           <Row
             label={`Lean-mass increase (${wUnit})`}
-            help="Muscle you aim to add over the 90 days"
+            help={`Muscle you aim to add over the ${programDays} days`}
           >
             <NumberField
               label={`Lean-mass increase (${wUnit})`}
@@ -751,7 +759,7 @@ export function SettingsPage() {
                   <h3 className="text-sm font-semibold">Reality check</h3>
                   <Chip tone={freshBlock ? 'amber' : 'zinc'}>
                     {freshBlock
-                      ? 'Program complete — fresh 90-day block'
+                      ? `Program complete — fresh ${programDays}-day block`
                       : `${horizonDays} days left`}
                   </Chip>
                 </div>

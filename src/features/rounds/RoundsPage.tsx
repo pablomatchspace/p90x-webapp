@@ -41,8 +41,8 @@ function CurrentRoundCard({ onArchived }: { onArchived: (label: string) => void 
           <Flag className="h-4 w-4 text-red-600" aria-hidden /> No round running
         </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Start the next round with a fresh 90-day schedule — your archived rounds stay right here
-          for comparison.
+          Start the next round with a fresh schedule — your archived rounds stay right here for
+          comparison.
         </p>
         <Link to="/start" className={`mt-3 inline-block ${primaryButton}`}>
           Start a program
@@ -52,7 +52,7 @@ function CurrentRoundCard({ onArchived }: { onArchived: (label: string) => void 
   }
 
   const day = adherence === null ? 0 : adherence.dayReached
-  const total = adherence === null ? 90 : adherence.programDays
+  const total = adherence === null ? 0 : adherence.programDays
   const finished = adherence !== null && total > 0 && day >= total
 
   return (
@@ -244,7 +244,7 @@ export function RoundsPage() {
   const [message, setMessage] = useState<string | null>(null)
 
   return (
-    <Page title="Rounds" subtitle="Complete, archive and compare your 90-day rounds">
+    <Page title="Rounds" subtitle="Complete, archive and compare your rounds">
       {message ? (
         <div
           role="status"

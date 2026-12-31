@@ -24,10 +24,11 @@ export interface ProgramDay {
   kind: 'program'
   /** stable slot id ('d001'…'d090') — sessions reference this */
   programDayId: string
-  /** chronological position among program days: 1…90 */
+  /** chronological position among program days: 1…programDays */
   day: number
   week: number
-  phase: 1 | 2 | 3
+  /** null when the program has no phases (E42) */
+  phase: number | null
   recovery: boolean
   workouts: string[]
 }
@@ -49,6 +50,10 @@ export interface IgnoredOp {
 export interface Schedule {
   program: ProgramRef
   startDate: ISODate
+  /** length of the program template: 90 for P90X, 28 for a 4-week program (E42) */
+  programDays: number
+  /** the last week's number */
+  weeks: number
   /** contiguous calendar days: days[i].date === addDays(startDate, i) */
   days: ScheduleDay[]
   byDate: Map<ISODate, ScheduleDay>
@@ -75,8 +80,10 @@ export function materialize(program: ProgramRef, startDate: ISODate, ops: Schedu
   const ignoredOps: IgnoredOp[] = []
 
   // 1) Remaps reshape the template: permute content within each week from
-  //    fromWeek onward. Week 13 has only 6 slots — order indices ≥ length drop.
-  const slots: Content[] = getTemplate(program).map((t) => ({
+  //    fromWeek onward. A short last week (13 has 6 slots) drops order indices ≥ length.
+  const template = getTemplate(program)
+  const weeks = Math.ceil(template.length / 7)
+  const slots: Content[] = template.map((t) => ({
     programDayId: slotId(t.day),
     workouts: t.workouts,
   }))
@@ -86,7 +93,7 @@ export function materialize(program: ProgramRef, startDate: ISODate, ops: Schedu
       ignoredOps.push({ opId: op.id, reason: 'order is not a permutation of the 7 weekday slots' })
       continue
     }
-    for (let week = op.fromWeek; week <= 13; week++) {
+    for (let week = op.fromWeek; week <= weeks; week++) {
       const from = (week - 1) * 7
       const weekSlots = slots.slice(from, from + 7)
       const picked = op.order.filter((i) => i < weekSlots.length).map((i) => weekSlots[i])
@@ -149,16 +156,18 @@ export function materialize(program: ProgramRef, startDate: ISODate, ops: Schedu
   let rank = 0
   const days: ScheduleDay[] = items.map((item) => {
     if (item.content === null) return { date: item.date, kind: 'gap', skipOpId: item.skipOpId! }
+    // E42: week, phase and recovery belong to the position, so they come from the
+    // template day at this rank — whatever content the ops moved here.
+    const { week, phase, recovery } = template[rank]
     rank += 1
-    const week = Math.floor((rank - 1) / 7) + 1
     return {
       date: item.date,
       kind: 'program',
       programDayId: item.content.programDayId,
       day: rank,
       week,
-      phase: week <= 4 ? 1 : week <= 8 ? 2 : 3,
-      recovery: week === 4 || week === 8 || week === 13,
+      phase,
+      recovery,
       workouts: item.content.workouts,
     }
   })
@@ -173,11 +182,13 @@ export function materialize(program: ProgramRef, startDate: ISODate, ops: Schedu
   return {
     program,
     startDate,
+    programDays: template.length,
+    weeks,
     days,
     byDate,
     byProgramDayId,
     lastProgramDate,
-    plannedCompletion: addDays(startDate, 90),
+    plannedCompletion: addDays(startDate, template.length),
     projectedCompletion: addDays(lastProgramDate, 1),
     ignoredOps,
   }
@@ -185,13 +196,13 @@ export function materialize(program: ProgramRef, startDate: ISODate, ops: Schedu
 
 export interface WeekSection {
   week: number
-  phase: 1 | 2 | 3
+  phase: number | null
   recovery: boolean
   days: ScheduleDay[]
 }
 
 /**
- * Chronological 13-section view for the calendar. Gap days attach to the
+ * Chronological one-section-per-week view for the calendar. Gap days attach to the
  * week of the preceding program day (where the schedule visibly paused);
  * gaps before the first program day join week 1.
  */

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Card } from '@/components/Page'
 import { deriveBody, formatFixed, threshold } from '@/lib/body'
 import { Chip } from '@/features/schedule/Chip'
-import { todayISO } from '@/lib/shared'
+import { getTemplate, todayISO } from '@/lib/shared'
 import { useBodyLog, useFeature, useSettings } from '@/state/selectors'
 import { buildBodyMetrics, expectedProgressPct, progressToTarget, TONE_CHIP } from './bodyMetrics'
 
@@ -19,7 +19,11 @@ export function KpiCards() {
   const trendsOn = useFeature('trends')
   const metrics = buildBodyMetrics(settings).filter((m) => ffmiOn || m.key !== 'ffmi')
   const derived = latest ? deriveBody(latest, settings) : null
-  const expected = expectedProgressPct(settings.startDate, todayISO())
+  const expected = expectedProgressPct(
+    settings.startDate,
+    todayISO(),
+    getTemplate(settings.program).length,
+  )
 
   return (
     <Card>

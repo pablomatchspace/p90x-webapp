@@ -15,6 +15,14 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E42.U186.B00 (package 1.42.186) — 2026-12-31
+
+- **Programs of any length.** The schedule, the weekly editor, adherence, "day X of N", the planning
+  window for calorie targets and the round screens now read their length, weeks, phases and recovery
+  weeks from the program itself instead of assuming 90 days, 13 weeks and three phases. Groundwork for
+  the BODi program library (E43); P90X Classic, Lean and Generation Next behave exactly as before. No
+  schema change (v15).
+
 ## 1.E41.U184.B01 (package 1.41.184-b1) — 2026-10-28
 
 Voice entry, voice cues and hands-free review (E30/E38):

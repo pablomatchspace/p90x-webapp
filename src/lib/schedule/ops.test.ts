@@ -188,7 +188,7 @@ describe('audit descriptions', () => {
       order: [1, 0, 2, 3, 4, 5, 6],
     }
     expect(describeOp(remap)).toBe('Weekly order changed from week 3')
-    expect(opEffect(remap)).toContain('weeks 3–13')
-    expect(opEffect(skip('2026-01-14'))).toContain('one day later')
+    expect(opEffect(remap, 13)).toContain('weeks 3–13')
+    expect(opEffect(skip('2026-01-14'), 13)).toContain('one day later')
   })
 })

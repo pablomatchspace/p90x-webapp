@@ -1,5 +1,12 @@
 import { KG_PER_LB, leanMassForFfmi, type Sex } from '@/lib/body'
-import { diffDays, getTemplate, type BodyEntry, type ISODate, type Settings } from '@/lib/shared'
+import {
+  diffDays,
+  getTemplate,
+  type BodyEntry,
+  type ISODate,
+  type ProgramRef,
+  type Settings,
+} from '@/lib/shared'
 import { averageExerciseKcal, estimateBmr, estimateTdee, type BmrMethod } from './energy'
 
 /**
@@ -110,6 +117,15 @@ export interface NutritionTargets {
 }
 
 /**
+ * E42: the booklet's three macro phases were written for P90X's 13 weeks and are
+ * kept for Generation Next; null = this program has no P90X plan to follow.
+ */
+export function p90xPlanPhase(program: ProgramRef, phase: number | null): NutritionPhase | null {
+  if (program.suite !== 'p90x' && program.suite !== 'gennext') return null
+  return phase === 1 || phase === 2 || phase === 3 ? phase : null
+}
+
+/**
  * Compose the day's targets. `schedulePhase` is the materialized day's training
  * phase (ProgramDay.phase); the stored phase override wins when set. Returns
  * null when no calorie target is derivable at all (no weight anywhere and no
@@ -211,14 +227,18 @@ export function currentLeanKg(settings: Settings, bodyLog: BodyEntry[]): number 
 
 /**
  * Remaining program window in whole days, matching E20's Reality-check horizon:
- * a not-yet-started or absent program plans a full 90 days; a finished program
- * gets a fresh 90-day block; otherwise it's the days left, clamped to 0–90.
+ * a not-yet-started or absent program plans its full length; a finished program
+ * gets a fresh block of that length; otherwise it's the days left.
  */
-export function remainingProgramDays(startDate: ISODate | null, today: ISODate): number {
-  if (startDate === null) return 90
-  const raw = 90 - diffDays(startDate, today)
-  if (raw <= 0) return 90 // finished → fresh block
-  return Math.min(90, raw)
+export function remainingProgramDays(
+  startDate: ISODate | null,
+  today: ISODate,
+  programDays: number,
+): number {
+  if (startDate === null) return programDays
+  const raw = programDays - diffDays(startDate, today)
+  if (raw <= 0) return programDays // finished → fresh block
+  return Math.min(programDays, raw)
 }
 
 export interface TargetComposition {
@@ -420,6 +440,7 @@ export function targetNutritionFromState(
   const weight = currentWeightKg(settings, bodyLog)
   const lean = currentLeanKg(settings, bodyLog)
   const comp = targetComposition(settings, bodyLog)
+  const template = getTemplate(settings.program)
   return targetNutrition({
     currentWeightKg: weight,
     leanKg: lean,
@@ -429,10 +450,9 @@ export function targetNutritionFromState(
     fatDeltaKg:
       comp !== null && weight !== null && lean !== null ? comp.targetFatKg - (weight - lean) : null,
     leanDeltaKg: comp !== null && lean !== null ? comp.targetLeanKg - lean : null,
-    horizonWeeks: remainingProgramDays(settings.startDate, today) / 7,
+    horizonWeeks: remainingProgramDays(settings.startDate, today, template.length) / 7,
     dietStyle: settings.nutrition.dietStyle,
-    exerciseKcalPerDay:
-      weight !== null ? averageExerciseKcal(getTemplate(settings.program), weight) : 0,
+    exerciseKcalPerDay: weight !== null ? averageExerciseKcal(template, weight) : 0,
   })
 }
 
