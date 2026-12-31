@@ -39,7 +39,8 @@ A/B/C block suffixes mark one sheet set whose moves have different set counts or
 
 ## Open points and choices
 
-- Beast: Abs: Russian Twist is done with one weight for 20 reps in this video, but is `|sec` to match the name already in the file (which also has `Russian Twist|reps` in Total Body). Renaming it "Weighted Russian Twist" would let weight and reps be logged.
+- Beast: Abs: Russian Twist is done with one weight for 20 reps, so it is logged as "Weighted Russian Twist".
+- Build: Legs prints separate right and left weights for Straight Leg Deadlift, so that one may be single-leg; it is logged as Stiff-Leg Deadlift like the one in Bulk: Legs.
 - Beast: Abs names not shown or said: "Hip Raise" (03:18) and "In and Out" (04:18, knees in and chest open; `|sec` to match the file). Cobra (05:18) is not named Cobra to Airplane because no airplane arm movement is described.
 - Beast: Abs: no clear rep total for In and Out, Cobra, Spider-Man Plank, Bucket Drop. Minutes (13) kept from the tracker; the video file is 18:34 with ads.
 - p2 Close-Grip Chin-Up: header reads 30, 30, 8 "Sec." with R fields. Logged as timed (`|sec`); the 8 may be a misprint.

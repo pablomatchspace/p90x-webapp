@@ -99,6 +99,7 @@ describe.each(LIBRARY_SUITES)('%s data (E43)', (suite) => {
       if (i < file.weeks.length - 1) expect(week.days, `week ${i + 1}`).toHaveLength(7)
       expect(week.phase !== undefined, `week ${i + 1}`).toBe(program.phases.length > 0)
     })
+    for (const key of program.restOptions) expect(scheduled.has(key), key).toBe(true)
     expect(program.template.map((d) => d.day)).toEqual(program.template.map((_, i) => i + 1))
   })
 
@@ -150,12 +151,14 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
     ['max-built', 63],
     ['ten-max-built', 28],
     ['liift4', 56],
+    ['liift-more', 28],
     ['speed-train', 56],
+    ['the-work', 42],
   ] as const)('%s runs %i days', (suite, days) => {
     expect(getTemplate(ref(suite))).toHaveLength(days)
   })
 
-  it('P90X3 Classic: weeks 1, 10 and the six-day transition week 13', () => {
+  it('P90X3 Classic: weeks 1, 10 and the six-day week 13', () => {
     expect(week('p90x3', 1)).toEqual([
       'Total Synergistics',
       'Agility X',
@@ -163,7 +166,7 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
       'The Challenge',
       'CVX',
       'The Warrior',
-      'Dynamix',
+      'Rest',
     ])
     expect(week('p90x3', 10)).toEqual([
       'Decelerator',
@@ -172,7 +175,7 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
       'Triometrics',
       'Pilates X',
       'Eccentric Lower',
-      'Dynamix',
+      'Rest',
     ])
     expect(week('p90x3', 13)).toEqual([
       'Isometrix',
@@ -180,10 +183,11 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
       'Pilates X',
       'X3 Yoga',
       'Dynamix',
-      'Dynamix',
+      'Rest',
     ])
     const recovery = getTemplate(ref('p90x3')).filter((d) => d.recovery)
-    expect([...new Set(recovery.map((d) => d.week))]).toEqual([4, 8, 13])
+    expect([...new Set(recovery.map((d) => d.week))]).toEqual([4, 8]) // week 13 is "Victory Week"
+    expect(LIBRARY.p90x3.restOptions).toEqual(['x3-dynamix']) // "Rest or Dynamix"
   })
 
   it('P90X2: four weeks per phase', () => {
@@ -206,6 +210,29 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
       .filter((d) => d.workouts[0] === 'rest-day')
       .map((d) => d.day)
     expect(rests).toEqual([6, 11, 16, 27, 33, 39, 45, 51, 57, 63, 68, 74, 81])
+  })
+
+  it('LIIFT MORE Super Block: five days a week, then the UP Week', () => {
+    expect(week('liift-more', 1)).toEqual([
+      'W1D1 Chest: LIFT/HIIT',
+      'W1D2 Legs: LIFT',
+      'W1D3 Back: LIFT/HIIT',
+      'W1D4 More Legs: LIFT',
+      'W1D5 Shoulders & Arms: LIFT/HIIT',
+      'Rest',
+      'Rest',
+    ])
+    expect(week('liift-more', 4).filter((name) => name !== 'Rest')).toEqual([
+      'MORE Upper: LIFT',
+      'MORE Lower: LIFT',
+    ])
+  })
+
+  it('6 Weeks of THE WORK: rest on day 3, Range & Repair on day 7', () => {
+    for (let n = 1; n <= 6; n++) {
+      expect(week('the-work', n)[2]).toBe('Rest')
+      expect(week('the-work', n)[6]).toContain('Range & Repair')
+    }
   })
 
   it('MAX BUILT: five lifting days, rest on days 4 and 7', () => {

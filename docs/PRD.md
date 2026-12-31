@@ -389,6 +389,7 @@ The table below is a snapshot; the **living record** is the story index
 | [E41 — Feature switches](epics/E41-feature-switches.md)                               | US-180 → US-184 | ✅ delivered |
 | [E42 — Programs of any length](epics/E42-any-length-programs.md)                      | US-185 → US-186 | ✅ delivered |
 | [E43 — BODi program library](epics/E43-program-library.md)                            | US-187 → US-191 | ✅ delivered |
+| [E44 — LIIFT MORE Super Block & THE WORK](epics/E44-liift-more-the-work.md)           | US-192 → US-193 | ✅ delivered |
 
 E22/E24 carve an exception out of the §3 "Nutrition" non-goal: the excluded
 workbook nutrition _sheets_ stay excluded, but the app now derives calorie and

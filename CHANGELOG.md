@@ -15,6 +15,13 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E44.U193.B00 (package 1.44.193) — 2026-12-31
+
+- **New: LIIFT MORE Super Block and 6 Weeks of THE WORK.** The start screen now offers twelve programs.
+- **P90X3 follows the official calendar.** "Rest or Dynamix" days are rest days that offer Dynamix as an
+  option, instead of required workouts, and week 13 is no longer marked as a recovery week.
+- Beast: Abs shows the 20-rep target of its weighted Russian Twist.
+
 ## 1.E43.U191.B00 (package 1.43.191) — 2026-12-31
 
 - **New: seven more programs.** Start a round with P90X3, P90X2, Body Beast, MAX BUILT, 10 Minute MAX

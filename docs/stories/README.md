@@ -357,3 +357,10 @@ Post-v1.0.0. Full write-up: [`docs/epics/E42-any-length-programs.md`](../epics/E
 - ✅ US-191 · E2E, visual baselines & release (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E43-program-library.md`](../epics/E43-program-library.md).
+
+## E44 — LIIFT MORE Super Block and 6 Weeks of THE WORK
+
+- ✅ US-192 · LIIFT MORE Super Block (M, P0)
+- ✅ US-193 · 6 Weeks of THE WORK (M, P0)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E44-liift-more-the-work.md`](../epics/E44-liift-more-the-work.md).

@@ -17,6 +17,7 @@ export const GEAR_LABELS = {
   bench: 'Bench',
   bands: 'Resistance bands',
   'resistance-loops': 'Resistance loops',
+  sliders: 'Sliders',
   'push-up-stands': 'Push-up stands',
   'stability-ball': 'Stability ball',
   'medicine-ball': 'Medicine ball',
