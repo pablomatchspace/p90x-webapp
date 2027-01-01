@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { emptyState, getWorkout, type Session } from '@/lib/shared'
+import { emptyState, getTemplate, getWorkout, workouts, type Session } from '@/lib/shared'
 import type { RoundData } from './roundReport'
 import {
   bestSet,
+  earlierSessions,
   earlierValue,
-  lastSetsBefore,
+  joinHistories,
   moveHistory,
   moveKey,
   newBests,
@@ -53,6 +54,15 @@ const exercise = (workoutKey: string, id: string) => {
   return found
 }
 
+/** the first day of a program that has the workout */
+const dayOf = (suite: 'liift4' | 'body-beast', workoutKey: string) => {
+  const day = getTemplate({ suite, variant: 'standard' }).find((d) =>
+    d.workouts.includes(workoutKey),
+  )
+  if (day === undefined) throw new Error(`${workoutKey} is not in ${suite}`)
+  return `d${String(day.day).padStart(3, '0')}`
+}
+
 const liift4 = run('liift4', '2026-01-05', {
   'l4-w1d1': {
     sessions: [session('d001', 'chest-press', [10, 20], [10, 22.5], [8, 22.5])],
@@ -82,6 +92,37 @@ describe('moveKey', () => {
     expect(moveKey({ name: 'Incline Chest Press', secondary: 'weight' })).not.toBe(
       moveKey({ name: 'Chest Press', secondary: 'weight' }),
     )
+  })
+
+  it('reads one word and two words, and two spellings, as the same move', () => {
+    expect(moveKey({ name: 'Dumbbell Pull-Over', secondary: 'weight' })).toBe(
+      moveKey({ name: 'Dumbbell Pullover', secondary: 'weight' }),
+    )
+    expect(moveKey({ name: 'Curtsey Lunges' })).toBe(moveKey({ name: 'Curtsy Lunge' }))
+    // over the whole catalog nothing else becomes one move by that
+    const spaced = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, ' ')
+    const names = new Map<string, Set<string>>()
+    for (const move of workouts.flatMap((w) => w.exercises ?? [])) {
+      const key = moveKey(move)
+      const plain = spaced(move.name.replace(/ \((\d+|sec)\)/g, ''))
+        .split(' ')
+        .map((w) => w.replace(/(?<=ss|ch|sh|x)es$|(?<=[^s])s$/, ''))
+        .join(' ')
+      names.set(key, (names.get(key) ?? new Set()).add(plain))
+    }
+    const joined = [...names.values()].filter((set) => set.size > 1).map((set) => [...set].sort())
+    expect(joined).toMatchInlineSnapshot(`
+      [
+        [
+          "curtsey lunge",
+          "curtsy lunge",
+        ],
+        [
+          "pull over",
+          "pullover",
+        ],
+      ]
+    `)
   })
 })
 
@@ -126,17 +167,56 @@ describe('moveHistory', () => {
   })
 })
 
-describe('lastSetsBefore', () => {
+describe('joinHistories', () => {
+  const key = moveKey({ name: 'Chest Press', secondary: 'weight' })
+  const later = run('liift4', '2026-06-01', {
+    'l4-w1d1': { sessions: [session('d001', 'chest-press', [10, 30])] },
+  })
+
+  it('is the history of both, and leaves the two as they were', () => {
+    const [first, second] = [moveHistory([liift4]), moveHistory([later])]
+    expect(joinHistories(second, first)).toEqual(moveHistory([liift4, later]))
+    expect(sets(first, key)).toHaveLength(1)
+    expect(sets(second, key)).toHaveLength(1)
+  })
+})
+
+describe('earlierSessions', () => {
   const press = exercise('l4-w1d1', 'chest-press')
 
   it('finds the newest session before the day, in any program', () => {
     const history = moveHistory([liift4])
-    expect(lastSetsBefore(history, press, '2026-03-01')?.date).toBe('2026-01-05')
-    expect(lastSetsBefore(history, press, '2026-01-05')).toBeNull()
+    expect(earlierSessions(history, 'mb-chest-1', press, '2026-03-01')?.last.date).toBe(
+      '2026-01-05',
+    )
+    expect(earlierSessions(history, 'l4-w1d1', press, '2026-01-05')).toBeNull()
   })
 
   it('is null for a move never logged', () => {
-    expect(lastSetsBefore(new Map(), press, '2026-03-01')).toBeNull()
+    expect(earlierSessions(new Map(), 'l4-w1d1', press, '2026-03-01')).toBeNull()
+  })
+
+  it('keeps two rows of one move in a workout apart', () => {
+    const beast = run('body-beast', '2026-01-05', {
+      'bb-bulk-chest': {
+        sessions: [
+          {
+            programDayId: dayOf('body-beast', 'bb-bulk-chest'),
+            entries: {
+              'incline-press': { rounds: [{ reps: 15, assist: 20 }] },
+              'incline-press-2': { rounds: [{ reps: 6, assist: 40 }] },
+            },
+          },
+        ],
+      },
+    })
+    const hint = (id: string) => {
+      const row = exercise('bb-bulk-chest', id)
+      const earlier = earlierSessions(moveHistory([beast]), 'bb-bulk-chest', row, '2026-12-01')
+      return (['reps', 'assist'] as const).map((field) => earlierValue(earlier, row, 0, field))
+    }
+    expect(hint('incline-press')).toEqual([15, 20])
+    expect(hint('incline-press-2')).toEqual([6, 40])
   })
 })
 
@@ -189,22 +269,33 @@ describe('bestSet', () => {
 
 describe('earlierValue (ghost of a move from another workout or program)', () => {
   const press = exercise('l4-w1d1', 'chest-press')
-  const earlier = lastSetsBefore(moveHistory([liift4]), press, '2026-03-01')
+  const history = moveHistory([liift4])
+  const other = earlierSessions(history, 'mb-chest-1', press, '2026-03-01')
+  const same = earlierSessions(history, 'l4-w1d1', press, '2026-03-01')
 
   it('gives the weight of the same round, or of the last logged round after that', () => {
-    expect(earlierValue(earlier, press, 'mb-chest-1', 0, 'assist')).toBe(20)
-    expect(earlierValue(earlier, press, 'mb-chest-1', 1, 'assist')).toBe(22.5)
-    expect(earlierValue(earlier, press, 'mb-chest-1', 5, 'assist')).toBe(22.5)
+    expect(earlierValue(other, press, 0, 'assist')).toBe(20)
+    expect(earlierValue(other, press, 1, 'assist')).toBe(22.5)
+    expect(earlierValue(other, press, 5, 'assist')).toBe(22.5)
   })
 
   it('gives reps only from an earlier run of the same workout — another one plans other reps', () => {
-    expect(earlierValue(earlier, press, 'mb-chest-1', 0, 'reps')).toBeNull()
-    expect(earlierValue(earlier, press, 'l4-w1d1', 0, 'reps')).toBe(10)
-    expect(earlierValue(earlier, press, 'l4-w1d1', 5, 'reps')).toBeNull()
+    expect(earlierValue(other, press, 0, 'reps')).toBeNull()
+    expect(earlierValue(same, press, 0, 'reps')).toBe(10)
+    expect(earlierValue(same, press, 5, 'reps')).toBeNull()
+  })
+
+  it('finds those reps even when the move was done in another workout since', () => {
+    const week8 = session(dayOf('liift4', 'l4-w8d1'), 'chest-press', [6, 40])
+    const since = run('liift4', '2026-01-05', { 'l4-w8d1': { sessions: [week8] } })
+    const row = earlierSessions(moveHistory([liift4, since]), 'l4-w1d1', press, '2026-12-01')
+    expect(row?.last.workoutKey).toBe('l4-w8d1')
+    expect(earlierValue(row, press, 0, 'reps')).toBe(10)
+    expect(earlierValue(row, press, 0, 'assist')).toBe(40)
   })
 
   it('is null without an earlier session', () => {
-    expect(earlierValue(null, press, 'l4-w1d1', 0, 'assist')).toBeNull()
+    expect(earlierValue(null, press, 0, 'assist')).toBeNull()
   })
 })
 

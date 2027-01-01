@@ -1,7 +1,7 @@
 # Epic E48 — Workout audio inside the app
 
 > **Status:** delivered · **Stories:** US-202 → US-205 · **Branch:** `claude/epic-e48-audio-player`
-> **Ships as:** package **1.48.205**, displayed **`1.E48.U205.B00`** · **Schema:** unchanged (v17) · **Depends on:** E23, E38, E41
+> **Ships as:** package **1.48.205**, displayed **`1.E48.U205.B00`** · **Schema:** unchanged (v18) · **Depends on:** E23, E38, E41
 > **One-liner:** Load the audio of a program once and play it inside the app: offline, with the screen off, next to the log.
 
 ---
@@ -21,6 +21,8 @@ has to switch between the audio and the log.
 | Finding the workout | By file name, compared by letters and digits only. The running program wins; another program matches only if the name is unique |
 | Next to the link | Stored audio takes the place of the Audio link; removing it brings the link back |
 | Timer cues | Beeps and spoken cues turn the audio down while they sound |
+| Going on | Each workout goes on where it was left in the last three hours; later, or in its last minute, it starts over |
+| Changes while loaded | The player closes when it is switched off, or when its file is replaced or removed. If the file cannot be played, the Audio link comes back |
 | Data reset | Keeps the files. They are media, not personal data, and take long to load again |
 
 ## 3. Design
@@ -29,7 +31,8 @@ has to switch between the audio and the log.
 - `src/state/audioLibrary.ts` — the files in IndexedDB, plus the list the screens read. It asks the browser for
   persistent storage, and a full disk is reported, not thrown.
 - `src/state/workoutAudio.ts` — one `<audio>` element outside React, so it keeps playing between
-  screens. Media Session gives lock-screen controls. The position is kept for a reload.
+  screens. Media Session gives lock-screen controls. Per workout, the position and the stretches that were
+  played are kept in `sessionStorage` for a reload.
 - `AudioDock` — play/pause, 15 seconds back and forward, position and close, docked above the navigation.
 - `audio.ts` reports when a cue sounds (`onCue`), including cues scheduled on the audio clock.
 

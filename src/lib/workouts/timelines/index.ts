@@ -50,7 +50,7 @@ export function hasTimeline(workoutKey: string): boolean {
   return TIMELINES.some((t) => t.workoutKey === workoutKey)
 }
 
-export { segmentAt } from './library/build'
+export { heardMoves, segmentAt, type Stretch } from './library/build'
 
 /** All timelines for a workout key (e.g. yoga variants). Empty if none. */
 export function timelinesFor(workoutKey: string): PlayTimeline[] {

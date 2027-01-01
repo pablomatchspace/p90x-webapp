@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CalendarArrowDown } from 'lucide-react'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
+import { workoutMinutes } from '@/lib/nutrition'
 import { calendarFile, upcomingWorkoutDays } from '@/lib/schedule'
 import { formatLong, todayISO } from '@/lib/shared'
 import { useSchedule } from '@/state/selectors'
@@ -41,6 +42,7 @@ export function RemindersPage() {
       from: today,
       time,
       reminderMinutes: REMINDERS.find((r) => r.value === reminder)?.minutes ?? null,
+      minutesOf: workoutMinutes,
       stamp: `${new Date().toISOString().slice(0, 19).replace(/[-:]/g, '')}Z`,
     })
     const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }))

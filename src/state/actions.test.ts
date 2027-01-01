@@ -365,6 +365,22 @@ describe('the next program (E50 US-209)', () => {
   })
 })
 
+describe('a round whose start date was cleared (E28)', () => {
+  it('is not overwritten by restoring another one', () => {
+    startProgram('2026-01-05', { suite: 'p90x', variant: 'classic' })
+    completeRound()
+    const [{ id }] = useStore.getState().data.archivedRounds
+    startProgram('2026-04-13', { suite: 'liift4', variant: 'standard' })
+    setRoundValue('l4-w1d1', 'd001', 'chest-press', 0, 'reps', 10)
+    setStartDate(null)
+    restoreRound(id)
+    const { settings, workoutLogs, archivedRounds } = useStore.getState().data
+    expect(settings.startDate).toBeNull()
+    expect(Object.keys(workoutLogs)).toEqual(['l4-w1d1'])
+    expect(archivedRounds).toHaveLength(1)
+  })
+})
+
 describe('round lifecycle (E28 US-143)', () => {
   function liveRound() {
     startProgram('2026-01-05', { suite: 'p90x', variant: 'classic' })

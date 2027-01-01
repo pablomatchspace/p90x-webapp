@@ -3,7 +3,7 @@ import { Card } from '@/components/Page'
 import { deriveBody, formatFixed, threshold } from '@/lib/body'
 import { Chip } from '@/features/schedule/Chip'
 import { getTemplate, todayISO } from '@/lib/shared'
-import { useBodyLog, useFeature, useSettings } from '@/state/selectors'
+import { useCurrentWeighIns, useFeature, useSettings } from '@/state/selectors'
 import { buildBodyMetrics, expectedProgressPct, progressToTarget, TONE_CHIP } from './bodyMetrics'
 
 /**
@@ -13,8 +13,7 @@ import { buildBodyMetrics, expectedProgressPct, progressToTarget, TONE_CHIP } fr
  */
 export function KpiCards() {
   const settings = useSettings()
-  const bodyLog = useBodyLog()
-  const latest = bodyLog.length > 0 ? bodyLog[bodyLog.length - 1] : null
+  const latest = useCurrentWeighIns().at(-1) ?? null
   const ffmiOn = useFeature('ffmi')
   const trendsOn = useFeature('trends')
   const metrics = buildBodyMetrics(settings).filter((m) => ffmiOn || m.key !== 'ffmi')

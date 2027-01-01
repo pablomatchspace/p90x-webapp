@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { bodyFraction, emptyState, kg, meters } from '@/lib/shared'
-import { applySnapshot, buildArchivedRound, defaultRoundLabel, latestStartStats } from './archive'
+import {
+  applySnapshot,
+  buildArchivedRound,
+  currentWeighIns,
+  defaultRoundLabel,
+  latestStartStats,
+  roundOfWeighIn,
+} from './archive'
 
 /**
  * Round-archive invariants (E28 US-143), extracted from the application
@@ -64,14 +71,64 @@ describe('buildArchivedRound', () => {
 
 describe('latestStartStats', () => {
   it('picks the latest weigh-in independently per stat', () => {
-    expect(latestStartStats(liveDoc().bodyLog)).toEqual({
+    expect(latestStartStats(liveDoc().bodyLog, '2026-01-05')).toEqual({
       startWeight: kg(81),
       startBodyFat: bodyFraction(0.2),
     })
   })
 
   it('reports nothing from an empty log', () => {
-    expect(latestStartStats([])).toEqual({})
+    expect(latestStartStats([], '2026-01-05')).toEqual({})
+  })
+
+  it('never takes a weigh-in of an older program, not even for one of the two', () => {
+    const { bodyLog } = liveDoc()
+    expect(latestStartStats(bodyLog, '2026-06-01')).toEqual({})
+    expect(latestStartStats(bodyLog, '2026-01-07')).toEqual({ startBodyFat: bodyFraction(0.2) })
+  })
+})
+
+describe('whose weigh-in is it? (one body log for every program, E46)', () => {
+  const round = (id: string, startDate: string, archivedAt: string) => ({
+    ...buildArchivedRound(liveDoc(), { id, archivedAt: `${archivedAt}T12:00:00Z`, label: id }),
+    startDate,
+  })
+  const spring = round('spring', '2026-01-05', '2026-04-05')
+  const summer = round('summer', '2026-06-01', '2026-07-26')
+  const entry = (date: string) => ({ ...liveDoc().bodyLog[0], date })
+
+  it('the current ones are those after the last round was archived, and those of the running one', () => {
+    const log = ['2026-01-06', '2026-04-05', '2026-07-26', '2026-08-02'].map(entry)
+    const dates = (archived: (typeof spring)[], live: string | null = null) =>
+      currentWeighIns(log, archived, live).map((e) => e.date)
+    expect(dates([])).toEqual(log.map((e) => e.date))
+    expect(dates([spring])).toEqual(['2026-07-26', '2026-08-02']) // its last day was Apr 5
+    expect(dates([summer, spring])).toEqual(['2026-08-02'])
+    expect(dates([summer, spring], '2026-09-07')).toEqual(['2026-08-02'])
+    expect(dates([summer, spring], '2026-07-26')).toEqual(['2026-07-26', '2026-08-02'])
+  })
+
+  it('an older one belongs to the round that ran, or was about to start', () => {
+    const of = (date: string, live: string | null = '2026-09-07') =>
+      roundOfWeighIn(date, [spring, summer], live)?.id ?? null
+    expect(of('2026-01-04')).toBe('spring')
+    expect(of('2026-04-05')).toBe('spring') // the last day still counts
+    expect(of('2026-05-31')).toBe('summer')
+    expect(of('2026-07-01')).toBe('summer')
+    expect(of('2026-08-15')).toBeNull()
+    expect(of('2026-09-10')).toBeNull()
+    expect(of('2026-08-15', null)).toBeNull()
+  })
+
+  it('a restored round owns its days around a shorter one in the middle', () => {
+    const of = (date: string, live: string | null) =>
+      roundOfWeighIn(date, live === null ? [summer, longer] : [summer], live)?.id ?? null
+    const longer = round('longer', '2026-05-04', '2026-08-30')
+    expect(of('2026-05-20', '2026-05-04')).toBeNull()
+    expect(of('2026-07-01', '2026-05-04')).toBe('summer')
+    expect(of('2026-08-10', '2026-05-04')).toBeNull()
+    expect(of('2026-05-20', null)).toBe('longer') // archived once more
+    expect(of('2026-07-01', null)).toBe('summer')
   })
 })
 

@@ -10,7 +10,7 @@ import {
   type FfmiSummary,
 } from '@/lib/body'
 import type { Sex } from '@/lib/body'
-import { useBodyLog, useFeature, useSettings } from '@/state/selectors'
+import { useCurrentWeighIns, useFeature, useSettings } from '@/state/selectors'
 
 /**
  * E40: the FFMI statistic (start → current → change → target) with its visual
@@ -162,7 +162,7 @@ function Stat({ label, value, detail }: { label: string; value: string; detail?:
 
 export function FfmiCard({ compact = false }: { compact?: boolean }) {
   const settings = useSettings()
-  const bodyLog = useBodyLog()
+  const bodyLog = useCurrentWeighIns()
   const summary = ffmiSummary(settings, bodyLog)
   const hasAny = summary.start !== null || summary.current !== null
   const enabled = useFeature('ffmi')

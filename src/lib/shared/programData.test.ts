@@ -86,8 +86,8 @@ describe('generated program assets (US-010)', () => {
 
 describe('program suites & variants (E33 U160)', () => {
   it('labels each program for display', () => {
-    expect(programLabel(CLASSIC)).toBe('Classic')
-    expect(programLabel(LEAN)).toBe('Lean')
+    expect(programLabel(CLASSIC)).toBe('P90X Classic')
+    expect(programLabel(LEAN)).toBe('P90X Lean')
   })
 
   it('scopes the catalog to a suite', () => {

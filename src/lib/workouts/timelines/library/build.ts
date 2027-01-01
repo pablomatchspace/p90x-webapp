@@ -22,6 +22,8 @@ export interface VideoSpec {
 const SHORTEST_REST = 3
 const ROW = /^(\d{2}):(\d{2})(?:-(\d{2}):(\d{2}))? ([^|]*?)(?: \| (.+))?$/
 const UNLOGGED = /^(warm-?up|cool-?down|stretch)/i
+/** A file can be cut a moment short, and a jump can land a moment early. */
+const SLACK = 0.5
 
 const slug = (s: string) =>
   s
@@ -72,8 +74,10 @@ export function videoTimeline(workoutKey: string, spec: VideoSpec): PlayTimeline
     if (end <= row.start || end > next) fail(row.name, 'times out of order')
     const rest = next - end
     push({
-      // both sides of a move are one exercise
-      exerciseId: slug(row.name.replace(/ — (right|left)$/i, '')),
+      // both sides of a move are one exercise; in the warm-up it is not the logged one
+      exerciseId:
+        (UNLOGGED.test(row.section) ? 'warm-up-' : '') +
+        slug(row.name.replace(/ — (right|left)$/i, '')),
       name: row.name,
       seconds: rest < SHORTEST_REST ? next - row.start : end - row.start,
       at: row.start,
@@ -109,6 +113,45 @@ export function videoTimeline(workoutKey: string, spec: VideoSpec): PlayTimeline
   }
 }
 
+/** Seconds of the audio that were played without a jump, from and to. */
+export type Stretch = readonly [from: number, to: number]
+
+const endOf = (s: PlaySegment) => (s.at === undefined ? null : s.at + (s.seconds ?? 0))
+
+/**
+ * What the played stretches of a workout's audio say about its moves. A move is
+ * done once it was heard up to its end; leaving one of its rounds half-way takes
+ * that back until the round is heard after all. Jumping over a move says
+ * nothing. `over`: the last move was heard to its end, or as far as the file goes.
+ */
+export function heardMoves(
+  { segments, loggedExerciseIds }: Pick<PlayTimeline, 'segments' | 'loggedExerciseIds'>,
+  heard: readonly Stretch[],
+  /** the running position; moves ahead of it can still be heard to the end */
+  time: number,
+  duration: number,
+): { done: Set<string>; over: boolean } {
+  const done = new Set<string>()
+  const left = new Set<string>()
+  let over = false
+  segments.forEach((segment, i) => {
+    const { at, exerciseId } = segment
+    if (at === undefined || at >= duration) return
+    const last = i === segments.length - 1
+    const end = Math.min(endOf(segment) ?? 0, last ? duration : Infinity)
+    if (heard.some(([from, to]) => from <= end - SLACK && to >= end - SLACK)) {
+      if (segments[i + 1]?.exerciseId !== exerciseId) done.add(exerciseId)
+      over = last
+    } else if (time >= end && heard.some(([from, to]) => from < end - SLACK && to > at + SLACK)) {
+      left.add(exerciseId)
+    }
+  })
+  return {
+    done: new Set(loggedExerciseIds.filter((id) => done.has(id) && !left.has(id))),
+    over,
+  }
+}
+
 /**
  * The segment a position in the video (or its audio) falls into, and the
  * seconds left of it. Before the first move that is the first one; null after
@@ -119,8 +162,7 @@ export function segmentAt(
   seconds: number,
 ): { index: number; remaining: number } | null {
   const { segments } = timeline
-  const ends = (s: PlaySegment) => (s.at === undefined ? null : s.at + (s.seconds ?? 0))
-  const index = segments.findIndex((s) => seconds < (ends(s) ?? -1))
+  const index = segments.findIndex((s) => seconds < (endOf(s) ?? -1))
   if (index === -1) return null
-  return { index, remaining: (ends(segments[index]) ?? 0) - seconds }
+  return { index, remaining: (endOf(segments[index]) ?? 0) - seconds }
 }

@@ -184,13 +184,41 @@ describe('round data normalizers', () => {
       workoutLogs: base.workoutLogs,
       snapshot: base.snapshot,
     }
-    expect(archivedRoundData(round, base.bodyLog)).toEqual(base)
+    expect(archivedRoundData(round, base.bodyLog, [round])).toEqual(base)
   })
 
   it('a round archived early ignores the weigh-ins of the program after it (E46)', () => {
     const base = roundData()
     const { bodyLog, ...rest } = base
     const round = { ...rest, id: 'r-1', archivedAt: '2026-02-01T18:00:00Z', label: 'Short' }
-    expect(archivedRoundData(round, bodyLog).bodyLog.map((e) => e.date)).toEqual(['2026-01-06'])
+    expect(archivedRoundData(round, bodyLog, [round]).bodyLog.map((e) => e.date)).toEqual([
+      '2026-01-06',
+    ])
+  })
+
+  it('a restored round leaves out the weigh-ins of a program that ran in between', () => {
+    const { bodyLog: _own, ...base } = roundData()
+    const entry = (date: string) => ({ ...roundData().bodyLog[0], date })
+    const log = ['2026-01-30', '2026-02-02', '2026-03-01', '2026-03-29', '2026-04-02'].map(entry)
+    const between = {
+      ...base,
+      id: 'b',
+      label: 'Between',
+      startDate: '2026-02-02',
+      archivedAt: '2026-03-29T12:00:00Z',
+    }
+    const dates = (data: RoundData | null) => data?.bodyLog.map((e) => e.date)
+    const own = ['2026-01-30', '2026-02-02', '2026-04-02'] // it was still running on Feb 2
+
+    const state = emptyState()
+    state.settings.startDate = '2026-01-05'
+    state.bodyLog = log
+    state.archivedRounds = [between]
+    expect(dates(liveRoundData(state))).toEqual(own)
+
+    const again = { ...base, id: 'a', label: 'Again', archivedAt: '2026-04-05T12:00:00Z' }
+    expect(dates(archivedRoundData(again, log, [between, again]))).toEqual(own)
+    // the program in between keeps its own
+    expect(dates(archivedRoundData(between, log, [between, again]))?.at(-1)).toBe('2026-03-29')
   })
 })

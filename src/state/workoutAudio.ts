@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { audioBlob } from '@/state/audioLibrary'
+import type { Stretch } from '@/lib/workouts'
+import { audioBlob, useAudioLibrary } from '@/state/audioLibrary'
 
 /**
  * The one audio player (E48). A single <audio> element lives outside React, so
@@ -27,35 +28,66 @@ const IDLE: PlayerState = {
 }
 export const usePlayer = create<PlayerState>()(() => IDLE)
 
+/** One workout's audio as far as it was played: where to go on, and what was heard. */
+export interface AudioRun {
+  time: number
+  duration: number
+  heard: readonly Stretch[]
+  /** when it last played, in ms */
+  at: number
+}
+
 export const SEEK_SECONDS = 15
 const DUCKED = 0.25
-/** where the audio was, so a reload in the middle of a workout does not start over */
-const POSITION_KEY = 'workout-audio-position'
+/** the runs, so a reload in the middle of a workout does not start over */
+const RUNS_KEY = 'workout-audio-runs'
 /** left this close to the end, the workout was over: the next time starts at 0:00 */
 const OVER_SECONDS = 60
+/** a workout left longer ago is not gone on with */
+const RUN_MS = 3 * 60 * 60 * 1000
 
 let element: HTMLAudioElement | null = null
 let url: string | null = null
+/** what was heard of the loaded workout before its file was loaded this time */
+let heardBefore: readonly Stretch[] = []
 
-function savedPosition(workoutKey: string): number {
+type Runs = Record<string, AudioRun | undefined>
+const useRuns = create<Runs>()(() => {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(POSITION_KEY) ?? 'null') as {
-      key?: string
-      time?: number
-    } | null
-    return saved?.key === workoutKey && typeof saved.time === 'number' ? saved.time : 0
+    return JSON.parse(sessionStorage.getItem(RUNS_KEY) ?? '{}') as Runs
   } catch {
-    return 0
+    return {}
   }
-}
+})
 
-function savePosition(key: string, time: number): void {
+function saveRun(workoutKey: string, run: AudioRun | undefined): void {
+  useRuns.setState({ [workoutKey]: run })
   try {
-    sessionStorage.setItem(POSITION_KEY, JSON.stringify({ key, time }))
+    sessionStorage.setItem(RUNS_KEY, JSON.stringify(useRuns.getState()))
   } catch {
     // no storage — a reload then starts at 0:00
   }
 }
+
+const fresh = (run: AudioRun | undefined) =>
+  run !== undefined && Date.now() - run.at < RUN_MS ? run : undefined
+
+/** A workout's audio as far as it was played in the last hours, loaded or not. */
+export function useAudioRun(workoutKey: string): AudioRun | undefined {
+  return useRuns((runs) => fresh(runs[workoutKey]))
+}
+
+/** The workout is done: put its audio away, and start over the next time. */
+export function forgetAudioRun(workoutKey: string): void {
+  if (usePlayer.getState().workoutKey === workoutKey) closeAudio()
+  saveRun(workoutKey, undefined)
+}
+
+// the file of the loaded workout was replaced or removed
+useAudioLibrary.subscribe((now, before) => {
+  const { workoutKey } = usePlayer.getState()
+  if (workoutKey !== null && now.files[workoutKey] !== before.files[workoutKey]) closeAudio()
+})
 
 function player(): HTMLAudioElement {
   if (element !== null) return element
@@ -72,9 +104,22 @@ function player(): HTMLAudioElement {
   }
   audio.addEventListener('timeupdate', () => {
     const { workoutKey } = usePlayer.getState()
-    if (workoutKey === null) return
-    const over = audio.duration - audio.currentTime < OVER_SECONDS
-    savePosition(workoutKey, over ? 0 : audio.currentTime)
+    // a closed file still sends its last event, when the next one is not loaded yet
+    if (workoutKey === null || !Number.isFinite(audio.duration)) return
+    const { currentTime, duration, played } = audio
+    saveRun(workoutKey, {
+      time: duration - currentTime < OVER_SECONDS ? 0 : currentTime,
+      duration,
+      // the browser keeps these itself, so they are right with the screen off too
+      heard: [
+        ...heardBefore,
+        ...Array.from(
+          { length: played.length },
+          (_, i) => [played.start(i), played.end(i)] as const,
+        ),
+      ],
+      at: Date.now(),
+    })
   })
   audio.addEventListener('error', () => {
     if (audio.src !== '') usePlayer.setState({ playing: false, failed: true })
@@ -101,7 +146,7 @@ function lockScreenControls(title: string): void {
   on('seekto', (d) => d.seekTime !== undefined && seekAudioTo(d.seekTime))
 }
 
-/** Start a workout's audio, where it was left in this session. */
+/** Start a workout's audio, where it was left in the last hours. */
 export async function playWorkoutAudio(workoutKey: string, title: string): Promise<void> {
   const audio = player()
   const current = usePlayer.getState()
@@ -114,9 +159,12 @@ export async function playWorkoutAudio(workoutKey: string, title: string): Promi
       usePlayer.setState({ failed: true })
       return
     }
+    const run = fresh(useRuns.getState()[workoutKey])
+    if (run === undefined || run.time === 0) saveRun(workoutKey, undefined) // starts over
+    heardBefore = (run?.time ?? 0) > 0 ? (run?.heard ?? []) : []
     url = URL.createObjectURL(blob)
     audio.src = url
-    audio.currentTime = savedPosition(workoutKey)
+    audio.currentTime = run?.time ?? 0
     lockScreenControls(title)
   }
   await resumeAudio()
@@ -148,7 +196,9 @@ export function duckAudio(quiet: boolean): void {
 export function seekAudioTo(seconds: number): void {
   const audio = player()
   const end = Number.isFinite(audio.duration) ? audio.duration : seconds
-  audio.currentTime = Math.max(0, Math.min(end, seconds))
+  const time = Math.max(0, Math.min(end, seconds))
+  audio.currentTime = time
+  usePlayer.setState({ time }) // the element reports it only once it is there
 }
 
 export function seekAudioBy(seconds: number): void {
@@ -161,7 +211,7 @@ export function closeAudio(): void {
     element.pause()
     element.volume = 1 // closed in the middle of a cue
     element.removeAttribute('src')
-    element.load()
+    element.load() // called in a tap, it is also what lets an iPhone play after the file is read
   }
   if (url !== null) URL.revokeObjectURL(url)
   url = null

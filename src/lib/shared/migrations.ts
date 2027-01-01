@@ -180,7 +180,7 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => void> = {
   16: (doc) => {
     const logs: unknown[] = []
     for (const round of Array.isArray(doc.archivedRounds) ? doc.archivedRounds : []) {
-      if (typeof round !== 'object' || round === null || !('bodyLog' in round)) continue
+      if (typeof round !== 'object' || round === null) continue
       logs.push(round.bodyLog)
       delete round.bodyLog
     }

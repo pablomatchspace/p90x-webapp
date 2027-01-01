@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Card } from '@/components/Page'
 import { formatLong, programLabel } from '@/lib/shared'
-import { useSettings } from '@/state/selectors'
+import { useReadyPlan } from '@/state/selectors'
 
 /**
  * The shared "no program yet" empty state (US-086). Every primary screen hits it
@@ -11,13 +11,13 @@ import { useSettings } from '@/state/selectors'
  * program (E50) takes its place, one tap from starting.
  */
 export function NoProgramCard({ hint }: { hint: string }) {
-  const { nextProgram } = useSettings()
-  const next = nextProgram === null ? null : programLabel(nextProgram.program)
+  const plan = useReadyPlan()
+  const next = plan === null ? null : programLabel(plan.program)
   return (
     <Card>
       <h2 className="font-semibold">{next === null ? 'No program yet' : `Up next: ${next}`}</h2>
       <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-        {nextProgram === null ? hint : `Planned start: ${formatLong(nextProgram.startDate)}.`}
+        {plan === null ? hint : `Planned start: ${formatLong(plan.startDate)}.`}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link

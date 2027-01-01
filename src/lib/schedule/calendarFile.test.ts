@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { calendarFile, upcomingWorkoutDays } from './calendarFile'
+import { getWorkout } from '@/lib/shared'
+import { calendarFile, foldLine, upcomingWorkoutDays } from './calendarFile'
 import { materialize } from './materialize'
 import { newSkipOp } from './ops'
 
@@ -10,6 +11,7 @@ const options = {
   time: '07:00',
   reminderMinutes: 15,
   stamp: '20260101T080000Z',
+  minutesOf: (key: string) => getWorkout(key).minutes,
 }
 const lines = (text: string) => text.replaceAll('\r\n ', '').split('\r\n')
 const events = (text: string) => text.split('BEGIN:VEVENT').slice(1)
@@ -61,18 +63,27 @@ describe('calendarFile', () => {
 
   it('joins several workouts of a day, adds their minutes, and counts an unknown length as an hour', () => {
     const p90x = materialize({ suite: 'p90x', variant: 'classic' }, '2026-01-05', [])
-    const first = lines(events(calendarFile(p90x, options))[0])
+    const abs = (key: string) => (key === 'ab-ripper-x' ? 16 : undefined)
+    const first = lines(events(calendarFile(p90x, { ...options, minutesOf: abs }))[0])
     expect(first).toContain('SUMMARY:Chest & Back + Ab Ripper X')
-    expect(first).toContain('DURATION:PT120M')
+    expect(first).toContain('DURATION:PT76M')
   })
 
-  it('escapes and folds text as the format asks', () => {
-    const speed = materialize({ suite: 'p90x', variant: 'classic' }, '2026-02-02', [])
-    const file = calendarFile(speed, options)
+  it('escapes text as the format asks', () => {
+    const p90x = materialize({ suite: 'p90x', variant: 'classic' }, '2026-02-02', [])
+    const file = calendarFile(p90x, options)
     expect(lines(file).some((l) => l.startsWith('SUMMARY:Chest\\, Shoulders'))).toBe(true)
-    const bytes = new TextEncoder()
-    for (const line of file.split('\r\n')) {
-      expect(bytes.encode(line).length, line).toBeLessThanOrEqual(75)
+  })
+
+  it('folds a line longer than 75 bytes, without cutting a character in two', () => {
+    const line = `SUMMARY:${'Übung · '.repeat(20)}`
+    const folded = foldLine(line).split('\r\n')
+    expect(folded.length).toBeGreaterThan(2)
+    for (const part of folded) {
+      expect(new TextEncoder().encode(part).length).toBeLessThanOrEqual(75)
     }
+    expect(folded.slice(1).every((part) => part.startsWith(' '))).toBe(true)
+    expect(folded.map((part, i) => (i === 0 ? part : part.slice(1))).join('')).toBe(line)
+    expect(foldLine('SUMMARY:Short')).toBe('SUMMARY:Short')
   })
 })

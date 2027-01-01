@@ -159,6 +159,11 @@ function energySpec(key: string): Pick<WorkoutEnergySpec, 'minutes' | 'met'> | u
   return { minutes, met: EFFORT_MET[effort] }
 }
 
+/** Length of a workout's video in minutes; undefined when it is not known. */
+export function workoutMinutes(key: string): number | undefined {
+  return energySpec(key)?.minutes
+}
+
 /** Net exercise kcal for one session of `key` at `weightKg`; 0 for rest, bonus and unknown keys. */
 export function workoutKcal(key: string, weightKg: number): number {
   const spec = energySpec(key)

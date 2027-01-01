@@ -36,7 +36,7 @@ import { useStore } from '@/state/store'
 import { QuoteCard } from '@/features/dashboard/QuoteCard'
 import { MediaLinks } from './MediaLinks'
 import { focusSteps, resumeIndex } from '@/lib/workouts'
-import { lastSetsBefore, moveKey, newBests } from '@/lib/rounds'
+import { earlierSessions, moveKey, newBests } from '@/lib/rounds'
 import { formatSet, SECONDARY_LABELS } from './entryLabels'
 import { RoundInputs } from './entryUi'
 import { MoveHints } from './MoveHints'
@@ -339,7 +339,9 @@ export function FocusPage() {
                 ? 'First time you log this workout in this program.'
                 : 'First logged session — every rep sets the baseline.'
               : prs.length === 0
-                ? 'No PRs this time — the baseline holds.'
+                ? bests.length > 0
+                  ? 'No higher score this time.' // fewer reps with more weight
+                  : 'No PRs this time — the baseline holds.'
                 : `${prs.length} PR${prs.length === 1 ? '' : 's'} vs last time: ${prs
                     .slice(0, 4)
                     .map((e) => e.name)
@@ -376,6 +378,7 @@ export function FocusPage() {
     )
   }
 
+  const earlier = earlierSessions(moves, key, exercise, day.date)
   const sparkPoints = historyNets(exercise.id, occIndex)
 
   return (
@@ -445,6 +448,7 @@ export function FocusPage() {
         {recordsOn ? (
           <MoveHints
             history={moves}
+            earlier={earlier}
             exercise={exercise}
             date={day.date}
             showLast={historyNets(exercise.id, occIndex - 1).length === 0}
@@ -470,7 +474,7 @@ export function FocusPage() {
             session={session}
             drop={result.drop}
             rounds={step.rounds}
-            earlier={recordsOn ? lastSetsBefore(moves, exercise, day.date) : null}
+            earlier={earlier}
           />
         </div>
 

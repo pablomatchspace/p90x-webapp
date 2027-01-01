@@ -31,6 +31,8 @@ export interface LoggedSet {
 export interface MoveSession {
   date: ISODate
   workoutKey: string
+  /** the row of the workout: one workout can have the same move twice */
+  exerciseId: string
   /** label of the program it was done in */
   program: string
   /** by exercise round; a round left empty stays in place as nulls */
@@ -67,17 +69,18 @@ const singular = (word: string): string => {
   return /[^s]s$/.test(word) ? word.slice(0, -1) : word
 }
 
-/** Same key = same move: case, punctuation, plurals and a repeated row's "(2)" do not count. */
+/** Same key = same move: case, punctuation, spaces, plurals and a repeated row's "(2)" do not count. */
 export function moveKey(move: Move): string {
   const words = move.name
     .replace(SECONDS, '')
     .replace(/\s*\(\d+\)$/, '')
     .toLowerCase()
+    .replace('curtsey', 'curtsy') // the programs spell it both ways
     .split(/[^a-z0-9]+/)
-    .filter((w) => w !== '')
-  return `${moveKind(move)}:${words.map(singular).join(' ')}`
+  return `${moveKind(move)}:${words.map(singular).join('')}`
 }
 
+const byDate = (a: MoveSession, b: MoveSession) => compareISO(a.date, b.date)
 const filled = (set: LoggedSet) => set.reps !== null || set.assist !== null
 
 /** Every logged session of every move, over the given programs (live and archived). */
@@ -108,26 +111,55 @@ export function moveHistory(runs: readonly Runs[]): MoveHistory {
             kind: moveKind(exercise),
             sessions: [],
           }
-          record.sessions.push({ date, workoutKey, program: programLabel(run.program), sets })
+          const program = programLabel(run.program)
+          record.sessions.push({ date, workoutKey, exerciseId: id, program, sets })
           history.set(key, record)
         }
       }
     }
   }
-  for (const record of history.values()) {
-    record.sessions.sort((a, b) => compareISO(a.date, b.date))
-  }
+  for (const record of history.values()) record.sessions.sort(byDate)
   return history
 }
 
-/** The move's newest session before `date`, whatever program or workout it was in. */
-export function lastSetsBefore(
+/** Two histories as one, so the archived programs need not be read again for every new set. */
+export function joinHistories(a: MoveHistory, b: MoveHistory): MoveHistory {
+  const joined = new Map(a)
+  for (const [key, record] of b) {
+    const other = a.get(key)
+    joined.set(
+      key,
+      other === undefined
+        ? record
+        : { ...other, sessions: [...other.sessions, ...record.sessions].sort(byDate) },
+    )
+  }
+  return joined
+}
+
+/** What an exercise's fields can hint at from before the day being logged. */
+export interface EarlierSessions {
+  /** the move's newest session, whatever program or workout it was in */
+  last: MoveSession
+  /** the newest one of this very row of this workout */
+  sameRow: MoveSession | null
+}
+
+export function earlierSessions(
   history: MoveHistory,
-  move: Move,
+  workoutKey: string,
+  exercise: Move & Pick<CatalogExercise, 'id'>,
   date: ISODate,
-): MoveSession | null {
-  const sessions = history.get(moveKey(move))?.sessions ?? []
-  return sessions.findLast((s) => compareISO(s.date, date) < 0) ?? null
+): EarlierSessions | null {
+  const before = (history.get(moveKey(exercise))?.sessions ?? []).filter(
+    (s) => compareISO(s.date, date) < 0,
+  )
+  const last = before.at(-1)
+  if (last === undefined) return null
+  const sameRow =
+    before.findLast((s) => s.workoutKey === workoutKey && s.exerciseId === exercise.id) ?? null
+  // on one date, this row knows better than the other row of the same move
+  return { last: sameRow?.date === last.date ? sameRow : last, sameRow }
 }
 
 /**
@@ -137,18 +169,17 @@ export function lastSetsBefore(
  * run of the very same workout, because another one plans other reps.
  */
 export function earlierValue(
-  earlier: MoveSession | null,
+  earlier: EarlierSessions | null,
   move: Move,
-  workoutKey: string,
   round: number,
   field: 'reps' | 'assist',
 ): number | null {
   if (earlier === null) return null
-  const sameRound = earlier.sets[round]?.[field] ?? null
   if (field === 'assist' && moveKind(move) === 'weight') {
-    return sameRound ?? earlier.sets.findLast((s) => s.assist !== null)?.assist ?? null
+    const { sets } = earlier.last
+    return sets[round]?.assist ?? sets.findLast((s) => s.assist !== null)?.assist ?? null
   }
-  return earlier.workoutKey === workoutKey ? sameRound : null
+  return earlier.sameRow?.sets[round]?.[field] ?? null
 }
 
 /** How much better `a` is than `b`: by weight first, then by reps. 0 = equal. */

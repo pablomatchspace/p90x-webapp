@@ -8,7 +8,8 @@ to the next. Client-only, without an account.
 
 > **Your data stays on your device.** There is no account and no analytics.
 > Everything lives in your browser's `localStorage` and in the JSON file you
-> export. The one exception is [cloud sync](#cloud-sync-optional-self-hosted) —
+> export. Workout audio you load is kept in this browser only (IndexedDB) and is
+> not part of the export. The one exception is [cloud sync](#cloud-sync-optional-self-hosted) —
 > **off by default**, end-to-end encrypted, and running on a backend **you** host.
 > The public app and its tests use a **fabricated sample dataset** — no real
 > personal data is in this repository (PRD decision D3).
@@ -165,7 +166,7 @@ src/state/      Zustand store, actions, localStorage persistence + recovery
 src/features/   screens by area (start, today, schedule, workouts, body, dashboard, more)
 src/components/ shared UI (Layout, Page, NoProgramCard, ErrorBoundary, SystemBanners, LineChart)
 src/data/       generated static assets — Classic/Lean templates + exercise catalog, Generation Next and the BODi
-                program library in programs/ (no personal data)
+                program library in programs/, guided timelines in timelines/ (no personal data)
 public/         icons, favicon, and the fabricated sample-data.json
 e2e/            Playwright specs — per-feature + cross-feature journeys
 tools/          xlsm→JSON converter and the program/catalog generator

@@ -22,8 +22,13 @@ export function RecordsPage() {
   const records = useMemo(
     () =>
       [...history.values()]
-        .map((record) => ({ record, best: bestSet(record) }))
-        .filter((r): r is { record: MoveRecord; best: BestSet } => r.best !== null)
+        .map((record) => ({
+          record,
+          best: bestSet(record),
+          // a workout can have the move in two rows
+          times: new Set(record.sessions.map((s) => s.date + s.workoutKey)).size,
+        }))
+        .filter((r): r is { record: MoveRecord; best: BestSet; times: number } => r.best !== null)
         .sort((a, b) => a.record.name.localeCompare(b.record.name)),
     [history],
   )
@@ -61,15 +66,13 @@ export function RecordsPage() {
                 <h2 className="font-semibold">{title}</h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{hint}</p>
                 <ul className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800">
-                  {rows.map(({ record, best }) => (
+                  {rows.map(({ record, best, times }) => (
                     <li key={record.key} className="flex items-baseline gap-3 py-2 text-sm">
                       <div className="min-w-0 flex-1">
                         <p className="font-medium">{record.name}</p>
                         <p className="text-xs text-zinc-500 dark:text-zinc-400">
                           {best.program} · {formatDate(best.date)} ·{' '}
-                          {record.sessions.length === 1
-                            ? 'logged once'
-                            : `logged ${record.sessions.length} times`}
+                          {times === 1 ? 'logged once' : `logged ${times} times`}
                         </p>
                       </div>
                       <span className="font-semibold whitespace-nowrap tabular-nums">

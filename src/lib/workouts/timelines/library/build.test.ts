@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { segmentAt, videoTimeline, type VideoSpec } from './build'
+import { heardMoves, segmentAt, videoTimeline, type Stretch, type VideoSpec } from './build'
 
 /** E49 US-206: a video's moves by their start times → a guided timeline that can follow the audio. */
 const SPEC: VideoSpec = {
@@ -55,6 +55,13 @@ describe('videoTimeline', () => {
     expect(timeline.loggedExerciseIds).toEqual(['press-jack', 'side-lunge'])
   })
 
+  it('keeps a warm-up move apart from the same move in the main part', () => {
+    const ids = timeline.segments
+      .filter((s) => s.name.startsWith('Side Lunge'))
+      .map((s) => s.exerciseId)
+    expect(ids).toEqual(['warm-up-side-lunge', 'side-lunge', 'side-lunge'])
+  })
+
   it('takes name and source from the program', () => {
     expect(timeline).toMatchObject({
       workoutKey: 'x3-cvx',
@@ -90,5 +97,102 @@ describe('segmentAt — where the audio is', () => {
   it('is null for a timeline without video times', () => {
     const untimed = { ...timeline, segments: timeline.segments.map(({ at: _at, ...s }) => s) }
     expect(segmentAt(untimed, 120)).toBeNull()
+  })
+})
+
+describe('heardMoves — what the played stretches say about the moves', () => {
+  /** two rounds of one move around another one, 10:00 of audio */
+  const rounds = videoTimeline('x3-cvx', {
+    length: '10:00',
+    end: '05:00',
+    sections: [
+      { name: 'Round 1', moves: ['01:00 Burpee', '02:00 Plank'] },
+      { name: 'Round 2', moves: ['03:00 Burpee'] },
+      { name: 'Cool-Down', moves: ['04:00 Forward Fold'] },
+    ],
+  })
+  const heard = (stretches: Stretch[], time = Infinity, duration = 600) => {
+    const { done, over } = heardMoves(rounds, stretches, time, duration)
+    return { done: [...done], over }
+  }
+
+  it('a move counts once it was heard up to its end', () => {
+    expect(heard([[0, 110]], 110)).toEqual({ done: [], over: false })
+    expect(heard([[0, 130]], 130)).toEqual({ done: ['burpee'], over: false })
+    expect(heard([[100, 130]], 130)).toEqual({ done: ['burpee'], over: false }) // joined late
+  })
+
+  it('jumping over moves says nothing about them', () => {
+    expect(
+      heard(
+        [
+          [0, 5],
+          [200, 205],
+        ],
+        205,
+      ),
+    ).toEqual({ done: [], over: false })
+    expect(
+      heard(
+        [
+          [0, 5],
+          [590, 600],
+        ],
+        600,
+      ),
+    ).toEqual({ done: [], over: false })
+  })
+
+  it('a move left half-way is not done, until it is heard after all', () => {
+    const skipped: Stretch[] = [
+      [0, 70],
+      [120, 200],
+    ]
+    expect(heard(skipped, 200).done).toEqual(['plank'])
+    expect(heard([...skipped, [60, 125]], 125).done).toEqual(['burpee', 'plank'])
+  })
+
+  it('a skipped round takes the move back, a running one does not', () => {
+    expect(heard([[0, 200]], 200).done).toEqual(['burpee', 'plank'])
+    expect(
+      heard(
+        [
+          [0, 200],
+          [240, 250],
+        ],
+        250,
+      ).done,
+    ).toEqual(['plank'])
+  })
+
+  it('both sides of a move have to be heard', () => {
+    const sides = (...stretches: Stretch[]) => [
+      ...heardMoves(timeline, stretches, Infinity, 600).done,
+    ]
+    expect(sides([175, 245])).toEqual(['side-lunge'])
+    expect(sides([175, 190], [210, 245])).toEqual([])
+  })
+
+  it('is over after the last move, also when the file ends a moment early', () => {
+    expect(heard([[0, 299]], 299).over).toBe(false)
+    expect(heard([[0, 300]], 300).over).toBe(true)
+    expect(heard([[0, 299.2]], 299.2, 299.2)).toEqual({ done: ['burpee', 'plank'], over: true })
+  })
+
+  it('is not over when a cut-off file ends in the middle', () => {
+    expect(heard([[0, 150]], 150, 150)).toEqual({ done: ['burpee'], over: false })
+  })
+
+  it('goes on across a reload, and knows nothing before the length is known', () => {
+    expect(
+      heard(
+        [
+          [0, 119.8],
+          [119.8, 185],
+        ],
+        185,
+      ).done,
+    ).toEqual(['burpee', 'plank'])
+    expect(heard([[0, 300]], 300, 0)).toEqual({ done: [], over: false })
   })
 })

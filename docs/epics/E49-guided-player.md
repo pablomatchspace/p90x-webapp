@@ -20,7 +20,9 @@ In the nine library programs of E43 and E44, 102 of 451 scheduled workouts could
 | Pauses in the video | Shown as "Rest" with the next move, so the timeline is as long as the video |
 | Both sides of a move | Two steps, one entry in the done list |
 | Following the audio | When the workout's audio is on the device (E48), the position in the audio decides the move. The app's own clock, beeps and voice stay silent, because the trainer already speaks |
-| Skip and Back while following | They move the audio. Jumping with the position bar marks nothing as done |
+| Done while following | Derived from the stretches of audio that were played (`audio.played`), so it is right with another screen open or the phone locked. A move counts when it was heard to its end. Jumping over it says nothing; leaving one of its rounds half-way takes it back |
+| Skip and Back while following | They move the audio. Skip on the last move ends the workout and its audio |
+| The end | The last move was heard to its end, or as far as the file goes. Leaving the summary puts the audio away; the next time starts at 0:00 |
 
 ## 3. Design
 
@@ -29,7 +31,8 @@ In the nine library programs of E43 and E44, 102 of 451 scheduled workouts could
   [`docs/requirements/programs/`](../requirements/programs/).
 - `timelines/library/build.ts`: `videoTimeline` turns a file into the E16 segments, each with its second in the video
   (`at`). Wrong order, missing names or overlapping times stop the tests and the build of the data.
-- `segmentAt(timeline, seconds)` finds the move for a position in the audio.
+- `segmentAt(timeline, seconds)` finds the move for a position in the audio; `heardMoves` says which moves the
+  played stretches cover.
 - `PlayPage` follows the audio when the timeline has video times and the audio is loaded.
 
 ## 4. Stories

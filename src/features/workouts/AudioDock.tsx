@@ -2,6 +2,7 @@ import { Pause, Play, RotateCcw, RotateCw, X } from 'lucide-react'
 import { useEffect } from 'react'
 import { onCue } from './audio'
 import { mmss } from './timerUtils'
+import { useFeature } from '@/state/selectors'
 import {
   closeAudio,
   duckAudio,
@@ -23,12 +24,16 @@ const button = `${shape} text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark
  */
 export function AudioDock() {
   const { workoutKey, title, playing, time, duration, failed } = usePlayer()
+  const enabled = useFeature('workoutAudio')
   useEffect(() => (workoutKey === null ? undefined : onCue(duckAudio)), [workoutKey])
+  useEffect(() => {
+    if (!enabled) closeAudio()
+  }, [enabled])
   if (workoutKey === null) return null
   return (
     <section
       aria-label="Workout audio"
-      className="fixed inset-x-0 bottom-[calc(3.45rem+max(env(safe-area-inset-bottom),0.375rem))] z-30 border-t border-zinc-200 bg-white px-3 py-1.5 md:bottom-0 md:left-56 dark:border-zinc-800 dark:bg-zinc-900"
+      className="fixed inset-x-0 bottom-[calc(3.45rem+max(env(safe-area-inset-bottom),0.375rem))] z-30 border-t border-zinc-200 bg-white px-3 py-1.5 md:bottom-0 md:left-56 md:pr-[max(env(safe-area-inset-right),0.75rem)] md:pb-[max(env(safe-area-inset-bottom),0.375rem)] dark:border-zinc-800 dark:bg-zinc-900"
     >
       <div className="mx-auto flex max-w-5xl items-center gap-1">
         {failed ? (

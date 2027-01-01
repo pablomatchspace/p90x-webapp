@@ -15,6 +15,8 @@ only: calendars, exercise names, sets and rep targets. Time stamps are `mm:ss` i
 - Work for time (40 s on, 20 s off) has no rep target; the rep fields take what was done.
 - One-sided moves are one row, logged per side.
 - Recovery 1 and 2 are done / not done. The Fit Test is left out.
+- The Engine Work videos, Primer: Endurance, Primer: Bodyweight Challenge, Primer: LIIT and the two Recovery videos use no
+  dumbbells, so only the mat is listed as gear.
 
 ## Workouts
 

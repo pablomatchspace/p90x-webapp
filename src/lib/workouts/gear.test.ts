@@ -20,6 +20,21 @@ describe('gearFor', () => {
     expect(gearFor('gn-pull-strength')).toContain('pull-up-bar')
   })
 
+  it('asks for no dumbbells where the video has none (INSANITY: Unhinged)', () => {
+    const bodyweight = [1, 2, 3, 4, 5, 6].map((n) => `iu-engine-${n}`)
+    for (const key of [
+      ...bodyweight,
+      'iu-primer-endurance',
+      'iu-primer-bodyweight',
+      'iu-primer-liit',
+      'iu-recovery-1',
+      'iu-recovery-2',
+    ]) {
+      expect(gearFor(key), key).toEqual(['mat'])
+    }
+    expect(gearFor('iu-overdrive-1')).toContain('dumbbells')
+  })
+
   it('needs no gear for Kenpo X, Cardio Boxing and rest days', () => {
     expect(gearFor('kenpo-x')).toEqual([])
     expect(gearFor('gn-cardio-boxing')).toEqual([])

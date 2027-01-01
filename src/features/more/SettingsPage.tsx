@@ -18,7 +18,7 @@ import {
   unitToM,
   weightUnit,
 } from '@/lib/body'
-import { diffDays, formatLong, todayISO } from '@/lib/shared'
+import { diffDays, formatDay, formatLong, todayISO } from '@/lib/shared'
 import {
   assessFatLoss,
   assessLeanGain,
@@ -54,7 +54,13 @@ import {
   updateTraining,
   updateYogaVariant,
 } from '@/state/actions'
-import { useBodyLog, useFeature, useSchedule, useSettings } from '@/state/selectors'
+import {
+  useCurrentWeighIns,
+  useFeature,
+  useReadyPlan,
+  useSchedule,
+  useSettings,
+} from '@/state/selectors'
 import { useStore } from '@/state/store'
 import { Link } from 'react-router-dom'
 import { WorkoutAudioCard } from './WorkoutAudioCard'
@@ -249,16 +255,17 @@ const NUTRITION_GOAL_TONE = {
 
 export function SettingsPage() {
   const settings = useSettings()
-  const bodyLog = useBodyLog()
+  const bodyLog = useCurrentWeighIns()
+  const plan = useReadyPlan()
   const schedule = useSchedule()
   const ffmiOn = useFeature('ffmi')
   const nutritionOn = useFeature('nutrition')
-  const hasData = useStore(
+  const logged = useStore(
     (s) =>
-      s.data.bodyLog.length > 0 ||
       s.data.scheduleOps.length > 0 ||
       Object.values(s.data.workoutLogs).some((log) => log.sessions.length > 0),
   )
+  const hasData = logged || bodyLog.length > 0
   // null = no dialog; { value } holds the candidate start date (value null = clear)
   const [pendingStart, setPendingStart] = useState<{ value: string | null } | null>(null)
   // FFMI estimator drafts (E14) — FFMI as-is, body-fat as display percent
@@ -484,16 +491,28 @@ export function SettingsPage() {
             hint={
               settings.startDate
                 ? `Day 1 is ${formatLong(settings.startDate)}`
-                : 'Set the date of your first workout to build the schedule'
+                : plan !== null
+                  ? `Planned for ${formatLong(plan.startDate)}`
+                  : 'Set the date of your first workout to build the schedule'
             }
           >
-            <input
-              type="date"
-              aria-label="Start date"
-              value={settings.startDate ?? ''}
-              onChange={(e) => onDateInput(e.target.value)}
-              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
-            />
+            {plan === null ? (
+              <input
+                type="date"
+                aria-label="Start date"
+                value={settings.startDate ?? ''}
+                onChange={(e) => onDateInput(e.target.value)}
+                className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+              />
+            ) : (
+              // a date here would start the last program again, past the plan (E50)
+              <Link
+                to="/start"
+                className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+              >
+                Start {programLabel(plan.program)}
+              </Link>
+            )}
           </Row>
         </div>
       </Card>
@@ -768,7 +787,7 @@ export function SettingsPage() {
                 </div>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                   {baseline.source === 'latest'
-                    ? `Latest weigh-in · ${formatLong(baseline.date)}`
+                    ? `Latest weigh-in · ${formatDay(baseline.date, todayISO())}`
                     : baseline.date !== null
                       ? `From your start stats · ${formatLong(baseline.date)}`
                       : 'From your start stats'}

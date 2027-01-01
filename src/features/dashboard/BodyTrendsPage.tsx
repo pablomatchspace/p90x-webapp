@@ -19,10 +19,10 @@ import {
   formatShort,
   programLabel,
   todayISO,
-  toISO,
   type ArchivedRound,
   type ISODate,
 } from '@/lib/shared'
+import { archivedOn } from '@/lib/rounds'
 import type { Schedule } from '@/lib/schedule'
 import { useBodyLog, useFeature, useSchedule, useSettings } from '@/state/selectors'
 import { useStore } from '@/state/store'
@@ -73,7 +73,7 @@ function programBands(
     ...archived.map((round) => ({
       label: programLabel(round.program),
       start: round.startDate,
-      end: toISO(new Date(round.archivedAt)),
+      end: archivedOn(round),
     })),
     ...(live === null
       ? []
@@ -129,10 +129,12 @@ export function BodyTrendsPage() {
     [schedule],
   )
 
-  // E46: the log spans every program, so the running one gets its own filter
+  // E46: the log spans every program, so the running one gets its own filter. A
+  // weigh-in before day 1 of the very first program is not an earlier program.
   const reachesBack =
     bodyLog.length > 0 &&
-    (schedule === null ? archived.length > 0 : compareISO(bodyLog[0].date, schedule.startDate) < 0)
+    archived.length > 0 &&
+    (schedule === null || compareISO(bodyLog[0].date, schedule.startDate) < 0)
   const ranges = [
     'all' as const,
     ...(schedule !== null && reachesBack ? (['program'] as const) : []),
@@ -182,8 +184,9 @@ export function BodyTrendsPage() {
     // E25: carry the last measurement across missing days — unbroken lines.
     const points = fillForward(raw)
     const total = diffDays(first, last)
+    const spansYears = first.slice(0, 4) !== last.slice(0, 4)
     const xTicks = [...new Set([0, Math.round(total / 3), Math.round((2 * total) / 3), total])].map(
-      (x) => ({ x, label: formatShort(addDays(first, x)) }),
+      (x) => ({ x, label: (spansYears ? formatDate : formatShort)(addDays(first, x)) }),
     )
     const latestEntry = entries[entries.length - 1]
     const latest = metric.value(latestEntry, deriveBody(latestEntry, settings))

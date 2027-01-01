@@ -11,19 +11,16 @@ const DB_NAME = 'workout-audio'
 const STORE = 'files'
 
 interface StoredFile {
-  name: string
   size: number
   blob: Blob
 }
 
 export interface AudioLibrary {
-  /** false until the stored list has been read once */
-  ready: boolean
   /** by workout key */
-  files: Record<string, { name: string; size: number }>
+  files: Record<string, { size: number }>
 }
 
-export const useAudioLibrary = create<AudioLibrary>()(() => ({ ready: false, files: {} }))
+export const useAudioLibrary = create<AudioLibrary>()(() => ({ files: {} }))
 
 function openDb(): Promise<IDBDatabase | null> {
   return new Promise((resolve) => {
@@ -64,16 +61,16 @@ async function transact<T>(
 
 /** Read the list of stored files. Called once when the app starts. */
 export async function loadAudioLibrary(): Promise<void> {
-  const keys = (await transact('readonly', (s) => s.getAllKeys())) ?? []
-  const stored = ((await transact('readonly', (s) => s.getAll())) ?? []) as StoredFile[]
+  let keys: IDBRequest<IDBValidKey[]> | undefined
+  const stored = (await transact('readonly', (s) => {
+    keys = s.getAllKeys() // both in one transaction, so they belong together
+    return s.getAll()
+  })) as StoredFile[] | undefined
   const files = Object.fromEntries(
-    keys.flatMap((key, i) =>
-      stored[i] === undefined
-        ? []
-        : [[String(key), { name: stored[i].name, size: stored[i].size }]],
-    ),
+    (stored ?? []).map(({ size }, i) => [String(keys?.result[i]), { size }]),
   )
-  useAudioLibrary.setState({ ready: true, files })
+  // a file can have been stored meanwhile
+  useAudioLibrary.setState((state) => ({ files: { ...files, ...state.files } }))
 }
 
 /** Copy a file in for a workout, replacing the one it had. False when the browser has no room. */
@@ -87,11 +84,11 @@ export async function storeAudioFile(workoutKey: string, file: File): Promise<bo
   } catch {
     return false
   }
-  const record: StoredFile = { name: file.name, size: blob.size, blob }
+  const record: StoredFile = { size: blob.size, blob }
   const key = await transact('readwrite', (s) => s.put(record, workoutKey))
   if (key === undefined) return false
   useAudioLibrary.setState((state) => ({
-    files: { ...state.files, [workoutKey]: { name: record.name, size: record.size } },
+    files: { ...state.files, [workoutKey]: { size: record.size } },
   }))
   return true
 }
@@ -102,12 +99,17 @@ export async function audioBlob(workoutKey: string): Promise<Blob | null> {
 }
 
 export async function removeAudioFiles(workoutKeys: readonly string[]): Promise<void> {
+  const removed: string[] = []
   for (const workoutKey of workoutKeys) {
-    await transact('readwrite', (s) => s.delete(workoutKey))
+    const left = await transact('readwrite', (s) => {
+      s.delete(workoutKey)
+      return s.count(workoutKey)
+    })
+    if (left === 0) removed.push(workoutKey)
   }
   useAudioLibrary.setState((state) => ({
     files: Object.fromEntries(
-      Object.entries(state.files).filter(([key]) => !workoutKeys.includes(key)),
+      Object.entries(state.files).filter(([key]) => !removed.includes(key)),
     ),
   }))
 }
