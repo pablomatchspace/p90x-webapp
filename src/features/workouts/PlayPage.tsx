@@ -26,7 +26,6 @@ import {
 import { useAudioLibrary } from '@/state/audioLibrary'
 import { useFeature, useSchedule, useSettings, useWorkoutSessions } from '@/state/selectors'
 import {
-  audioPosition,
   claimAudioRun,
   closeAudio,
   closeWorkoutAudio,
@@ -56,6 +55,9 @@ import { useAudioFeature } from './useAudioFeature'
 
 const ghostBtn =
   'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
+
+/** The button that had the focus is gone with the summary; a stable function, so only once. */
+const focusOnShow = (heading: HTMLElement | null) => heading?.focus()
 
 /**
  * Guided in-video workout play (E16): runs an authored interval timeline for a
@@ -167,22 +169,30 @@ function PlayScreen({
     () =>
       timeline === null || run === undefined || !canFollow
         ? null
-        : heardMoves(timeline, run.heard, following ? player.time : Infinity, run.duration),
+        : heardMoves(
+            timeline,
+            run.heard,
+            following ? player.time : Infinity,
+            run.duration || Infinity, // not known
+          ),
     [timeline, run, canFollow, following, player.time],
   )
   const over = heard?.over === true
   /** show the summary of what was heard; the run is over with it */
   const finishAudio = (done: Set<string>) => {
-    setDoneMap(new Map(loggedIds.map((id) => [id, done.has(id)])))
+    // hearing only a part again takes nothing back that was done before
+    const before = session?.exerciseDone
+    setDoneMap(new Map(loggedIds.map((id) => [id, done.has(id) || before?.[id] === true])))
     setFinished('audio')
   }
   // also when the audio came to its end on another screen and was closed there
-  if (over && finished === null && day !== undefined && run?.day === programDayId) {
+  const onCalendar = day !== undefined
+  if (over && finished === null && onCalendar && (following || run?.day === programDayId)) {
     finishAudio(heard.done)
   }
   useEffect(() => {
-    if (following && !over) claimAudioRun(key, programDayId)
-  }, [following, over, key, programDayId])
+    if (following && onCalendar) claimAudioRun(key, programDayId)
+  }, [following, onCalendar, key, programDayId])
   // The run ends when the summary appears, so a reload cannot save it again over
   // the athlete's corrections; its audio (the video's last words) when it is left.
   useEffect(() => {
@@ -350,13 +360,14 @@ function PlayScreen({
     // E17: pass null straight through for untimed rep drills → engine wait.
     setPlayback(startPlayback(idx, segments[idx].seconds, now))
   }
-  const onPlayWithAudio = async () => {
+  const onPlayWithAudio = () => {
+    const leftAfterTheEnd = run !== undefined && segmentAt({ segments }, run.time) === null
     setFinished(null)
     setDoneMap(new Map())
-    await playWorkoutAudio(key, def.name, programDayId)
+    void playWorkoutAudio(key, def.name, programDayId)
+    // not after the file is read: that would undo a jump made meanwhile
     if (idx > 0) seekAudioTo(segments[idx].at ?? 0)
-    // left after the last move last time
-    else if (segmentAt({ segments }, audioPosition()) === null) seekAudioTo(0)
+    else if (leftAfterTheEnd) seekAudioTo(0)
     setIdx(0) // a choice for this start only
   }
   const onSkipAudio = () => {
@@ -364,7 +375,9 @@ function PlayScreen({
     if (next?.at !== undefined && next.at < (player.duration || Infinity))
       return seekAudioTo(next.at)
     finishAudio(
-      run === undefined ? new Set() : heardMoves(timeline, run.heard, Infinity, run.duration).done,
+      run === undefined
+        ? new Set()
+        : heardMoves(timeline, run.heard, Infinity, run.duration || Infinity).done,
     )
     closeAudio()
   }
@@ -419,7 +432,9 @@ function PlayScreen({
     return (
       <Page title={def.name} subtitle={`Week ${day.week} · ${formatLong(day.date)}`}>
         <Card>
-          <h2 className="text-lg font-semibold">Workout complete 🎉</h2>
+          <h2 ref={focusOnShow} tabIndex={-1} className="text-lg font-semibold outline-none">
+            Workout complete 🎉
+          </h2>
           <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
             {key === 'plyometrics' ? 'Jumps' : 'Moves'} done{' '}
             <strong className="tabular-nums">
@@ -668,7 +683,7 @@ function PlayScreen({
                   <button
                     type="button"
                     className="rounded-lg bg-red-600 px-5 py-2 text-sm font-medium text-white hover:bg-red-700"
-                    onClick={() => void onPlayWithAudio()}
+                    onClick={onPlayWithAudio}
                   >
                     Start with audio
                   </button>

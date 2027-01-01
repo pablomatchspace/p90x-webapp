@@ -109,8 +109,9 @@ export function latestStartStats(
 export function applySnapshot(settings: Settings, round: ArchivedRound): void {
   settings.program = round.program
   settings.startDate = round.startDate
-  settings.age = round.snapshot.age ?? null
-  settings.height = round.snapshot.height ?? null
+  // entered only after that round, they are still the athlete's
+  settings.age = round.snapshot.age ?? settings.age ?? null
+  settings.height = round.snapshot.height ?? settings.height ?? null
   settings.startWeight = round.snapshot.startWeight ?? null
   settings.startBodyFat = round.snapshot.startBodyFat ?? null
   settings.limits = { ...round.snapshot.limits }

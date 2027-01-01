@@ -15,6 +15,18 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E51.U213.B03 (package 1.51.213-b3) — 2027-01-01
+
+Small points from a third review, which found nothing serious.
+
+- Hearing a part of a workout again no longer takes saved moves back. Audio that is still open at its end leads to
+  the summary.
+- The weight hint stays when the last session of a move had reps but no weight.
+- A round without a start date no longer offers today as its date, and two more screens lead to its date instead of
+  to Import. Restoring a round keeps a height or age entered later.
+- Personal records finds "push up" and "pushup" as well as "Push-Up".
+- INSANITY: Unhinged Overdrive 4 to 6 ask for no dumbbells.
+
 ## 1.E51.U213.B02 (package 1.51.213-b2) — 2027-01-01
 
 Fixes from a second review.

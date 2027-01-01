@@ -58,6 +58,7 @@ import {
   useCurrentWeighIns,
   useFeature,
   useReadyPlan,
+  useRoundOpen,
   useSchedule,
   useSettings,
 } from '@/state/selectors'
@@ -257,6 +258,7 @@ export function SettingsPage() {
   const settings = useSettings()
   const bodyLog = useCurrentWeighIns()
   const plan = useReadyPlan()
+  const open = useRoundOpen()
   const schedule = useSchedule()
   const ffmiOn = useFeature('ffmi')
   const nutritionOn = useFeature('nutrition')
@@ -452,7 +454,7 @@ export function SettingsPage() {
           <Row
             label="Program"
             hint={
-              settings.startDate === null
+              !open
                 ? 'Chosen when you start a program'
                 : 'Locked for this round — complete or delete it on Rounds to start another program'
             }

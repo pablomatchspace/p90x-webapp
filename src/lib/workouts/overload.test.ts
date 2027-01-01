@@ -92,6 +92,12 @@ describe('archiveLatestNets (US-147)', () => {
     expect(nets?.get('standard-push-ups')).toBe(18) // 12 + 6/1, not 12 + 6/2
   })
 
+  it('takes the newest round by its start, not the one archived last', () => {
+    const older = { ...archive('r-restored', [session('d001', 10)]), startDate: '2025-06-02' }
+    const rounds = [archive('r-new', [session('d001', 30)]), older]
+    expect(archiveLatestNets(rounds, 'chest-back')?.get('standard-push-ups')).toBe(30)
+  })
+
   it('fills exercises missing from the newest archive from older rounds', () => {
     const rounds = [
       archive('r-old', [

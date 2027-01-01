@@ -23,7 +23,7 @@ Restoring a finished round also replaced the body log, which lost every weigh-in
 | Restored rounds | Leave out the weigh-ins of a program that ran in the middle |
 | Deleting a round | Keeps its weigh-ins |
 | Same move | Same name after ignoring case, punctuation, spaces, plurals and "(2)". Weights, reps and holds of one name stay apart |
-| Hint values | The last **weight** comes from any workout in any program. **Reps** come only from an earlier run of the same workout, because another workout plans other reps |
+| Hint values | The last **weight** comes from the newest session with a weight, in any workout of any program. **Reps** come only from an earlier run of the same workout, because another workout plans other reps |
 | Best set | Heaviest weight, then more reps. Without weight: most reps, or longest hold. The first date it was reached keeps the record |
 | First log | Sets the baseline; it is not announced as a record |
 

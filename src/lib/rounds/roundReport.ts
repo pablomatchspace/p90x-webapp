@@ -41,7 +41,7 @@ export function withoutInnerRounds(
   return bodyLog.filter(
     (e) =>
       !inner.some(
-        (r) => compareISO(e.date, r.startDate) > 0 && compareISO(e.date, archivedOn(r)) <= 0,
+        (r) => compareISO(e.date, r.startDate) >= 0 && compareISO(e.date, archivedOn(r)) <= 0,
       ),
   )
 }
