@@ -85,6 +85,7 @@ export function videoTimeline(workoutKey: string, spec: VideoSpec): PlayTimeline
       push({
         exerciseId: 'rest',
         name: 'Rest',
+        ...(rows[i + 1] !== undefined ? { cue: `Up next: ${rows[i + 1].name}` } : {}),
         seconds: rest,
         at: end,
         kind: 'break',

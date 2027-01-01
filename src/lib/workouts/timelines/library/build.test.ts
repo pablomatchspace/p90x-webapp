@@ -35,7 +35,12 @@ describe('videoTimeline', () => {
 
   it('fills a pause in the video with a break, so the total matches the video', () => {
     const rest = timeline.segments[3]
-    expect(rest).toMatchObject({ kind: 'break', exerciseId: 'rest', section: 'Round 1' })
+    expect(rest).toMatchObject({
+      kind: 'break',
+      exerciseId: 'rest',
+      section: 'Round 1',
+      cue: 'Up next: Side Lunge — Right',
+    })
     const total = timeline.segments.reduce((sum, s) => sum + (s.seconds ?? 0), 0)
     expect(total).toBe(250 - 60)
   })

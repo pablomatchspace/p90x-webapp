@@ -19,9 +19,12 @@ const KIND_ICONS = { video: MonitorPlay, audio: Headphones } as const
 export function MediaLinks({
   workoutKey,
   workoutName,
+  ownAudioButton = false,
 }: {
   workoutKey: string
   workoutName: string
+  /** the screen has its own way to start the stored audio (E49) */
+  ownAudioButton?: boolean
 }) {
   const links = useWorkoutLinks(workoutKey)
   const linksOn = useFeature('workoutLinks')
@@ -34,7 +37,7 @@ export function MediaLinks({
   )
   return (
     <>
-      {inApp && !loaded ? (
+      {inApp && !loaded && !ownAudioButton ? (
         <button
           type="button"
           aria-label={`Play ${workoutName} audio`}
