@@ -196,7 +196,7 @@ export function DataPage() {
         </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           Download everything as JSON — the same format the import accepts. This is your off-device
-          backup (browsers can evict local storage).
+          backup (browsers can evict local storage). Workout audio files are not part of it.
         </p>
         <button
           type="button"
@@ -240,7 +240,8 @@ export function DataPage() {
         </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           Clears all data (the Excel "CLEAR CONTENT" button, but undoable via the backup slot). Type{' '}
-          <span className="font-mono font-semibold">RESET</span> to enable.
+          <span className="font-mono font-semibold">RESET</span> to enable. Workout audio files
+          stay; remove them in Settings → Workout audio.
         </p>
         <div className="mt-3 flex gap-2">
           <input

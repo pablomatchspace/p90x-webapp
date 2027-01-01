@@ -28,13 +28,13 @@ export function revertScheduleOp(opId: string): void {
 
 /**
  * Begin a program on a fresh document (US-084) — the no-import entry path.
- * Refuses to overwrite an existing program (beginProgram's invariant):
+ * Refuses to overwrite an existing program or an open round (beginProgram's invariant):
  * re-anchoring day 1 goes through `setStartDate` on the Settings screen.
  */
 export function startProgram(startDate: ISODate, program: ProgramRef): void {
   if (!isISODate(startDate)) return
   useStore.getState().mutate((draft) => {
-    beginProgram(draft.settings, startDate, program)
+    beginProgram(draft, startDate, program)
   })
 }
 

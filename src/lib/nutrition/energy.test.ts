@@ -5,6 +5,7 @@ import {
   DAILY_LIFE_FACTOR,
   EXERCISE_UNCERTAINTY,
   WORKOUT_ENERGY,
+  workoutMinutes,
   averageExerciseKcal,
   cunningham,
   estimateBmr,
@@ -158,5 +159,15 @@ describe('estimateTdee', () => {
     // a sane, not absurd, band: roughly ±10%
     expect(rss / t.tdee).toBeGreaterThan(0.07)
     expect(rss / t.tdee).toBeLessThan(0.14)
+  })
+})
+
+describe('workoutMinutes', () => {
+  it('knows the length of every program’s workouts, and none for a rest day', () => {
+    expect(workoutMinutes('yoga-x')).toBe(90)
+    expect(workoutMinutes('gn-push-strength')).toBe(41)
+    expect(workoutMinutes('mb-chest-1')).toBe(40)
+    expect(workoutMinutes('rest')).toBeUndefined()
+    expect(workoutMinutes('no-such-workout')).toBeUndefined()
   })
 })

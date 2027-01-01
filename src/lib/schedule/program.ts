@@ -2,30 +2,9 @@ import type { AppState, Settings } from '@/lib/shared'
 import type { ProgramRef } from '@/lib/shared'
 import { addDays, compareISO, fromISO, type ISODate } from '@/lib/shared'
 
-/**
- * Program-lifecycle invariant (US-084): a program exists exactly when
- * `settings.startDate` is non-null, and starting never overwrites an existing
- * program — re-anchoring day 1 is `setStartDate`, which the Settings UI gates
- * behind a confirm when logged data exists.
- */
-
-export function canStartProgram(settings: Settings): boolean {
-  return settings.startDate === null
-}
-
-/** Begin a program on a fresh document; returns false (unchanged) if one exists. */
-export function beginProgram(settings: Settings, startDate: ISODate, program: ProgramRef): boolean {
-  if (!canStartProgram(settings)) return false
-  settings.program = program
-  settings.startDate = startDate
-  const plan = settings.nextProgram?.program
-  if (plan?.suite === program.suite && plan.variant === program.variant) {
-    settings.nextProgram = null // used up (E50)
-  }
-  return true
-}
-
 type Round = Pick<AppState, 'settings' | 'workoutLogs' | 'scheduleOps'>
+
+const sameProgram = (a: ProgramRef, b: ProgramRef) => a.suite === b.suite && a.variant === b.variant
 
 /**
  * A round is open until it is archived. Clearing its start date keeps its logs
@@ -37,6 +16,26 @@ export function roundOpen(state: Round): boolean {
     state.scheduleOps.length > 0 ||
     Object.values(state.workoutLogs).some((log) => log.sessions.length > 0)
   )
+}
+
+/**
+ * Program-lifecycle invariant (US-084): a program exists exactly when
+ * `settings.startDate` is non-null, and starting never overwrites an existing
+ * program — re-anchoring day 1 is `setStartDate`, which the Settings UI gates
+ * behind a confirm when logged data exists. An open round without a start date
+ * can only go on as the program it is. Returns false (unchanged) when refused.
+ */
+export function beginProgram(state: Round, startDate: ISODate, program: ProgramRef): boolean {
+  const { settings } = state
+  const open = roundOpen(state)
+  if (settings.startDate !== null || (open && !sameProgram(program, settings.program))) return false
+  settings.program = program
+  settings.startDate = startDate
+  const plan = settings.nextProgram
+  if (!open && plan !== null && sameProgram(plan.program, program)) {
+    settings.nextProgram = null // used up (E50)
+  }
+  return true
 }
 
 /** The planned program, once it can start (E50). */

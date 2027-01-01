@@ -90,8 +90,11 @@ describe('audio library', () => {
   it('does not lose a file that is stored while the list is being read', async () => {
     await storeAudioFile('x3-mmx', mp3(7))
     useAudioLibrary.setState({ files: {} })
-    const loading = loadAudioLibrary()
-    await Promise.all([loading, storeAudioFile('x3-cvx', mp3(3))])
+    before = () => {
+      before = null
+      useAudioLibrary.setState({ files: { 'x3-cvx': { size: 3 } } }) // finished in between
+    }
+    await loadAudioLibrary()
     expect(sizes()).toEqual({ 'x3-cvx': 3, 'x3-mmx': 7 })
   })
 

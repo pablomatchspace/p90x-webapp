@@ -20,10 +20,13 @@ const KIND_ICONS = { video: MonitorPlay, audio: Headphones } as const
 export function MediaLinks({
   workoutKey,
   workoutName,
+  programDayId,
   ownAudioButton = false,
 }: {
   workoutKey: string
   workoutName: string
+  /** the day the screen is about, so the audio counts for it */
+  programDayId?: string
   /** the screen has its own way to start the stored audio (E49) */
   ownAudioButton?: boolean
 }) {
@@ -43,7 +46,7 @@ export function MediaLinks({
         <button
           type="button"
           aria-label={`Play ${workoutName} audio`}
-          onClick={() => void playWorkoutAudio(workoutKey, workoutName)}
+          onClick={() => void playWorkoutAudio(workoutKey, workoutName, programDayId)}
           className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
         >
           <Play className="h-4 w-4" aria-hidden />

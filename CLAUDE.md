@@ -17,11 +17,12 @@ TypeScript, Zustand + Immer state, Zod-validated import, Tailwind, hand-rolled S
 charts, `vite-plugin-pwa`.
 
 A program exists exactly when `settings.startDate` is non-null — the schedule is
-`materialize(program, startDate, ops)`, nothing is stored. So there are four ways
-one comes into being: `startProgram` (the `/start` screen, no import), import,
-backup restore, and restoring an archived round (E28). `startProgram` refuses to
-overwrite an existing program; moving day 1 afterwards is `setStartDate`, which
-Settings guards behind a confirm. Completed rounds live in the top-level `archivedRounds`
+`materialize(program, startDate, ops)`, nothing is stored. So there are five ways
+one comes into being: `startProgram` (the `/start` screen, no import), a date in
+Settings (`setStartDate`, the last program once more), import, backup restore, and
+restoring an archived round (E28). `startProgram` refuses to overwrite an existing
+program or to start another one on a round that only lost its start date; moving
+day 1 afterwards is `setStartDate`, which Settings guards behind a confirm. Completed rounds live in the top-level `archivedRounds`
 archive (raw inputs + a frozen snapshot of the round-scoped SETUP inputs) —
 `completeRound` archives and resets (weigh-ins stay in the one `bodyLog`, E46), and reports/comparisons recompute from the
 snapshot so later Settings changes never rewrite history.
@@ -81,8 +82,8 @@ src/state/      store.ts (Zustand+Immer + lifecycle events), actions/* per-conte
                 (barrel actions.ts; all mutations funnel through useStore.getState().mutate,
                 invariants live in src/lib), selectors.ts, ports.ts (clock + wiring contracts), persist.ts,
                 audioLibrary.ts + workoutAudio.ts (audio files in IndexedDB and their player, E48)
-src/features/   screens by area: start, today, schedule, workouts, body, dashboard, more
-src/components/ Layout, Page, NoProgramCard, ErrorBoundary, SystemBanners, LineChart, UpdateToast (+ swBridge)
+src/features/   screens by area: start, today, schedule, workouts, body, dashboard, rounds, more
+src/components/ Layout, Page, NoProgramCard, OpenRoundCard, ErrorBoundary, SystemBanners, LineChart, UpdateToast (+ swBridge)
 src/data/       templates.json + catalog.json — generated from the workbook by tools/, never hand-edited
                 programs/<id>.json — BODi library (E43), authored from docs/requirements/programs/<id>.md
                 and checked by programLibrary.test.ts; ids and move names are in user data, never rename them
@@ -199,6 +200,6 @@ run **CodeQL** and, on `main`, **Deploy to GitHub Pages**. Dependabot is enabled
 ## Schema changes
 
 State is a single versioned JSON document (`schemaVersion`). If you change its
-shape, bump the version and add a migration in `src/lib/migrations.ts` — loading
+shape, bump the version and add a migration in `src/lib/shared/migrations.ts` — loading
 an old/corrupt document must degrade to a clean empty state with a recovery
 offer, never a crash or silent data loss.

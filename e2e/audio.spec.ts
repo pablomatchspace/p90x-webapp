@@ -191,5 +191,12 @@ test('the guided play screen offers stored audio, also without any link', async 
   await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
   await page.goto('#/workouts/plyometrics/play/d002')
   await page.getByRole('button', { name: 'Play Plyometrics audio' }).click()
-  await expect(dock(page)).toContainText('Plyometrics')
+  await expect(dock(page)).toContainText(/0:0[1-9] \//)
+
+  // this timeline has no video times: the timer runs next to the audio
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(page.getByRole('timer', { name: 'Segment time remaining' })).toBeVisible()
+  await expect(dock(page).getByRole('button', { name: 'Pause audio' })).toBeVisible()
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await expect(dock(page).getByRole('button', { name: 'Pause audio' })).toBeVisible()
 })

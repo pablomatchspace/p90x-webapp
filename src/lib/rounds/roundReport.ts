@@ -32,7 +32,7 @@ export interface RoundData {
  * A restored round (E28) can have had another program in the middle: the
  * weigh-ins of a round that started later and was archived earlier are not its own.
  */
-function withoutInnerRounds(
+export function withoutInnerRounds(
   bodyLog: BodyEntry[],
   startDate: ISODate,
   archivedBefore: readonly ArchivedRound[],

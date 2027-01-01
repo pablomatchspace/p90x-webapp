@@ -147,6 +147,83 @@ test('after a stop and a reload, the moves done go on with the audio', async ({ 
   await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
 })
 
+test('going on in the middle counts nothing that was not heard', async ({ page }) => {
+  await startP90X3(page)
+  await loadCvx(page, 2095)
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  const dock = page.getByRole('region', { name: 'Workout audio' })
+  await expect(dock).toContainText('/ 34:55')
+  await page.getByLabel('Audio position').fill('1500')
+  await expect(dock).toContainText(/25:0[1-9] \//)
+  for (const again of ['stop', 'reload']) {
+    if (again === 'stop') await page.getByRole('button', { name: 'Stop', exact: true }).click()
+    else {
+      await page.waitForTimeout(600) // the document is saved 300 ms after the last change
+      await page.reload()
+    }
+    await page.getByRole('button', { name: 'Start with audio' }).click()
+    await expect(dock).toContainText(/25:(0[2-9]|[1-5]\d) \//)
+    await expect(page.getByText(/· 0 of \d+ moves done/)).toBeVisible()
+  }
+})
+
+test('a stop in the last minute keeps the moves, a reload on the summary the corrections', async ({
+  page,
+}) => {
+  await startP90X3(page)
+  await loadCvx(page, 2095)
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  const dock = page.getByRole('region', { name: 'Workout audio' })
+  await expect(dock).toContainText('/ 34:55')
+  await page.getByLabel('Audio position').fill('134')
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible({ timeout: 10_000 })
+  await page.getByLabel('Audio position').fill('2045')
+  await expect(dock).toContainText(/34:0[5-9] \//)
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(dock).toContainText(/34:\d\d \//)
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
+
+  await page.getByLabel('Audio position').fill('2074')
+  await expect(page.getByRole('heading', { name: /^Workout complete/ })).toBeVisible({
+    timeout: 10_000,
+  })
+  await expect(dock.getByRole('button', { name: 'Pause audio' })).toBeVisible() // its last words
+  await page.getByRole('checkbox', { name: 'Press Jack' }).uncheck()
+  await page.getByRole('checkbox', { name: 'March and Reach' }).check()
+  await expect.poll(() => savedMoves(page)).toEqual(['march-and-reach'])
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
+  await page.waitForTimeout(600)
+  expect(await savedMoves(page)).toEqual(['march-and-reach'])
+})
+
+test('a workout heard for one day does not complete another one', async ({ page }) => {
+  await startP90X3(page)
+  await loadCvx(page, 2078)
+  // the workout is not on today's calendar, so this screen knows no day
+  await page.goto('#/workouts/x3-cvx')
+  await page.getByRole('button', { name: 'Play CVX audio' }).click()
+  const dock = page.getByRole('region', { name: 'Workout audio' })
+  await expect(dock).toContainText('/ 34:38')
+  await page.getByLabel('Audio position').fill('2070')
+  await expect(dock.getByRole('button', { name: 'Play audio' })).toBeVisible({ timeout: 15_000 })
+  await dock.getByRole('button', { name: 'Close audio' }).click()
+  await page.goto('#/workouts/x3-cvx/play/d012')
+  await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(dock).toContainText(/0:0\d \/ 34:38/)
+
+  // started for day 12, it is not day 5's audio
+  await page.goto(CVX)
+  await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
+  await expect(dock).toBeVisible()
+  await page.goto('#/workouts/x3-cvx/play/d012')
+  await expect(page.getByText(/^This screen follows the workout audio/)).toBeVisible()
+})
+
 test('Back takes a mistaken Skip back', async ({ page }) => {
   await startP90X3(page)
   await loadCvx(page, 300)

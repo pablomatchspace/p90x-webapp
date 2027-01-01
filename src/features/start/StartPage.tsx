@@ -1,9 +1,16 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
-import { compareISO, formatLong, isISODate, todayISO, type ProgramRef } from '@/lib/shared'
+import {
+  compareISO,
+  formatLong,
+  isISODate,
+  programLabel,
+  todayISO,
+  type ProgramRef,
+} from '@/lib/shared'
 import { startProgram } from '@/state/actions'
-import { useReadyPlan, useSettings } from '@/state/selectors'
+import { useReadyPlan, useRoundOpen, useSettings } from '@/state/selectors'
 import { ProgramPicker } from './ProgramPicker'
 
 const primaryButton =
@@ -21,6 +28,8 @@ export function StartPage() {
   const navigate = useNavigate()
   // E50: the planned program is the starting point; a planned date in the past is today
   const planned = useReadyPlan()
+  /** logs without a start date: only the date is missing, the program stays */
+  const open = useRoundOpen()
   const [date, setDate] = useState(() => {
     const today = todayISO()
     return planned !== null && compareISO(planned.startDate, today) > 0 ? planned.startDate : today
@@ -88,18 +97,21 @@ export function StartPage() {
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold">Which program?</h2>
-          <ProgramPicker value={program} onChange={setProgram} />
+          <h2 className="text-base font-semibold">
+            {open ? `Going on with ${programLabel(program)}` : 'Which program?'}
+          </h2>
+          {open ? null : <ProgramPicker value={program} onChange={setProgram} />}
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-            The program is locked for the round — to change it later, complete or delete the round
-            on Rounds.
+            {open
+              ? 'The logs of this round are still here. To start another program, set the date first, then archive the round on Rounds.'
+              : 'The program is locked for the round — to change it later, complete or delete the round on Rounds.'}
           </p>
         </Card>
 
         <Card>
           <div className="flex flex-wrap items-center gap-3">
             <button type="submit" disabled={!valid} className={primaryButton}>
-              Start program
+              {open ? 'Go on' : 'Start program'}
             </button>
             <Link to="/more/data" className={secondaryButton}>
               Import data instead

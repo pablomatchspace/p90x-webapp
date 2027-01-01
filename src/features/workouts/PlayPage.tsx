@@ -27,8 +27,10 @@ import { useAudioLibrary } from '@/state/audioLibrary'
 import { useFeature, useSchedule, useSettings, useWorkoutSessions } from '@/state/selectors'
 import {
   audioPosition,
+  claimAudioRun,
   closeAudio,
-  forgetAudioRun,
+  closeWorkoutAudio,
+  finishAudioRun,
   pauseAudio,
   playWorkoutAudio,
   resumeAudio,
@@ -68,10 +70,19 @@ const ghostBtn =
  * clock, beep or voice runs.
  */
 export function PlayPage() {
+  const { key = '', programDayId = '' } = useParams<{ key: string; programDayId: string }>()
+  // another workout or day is another run of this screen
+  return <PlayScreen key={`${key}/${programDayId}`} workoutKey={key} programDayId={programDayId} />
+}
+
+function PlayScreen({
+  workoutKey: key,
+  programDayId,
+}: {
+  workoutKey: string
+  programDayId: string
+}) {
   useAudioFeature()
-  const params = useParams<{ key: string; programDayId: string }>()
-  const key = params.key ?? ''
-  const programDayId = params.programDayId ?? ''
   const suite = useSettings().program.suite
   const valid = hasWorkoutIn(suite, key)
 
@@ -133,20 +144,25 @@ export function PlayPage() {
   const [idx, setIdx] = useState(0)
   const [playback, setPlayback] = useState<PlaybackState | null>(null)
   const [nowTick, setNowTick] = useState(() => Date.now())
-  const [ended, setEnded] = useState(false)
-  /** the timer's marks, and the athlete's own corrections in the summary */
+  /** what ran to its end; the summary shows from then on */
+  const [finished, setFinished] = useState<'timer' | 'audio' | null>(null)
   const [doneMap, setDoneMap] = useState<Map<string, boolean>>(() => new Map())
 
   const player = usePlayer()
+  const run = useAudioRun(key)
   const stored = useAudioLibrary((s) => s.files[key] !== undefined)
   const playerOn = useFeature('workoutAudio')
   const canFollow = playerOn && stored && segments[0]?.at !== undefined
-  const following = canFollow && player.workoutKey === key && !player.failed
+  // the loaded audio counts for the day it was started for; without one, for this
+  const following =
+    canFollow &&
+    player.workoutKey === key &&
+    !player.failed &&
+    (run?.day === programDayId || run?.day === null)
   const spot = following && timeline !== null ? segmentAt(timeline, player.time) : null
 
   // E49: the browser keeps which stretches of the audio were played, also while
   // another screen is open or the phone is locked; the moves follow from that.
-  const run = useAudioRun(key)
   const heard = useMemo(
     () =>
       timeline === null || run === undefined || !canFollow
@@ -154,9 +170,26 @@ export function PlayPage() {
         : heardMoves(timeline, run.heard, following ? player.time : Infinity, run.duration),
     [timeline, run, canFollow, following, player.time],
   )
-  const finished = ended || (heard?.over === true && day !== undefined)
-  const isDone = (id: string) => doneMap.get(id) ?? heard?.done.has(id) ?? false
-  const doneIds = loggedIds.filter(isDone).join('\n')
+  const over = heard?.over === true
+  /** show the summary of what was heard; the run is over with it */
+  const finishAudio = (done: Set<string>) => {
+    setDoneMap(new Map(loggedIds.map((id) => [id, done.has(id)])))
+    setFinished('audio')
+  }
+  // also when the audio came to its end on another screen and was closed there
+  if (over && finished === null && day !== undefined && run?.day === programDayId) {
+    finishAudio(heard.done)
+  }
+  useEffect(() => {
+    if (following && !over) claimAudioRun(key, programDayId)
+  }, [following, over, key, programDayId])
+  // The run ends when the summary appears, so a reload cannot save it again over
+  // the athlete's corrections; its audio (the video's last words) when it is left.
+  useEffect(() => {
+    if (finished !== 'audio') return
+    finishAudioRun(key)
+    return () => closeWorkoutAudio(key)
+  }, [finished, key])
 
   // E16/E17 engine opts: each segment's work duration is authored; a null
   // duration (untimed rep drill) passes straight through so the engine enters
@@ -230,7 +263,7 @@ export function PlayPage() {
           }
         }
       }
-      if (result.event === 'sequence-finished') setEnded(true)
+      if (result.event === 'sequence-finished') setFinished('timer')
       setPlayback(result.state)
     },
     [segments, settings.player.voiceCues],
@@ -257,13 +290,6 @@ export function PlayPage() {
     }, 200)
     return () => clearInterval(id)
   }, [playback, opts, segments.length, isLastOfInstance, markInstance, commitResult])
-
-  // Leaving the summary ends the run: the next visit must not save it again, and
-  // the next time the workout starts from the beginning.
-  useEffect(() => {
-    if (!finished) return
-    return () => forgetAudioRun(key)
-  }, [finished, key])
 
   useWakeLock(playback !== null || (following && player.playing))
 
@@ -294,15 +320,15 @@ export function PlayPage() {
   // Persist the per-jump done/skipped log when the summary appears and on every
   // checklist correction (Q21c). Raw user input — allowed under "never store derived".
   useEffect(() => {
-    if (!finished || loggedIds.length === 0) return
-    const done = new Set(doneIds.split('\n'))
-    const record = Object.fromEntries(loggedIds.map((id) => [id, done.has(id)]))
+    if (finished === null || loggedIds.length === 0) return
+    const record: Record<string, boolean> = {}
+    for (const id of loggedIds) record[id] = doneMap.get(id) === true
     setExerciseDone(key, programDayId, record)
-  }, [finished, doneIds, loggedIds, key, programDayId])
+  }, [finished, doneMap, loggedIds, key, programDayId])
 
   // Auto-mark completion at sequence-finished when the setting is on (Q17).
   useEffect(() => {
-    if (finished && settings.player.autoMarkDone && session?.completion !== 'yes') {
+    if (finished !== null && settings.player.autoMarkDone && session?.completion !== 'yes') {
       setCompletionStatus(key, programDayId, 'yes')
     }
   }, [finished, settings.player.autoMarkDone, session?.completion, key, programDayId])
@@ -315,8 +341,7 @@ export function PlayPage() {
 
   const onPlay = () => {
     unlockAudio() // from the tap: the cues fire from timers, which can't unlock audio
-    forgetAudioRun(key)
-    setEnded(false)
+    setFinished(null)
     setDoneMap(new Map())
     const now = Date.now()
     setNowTick(now)
@@ -326,18 +351,21 @@ export function PlayPage() {
     setPlayback(startPlayback(idx, segments[idx].seconds, now))
   }
   const onPlayWithAudio = async () => {
-    setEnded(false)
+    setFinished(null)
     setDoneMap(new Map())
-    await playWorkoutAudio(key, def.name)
+    await playWorkoutAudio(key, def.name, programDayId)
     if (idx > 0) seekAudioTo(segments[idx].at ?? 0)
     // left after the last move last time
     else if (segmentAt({ segments }, audioPosition()) === null) seekAudioTo(0)
+    setIdx(0) // a choice for this start only
   }
   const onSkipAudio = () => {
     const next = spot === null ? undefined : segments[spot.index + 1]
     if (next?.at !== undefined && next.at < (player.duration || Infinity))
       return seekAudioTo(next.at)
-    setEnded(true)
+    finishAudio(
+      run === undefined ? new Set() : heardMoves(timeline, run.heard, Infinity, run.duration).done,
+    )
     closeAudio()
   }
   /** back to the start of this move, or to the one before when it has just begun */
@@ -370,7 +398,7 @@ export function PlayPage() {
   const onStop = () => {
     stopSpeech()
     setPlayback(null)
-    setEnded(false)
+    setFinished(null)
   }
 
   const toggleAutoMark = () => updatePlayerSettings({ autoMarkDone: !settings.player.autoMarkDone })
@@ -379,13 +407,13 @@ export function PlayPage() {
     updatePlayerSettings({ voiceCues: !settings.player.voiceCues })
   }
 
-  const toggleJump = (id: string) => setDoneMap((m) => new Map(m).set(id, !isDone(id)))
+  const toggleJump = (id: string) => setDoneMap((m) => new Map(m).set(id, m.get(id) !== true))
 
   const markYes = () => setCompletionStatus(key, programDayId, 'yes')
 
   // ── Summary (sequence-finished) ───────────────────────────────────────────
-  if (finished) {
-    const doneCount = loggedIds.filter(isDone).length
+  if (finished !== null) {
+    const doneCount = loggedIds.filter((id) => doneMap.get(id) === true).length
     const autoMarked = settings.player.autoMarkDone
     const alreadyYes = session?.completion === 'yes'
     return (
@@ -407,7 +435,7 @@ export function PlayPage() {
                 <label className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
-                    checked={isDone(id)}
+                    checked={doneMap.get(id) === true}
                     onChange={() => toggleJump(id)}
                     className="h-4 w-4 rounded border-zinc-300 text-red-600 focus:ring-red-500"
                   />
@@ -673,13 +701,18 @@ export function PlayPage() {
         {/* E27: launch/relaunch the session video/audio deeplink — kept visible
             during playback too, so the athlete can reopen media mid-session. */}
         <div className="mt-3 flex flex-wrap items-center gap-2 empty:hidden">
-          <MediaLinks workoutKey={key} workoutName={def.name} ownAudioButton={canFollow} />
+          <MediaLinks
+            workoutKey={key}
+            workoutName={def.name}
+            programDayId={programDayId}
+            ownAudioButton={canFollow}
+          />
         </div>
 
         {following ? (
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-            This screen follows the workout audio · {loggedIds.filter(isDone).length} of{' '}
-            {loggedIds.length} moves done.
+            This screen follows the workout audio · {heard?.done.size ?? 0} of {loggedIds.length}{' '}
+            moves done.
           </p>
         ) : null}
 
@@ -738,7 +771,8 @@ export function PlayPage() {
                 Voice cues
               </button>
               <span>
-                · Auto-mark sets YES at the end; voice cues speak the next exercise aloud.
+                · Auto-mark sets YES at the end; with the timer, voice cues speak the next exercise
+                aloud.
               </span>
             </div>
           </div>

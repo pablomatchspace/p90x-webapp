@@ -5,7 +5,7 @@ import { Card, Page } from '@/components/Page'
 import { workoutMinutes } from '@/lib/nutrition'
 import { calendarFile, upcomingWorkoutDays } from '@/lib/schedule'
 import { formatLong, todayISO } from '@/lib/shared'
-import { useSchedule } from '@/state/selectors'
+import { useSchedule, useSettings } from '@/state/selectors'
 
 const REMINDERS: { value: string; minutes: number | null; label: string }[] = [
   { value: '0', minutes: 0, label: 'At the start' },
@@ -24,6 +24,7 @@ const field =
  */
 export function RemindersPage() {
   const schedule = useSchedule()
+  const { yoga } = useSettings()
   const [time, setTime] = useState('07:00')
   const [reminder, setReminder] = useState('0')
   if (schedule === null) {
@@ -42,7 +43,8 @@ export function RemindersPage() {
       from: today,
       time,
       reminderMinutes: REMINDERS.find((r) => r.value === reminder)?.minutes ?? null,
-      minutesOf: workoutMinutes,
+      // Yoga X can be set to the 30-minute P90X3 one
+      minutesOf: (key) => (key === 'yoga-x' && yoga === 'x3' ? 30 : workoutMinutes(key)),
       stamp: `${new Date().toISOString().slice(0, 19).replace(/[-:]/g, '')}Z`,
     })
     const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }))
