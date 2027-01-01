@@ -27,6 +27,9 @@ describe('gearFor', () => {
       'iu-primer-endurance',
       'iu-primer-bodyweight',
       'iu-primer-liit',
+      'iu-overdrive-4',
+      'iu-overdrive-5',
+      'iu-overdrive-6',
       'iu-recovery-1',
       'iu-recovery-2',
     ]) {

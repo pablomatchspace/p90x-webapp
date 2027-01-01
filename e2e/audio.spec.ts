@@ -86,7 +86,7 @@ test('files stay after a reload, and the audio goes on where it was', async ({ p
   await page.getByRole('button', { name: /^Play W1D1 .* audio$/ }).click()
   await expect(dock(page)).toContainText('/ 2:00')
   await dock(page).getByLabel('Audio position').fill('30')
-  await expect(dock(page)).toContainText(/0:3\d \//)
+  await expect(dock(page)).toContainText(/0:3[1-9] \//)
   await page.waitForTimeout(600) // the document is saved 300 ms after the last change
 
   await page.reload()

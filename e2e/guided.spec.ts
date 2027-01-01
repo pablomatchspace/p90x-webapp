@@ -200,29 +200,38 @@ test('a stop in the last minute keeps the moves, a reload on the summary the cor
   expect(await savedMoves(page)).toEqual(['march-and-reach'])
 })
 
-test('a workout heard for one day does not complete another one', async ({ page }) => {
-  await startP90X3(page)
-  await loadCvx(page, 2078)
-  // the workout is not on today's calendar, so this screen knows no day
-  await page.goto('#/workouts/x3-cvx')
-  await page.getByRole('button', { name: 'Play CVX audio' }).click()
-  const dock = page.getByRole('region', { name: 'Workout audio' })
-  await expect(dock).toContainText('/ 34:38')
-  await page.getByLabel('Audio position').fill('2070')
-  await expect(dock.getByRole('button', { name: 'Play audio' })).toBeVisible({ timeout: 15_000 })
-  await dock.getByRole('button', { name: 'Close audio' }).click()
-  await page.goto('#/workouts/x3-cvx/play/d012')
-  await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
-  await page.getByRole('button', { name: 'Start with audio' }).click()
-  await expect(dock).toContainText(/0:0\d \/ 34:38/)
+for (const kept of [false, true])
+  test(`audio started without a day, ${kept ? 'kept open' : 'closed'} at its end`, async ({
+    page,
+  }) => {
+    await startP90X3(page)
+    await loadCvx(page, 2078)
+    // the workout is not on today's calendar, so this screen knows no day
+    await page.goto('#/workouts/x3-cvx')
+    await page.getByRole('button', { name: 'Play CVX audio' }).click()
+    const dock = page.getByRole('region', { name: 'Workout audio' })
+    await expect(dock).toContainText('/ 34:38')
+    await page.getByLabel('Audio position').fill('2070')
+    await expect(dock.getByRole('button', { name: 'Play audio' })).toBeVisible({ timeout: 15_000 })
+    // still in the dock, it belongs to the play screen that is opened; closed, to none
+    if (kept) {
+      await page.goto('#/workouts/x3-cvx/play/d012')
+      await expect(page.getByRole('heading', { name: /^Workout complete/ })).toBeVisible()
+      return
+    }
+    await dock.getByRole('button', { name: 'Close audio' }).click()
+    await page.goto('#/workouts/x3-cvx/play/d012')
+    await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
+    await page.getByRole('button', { name: 'Start with audio' }).click()
+    await expect(dock).toContainText(/0:0\d \/ 34:38/)
 
-  // started for day 12, it is not day 5's audio
-  await page.goto(CVX)
-  await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
-  await expect(dock).toBeVisible()
-  await page.goto('#/workouts/x3-cvx/play/d012')
-  await expect(page.getByText(/^This screen follows the workout audio/)).toBeVisible()
-})
+    // started for day 12, it is not day 5's audio
+    await page.goto(CVX)
+    await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
+    await expect(dock).toBeVisible()
+    await page.goto('#/workouts/x3-cvx/play/d012')
+    await expect(page.getByText(/^This screen follows the workout audio/)).toBeVisible()
+  })
 
 test('Back takes a mistaken Skip back', async ({ page }) => {
   await startP90X3(page)
@@ -267,6 +276,28 @@ test('the end of the audio is the end of the workout, once', async ({ page }) =>
   await page.getByRole('button', { name: 'Start with audio' }).click()
   await expect(dock).toContainText(/0:0\d \/ 34:36/)
   await expect(page.getByText(/· 0 of \d+ moves done/)).toBeVisible()
+})
+
+test('hearing a part again takes no saved move back', async ({ page }) => {
+  await startP90X3(page)
+  await loadCvx(page, 2078)
+  await page.goto(CVX)
+  const dock = page.getByRole('region', { name: 'Workout audio' })
+  for (const from of ['134', '2074']) {
+    await page.getByRole('button', { name: 'Start with audio' }).click()
+    await expect(dock).toContainText('/ 34:38')
+    await page.getByLabel('Audio position').fill(from)
+    if (from === '134') {
+      await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible({ timeout: 10_000 })
+      await page.getByLabel('Audio position').fill('2074')
+    }
+    await expect(page.getByRole('heading', { name: /^Workout complete/ })).toBeFocused({
+      timeout: 15_000,
+    })
+    await expect(page.getByText(/^Moves done 1 of \d+/)).toBeVisible()
+    await page.goto('#/today')
+    await page.goto(CVX)
+  }
 })
 
 test('Skip after the last move shows the summary', async ({ page }) => {

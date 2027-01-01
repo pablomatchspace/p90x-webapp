@@ -31,6 +31,7 @@ export function StartPage() {
   /** logs without a start date: only the date is missing, the program stays */
   const open = useRoundOpen()
   const [date, setDate] = useState(() => {
+    if (open) return '' // today would move every logged day; only the athlete knows the old date
     const today = todayISO()
     return planned !== null && compareISO(planned.startDate, today) > 0 ? planned.startDate : today
   })
@@ -44,8 +45,8 @@ export function StartPage() {
         <Card>
           <h2 className="font-semibold">Program already started</h2>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            Day 1 is {formatLong(settings.startDate)}. You can move the start date in Settings, or
-            clear everything from More &rarr; Data.
+            Day 1 is {formatLong(settings.startDate)}. You can move the start date in Settings. To
+            start another program, archive this round on Rounds first.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link to="/today" className={primaryButton}>
@@ -70,13 +71,17 @@ export function StartPage() {
   }
 
   return (
-    <Page title="Start a program" subtitle="One date is all it takes">
+    <Page
+      title={open ? 'Set the start date' : 'Start a program'}
+      subtitle={open ? 'Your logs are still here' : 'One date is all it takes'}
+    >
       <form onSubmit={submit} className="flex flex-col gap-4">
         <Card>
           <h2 className="text-base font-semibold">When is day 1?</h2>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            Pick the date of your first workout. Past dates are fine — you&rsquo;ll land
-            mid-program.
+            {open
+              ? 'Pick the date of the first workout of this round. Every log moves with it.'
+              : 'Pick the date of your first workout. Past dates are fine — you’ll land mid-program.'}
           </p>
           <input
             type="date"

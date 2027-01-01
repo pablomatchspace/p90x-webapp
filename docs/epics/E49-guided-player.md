@@ -23,7 +23,8 @@ In the nine library programs of E43 and E44, 102 of 451 scheduled workouts could
 | Done while following | Derived from the stretches of audio that were played (`audio.played`), so it is right with another screen open or the phone locked. A move counts when it was heard to its end. Jumping over it says nothing; leaving one of its rounds half-way takes it back |
 | Skip and Back while following | They move the audio. Skip on the last move ends the workout and its audio |
 | The end | The last move was heard to its end, or as far as the file goes. The run ends when the summary appears, so a reload cannot save it again over the athlete's corrections; leaving the summary puts the audio away |
-| Which day | The audio counts for the day it was started for: Today, focus and play know it. Started from a screen that does not, it counts for the play screen that is opened while it plays |
+| Which day | The audio counts for the day it was started for: Today, focus and play know it. Started from a screen that does not, it counts for the play screen that is opened while it is in the dock |
+| Hearing a part again | Takes no saved move back: the summary starts from the moves that were done before |
 | Timer and audio together | P90X and Generation Next have no video times, so there the timer runs next to the audio and never touches it |
 
 ## 3. Design

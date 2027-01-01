@@ -254,6 +254,32 @@ describe('what was heard', () => {
 })
 
 describe('the player', () => {
+  it('keeps a position asked for while the stored file is still being read', async () => {
+    const starting = audio.playWorkoutAudio('x3-cvx', 'CVX', 'd005')
+    audio.seekAudioTo(120)
+    await starting
+    FakeAudio.last.ready(600)
+    expect(FakeAudio.last.currentTime).toBe(120)
+  })
+
+  it('shows where it will go on while the stored file is still being read', async () => {
+    await start('x3-cvx', 'd005')
+    FakeAudio.last.run(300)
+    audio.closeAudio()
+    const starting = audio.playWorkoutAudio('x3-cvx', 'CVX', 'd005')
+    expect(audio.usePlayer.getState().time).toBe(300)
+    await starting
+  })
+
+  it('starts a shorter file at 0:00 when the old one was left further on', async () => {
+    await start('x3-cvx', 'd005')
+    FakeAudio.last.run(500)
+    audio.closeAudio()
+    await audio.playWorkoutAudio('x3-cvx', 'CVX', 'd005')
+    FakeAudio.last.ready(400)
+    expect(FakeAudio.last.currentTime).toBe(0)
+  })
+
   it('goes to a position asked for before the file is loaded, without counting the way', async () => {
     await audio.playWorkoutAudio('x3-cvx', 'CVX', 'd005')
     audio.seekAudioTo(120)

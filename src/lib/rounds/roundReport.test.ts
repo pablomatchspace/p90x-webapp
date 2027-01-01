@@ -208,7 +208,7 @@ describe('round data normalizers', () => {
       archivedAt: '2026-03-29T12:00:00Z',
     }
     const dates = (data: RoundData | null) => data?.bodyLog.map((e) => e.date)
-    const own = ['2026-01-30', '2026-02-02', '2026-04-02'] // it was still running on Feb 2
+    const own = ['2026-01-30', '2026-04-02'] // from Feb 2 on it was the other one
 
     const state = emptyState()
     state.settings.startDate = '2026-01-05'

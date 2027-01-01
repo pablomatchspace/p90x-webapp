@@ -66,6 +66,8 @@ test('the last weight and the all-time best of a move follow into the next progr
   const row = page.getByRole('listitem').filter({ hasText: 'Upright Row' })
   await expect(row).toContainText('20 × 12')
   await expect(row).toContainText('MAX BUILT · Jan 14, 2026 · logged 2 times')
+  await page.getByLabel('Find a move').fill('up-right row')
+  await expect(row).toBeVisible() // hyphens and spaces do not matter
   await page.getByLabel('Find a move').fill('nothing like this')
   await expect(page.getByText('No move matches that name.')).toBeVisible()
 })

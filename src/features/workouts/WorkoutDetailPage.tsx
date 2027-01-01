@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
 import { getWorkout, hasWorkoutIn, todayISO } from '@/lib/shared'
 import { workoutOccurrences } from '@/lib/schedule'
@@ -46,17 +47,7 @@ export function WorkoutDetailPage() {
   if (schedule === null) {
     return (
       <Page title={def.name} subtitle={STYLE_LABELS[def.style]} actions={backLink}>
-        <Card>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Import your data first — the log grid needs the program calendar.
-          </p>
-          <Link
-            to="/more/data"
-            className="mt-3 inline-block rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
-          >
-            Go to Import
-          </Link>
-        </Card>
+        <NoProgramCard hint="The log needs a program with a start date." />
       </Page>
     )
   }

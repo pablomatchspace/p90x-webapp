@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
 import { LineChart, type ChartSeries } from '@/components/LineChart'
 import { movingAverage } from '@/lib/shared'
@@ -84,17 +85,7 @@ export function StrengthProgressPage() {
   if (schedule === null) {
     return (
       <Page title="Strength progression" subtitle="Net score per exercise across the weeks">
-        <Card>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Import your program to chart strength progression.
-          </p>
-          <Link
-            to="/more/data"
-            className="mt-3 inline-block rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
-          >
-            Go to Import
-          </Link>
-        </Card>
+        <NoProgramCard hint="Start a program to chart your strength week by week." />
       </Page>
     )
   }

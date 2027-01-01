@@ -140,6 +140,16 @@ describe('whose weigh-in is it? (one body log for every program, E46)', () => {
 })
 
 describe('applySnapshot', () => {
+  it('keeps a height and an age that were entered after the round was archived', () => {
+    const settings = { ...emptyState().settings, height: meters(1.8), age: 40 }
+    const round = buildArchivedRound(
+      { ...liveDoc(), settings: { ...liveDoc().settings, height: null, age: null } },
+      { id: 'r1', archivedAt: 't', label: 'L' },
+    )
+    applySnapshot(settings, round)
+    expect(settings).toMatchObject({ height: 1.8, age: 40, startWeight: 82 })
+  })
+
   it('writes the archived SETUP inputs back to settings', () => {
     const doc = liveDoc()
     const round = buildArchivedRound(doc, { id: 'r1', archivedAt: 't', label: 'L' })

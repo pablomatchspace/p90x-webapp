@@ -56,7 +56,7 @@ test('a plan waits while the round before it only lost its start date', async ({
   await page.goto('#/more/settings')
   await page.getByLabel('Start date').fill('')
   await page.getByRole('button', { name: 'Clear start date' }).click()
-  for (const screen of ['#/today', '#/rounds']) {
+  for (const screen of ['#/today', '#/rounds', '#/workouts/mb-chest-1', '#/progress']) {
     await page.goto(screen)
     await expect(page.getByRole('heading', { name: 'Your round has no start date' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Start LIIFT4' })).toHaveCount(0)
@@ -66,6 +66,7 @@ test('a plan waits while the round before it only lost its start date', async ({
   await page.getByRole('link', { name: 'Set the start date' }).click()
   await expect(page.getByRole('heading', { name: 'Going on with MAX BUILT' })).toBeVisible()
   await expect(page.getByRole('radio')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Go on' })).toBeDisabled() // no date is offered
   await page.getByLabel('Start date').fill('2026-01-12')
   await page.getByRole('button', { name: 'Go on' }).click()
   await page.goto('#/workouts/mb-chest-1?day=d001')

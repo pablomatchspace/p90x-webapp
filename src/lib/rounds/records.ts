@@ -139,7 +139,7 @@ export function joinHistories(a: MoveHistory, b: MoveHistory): MoveHistory {
 
 /** What an exercise's fields can hint at from before the day being logged. */
 export interface EarlierSessions {
-  /** the move's newest session, whatever program or workout it was in */
+  /** the move's newest session, whatever program or workout it was in; for a weight move, one with a weight */
   last: MoveSession
   /** the newest one of this very row of this workout */
   sameRow: MoveSession | null
@@ -154,12 +154,15 @@ export function earlierSessions(
   const before = (history.get(moveKey(exercise))?.sessions ?? []).filter(
     (s) => compareISO(s.date, date) < 0,
   )
-  const last = before.at(-1)
+  const weighed = (s: MoveSession) => s.sets.some((set) => set.assist !== null)
+  const withWeight = moveKind(exercise) === 'weight' ? before.findLast(weighed) : undefined
+  const last = withWeight ?? before.at(-1)
   if (last === undefined) return null
   const sameRow =
     before.findLast((s) => s.workoutKey === workoutKey && s.exerciseId === exercise.id) ?? null
   // on one date, this row knows better than the other row of the same move
-  return { last: sameRow?.date === last.date ? sameRow : last, sameRow }
+  const better = sameRow?.date === last.date && (withWeight === undefined || weighed(sameRow))
+  return { last: better ? sameRow : last, sameRow }
 }
 
 /**

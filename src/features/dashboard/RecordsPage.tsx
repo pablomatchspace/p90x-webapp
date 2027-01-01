@@ -32,8 +32,9 @@ export function RecordsPage() {
         .sort((a, b) => a.record.name.localeCompare(b.record.name)),
     [history],
   )
-  const wanted = query.trim().toLowerCase()
-  const shown = records.filter(({ record }) => record.name.toLowerCase().includes(wanted))
+  // "push up", "pushup" and "Push-Up" are the same to whoever types it
+  const letters = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  const shown = records.filter(({ record }) => letters(record.name).includes(letters(query)))
 
   return (
     <Page title="Personal records" subtitle="Your best set of every move, across all programs">

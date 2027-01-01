@@ -118,7 +118,8 @@ function player(): HTMLAudioElement {
   }
   // Not before the metadata: Chrome would count everything up to there as played.
   audio.addEventListener('loadedmetadata', () => {
-    if (startAt > 0) audio.currentTime = startAt
+    // a shorter file than the one that was left starts over
+    if (startAt > 0 && !(startAt >= audio.duration - 1)) audio.currentTime = startAt
   })
   audio.addEventListener('timeupdate', () => {
     const { workoutKey } = usePlayer.getState()
@@ -189,14 +190,15 @@ export async function playWorkoutAudio(
       left !== undefined && same ? left : { day, time: 0, duration: 0, heard: [], at: Date.now() }
     saveRun(workoutKey, { ...run, at: Date.now() })
     heardBefore = run.heard
+    const ended = run.duration > 0 && run.duration - run.time < 1
+    startAt = ended ? 0 : run.time // set now: Skip or the slider may move it while the file is read
+    usePlayer.setState({ time: startAt })
     const blob = await audioBlob(workoutKey)
     if (turn !== mine) return // closed or changed meanwhile
     if (blob === null) {
       usePlayer.setState({ failed: true })
       return
     }
-    const ended = run.duration > 0 && run.duration - run.time < 1
-    startAt = ended ? 0 : run.time
     url = URL.createObjectURL(blob)
     audio.src = url
     lockScreenControls(title)
@@ -224,7 +226,7 @@ export function pauseAudio(): void {
 }
 
 /** Where the audio is, in seconds; while the file is loading, where it will start. */
-export function audioPosition(): number {
+function audioPosition(): number {
   if (element === null) return 0
   return Number.isNaN(element.duration) ? startAt : element.currentTime
 }

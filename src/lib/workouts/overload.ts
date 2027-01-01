@@ -1,4 +1,4 @@
-import { getWorkout, type CatalogExercise } from '@/lib/shared'
+import { compareISO, getWorkout, type CatalogExercise } from '@/lib/shared'
 import { materialize, type ProgramDay } from '@/lib/schedule'
 import type { ArchivedRound, ScoringSettings, Session } from '@/lib/shared'
 import { exerciseHistory } from './history'
@@ -62,8 +62,10 @@ export function archiveLatestNets(
 ): Map<string, number> | null {
   const exercises = getWorkout(workoutKey).exercises ?? []
   const nets = new Map<string, number>()
-  for (let r = rounds.length - 1; r >= 0 && nets.size < exercises.length; r--) {
-    const round = rounds[r]
+  // by start date: a round that was restored and archived again is not the newest
+  const newestFirst = [...rounds].reverse().sort((a, b) => compareISO(b.startDate, a.startDate))
+  for (const round of newestFirst) {
+    if (nets.size >= exercises.length) break
     const schedule = materialize(round.program, round.startDate, round.scheduleOps)
     const { occurrences, sessions } = exerciseHistory(schedule, workoutKey, round.workoutLogs)
     if (sessions.size === 0) continue

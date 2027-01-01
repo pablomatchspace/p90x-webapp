@@ -542,7 +542,7 @@
       "style": "completion",
       "minutes": 38,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-upper-strength-4",
@@ -671,7 +671,7 @@
       "style": "completion",
       "minutes": 43,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-upper-strength-5",
@@ -816,7 +816,7 @@
       "style": "completion",
       "minutes": 43,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-upper-strength-6",

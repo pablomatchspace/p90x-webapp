@@ -218,6 +218,26 @@ describe('earlierSessions', () => {
     expect(hint('incline-press')).toEqual([15, 20])
     expect(hint('incline-press-2')).toEqual([6, 40])
   })
+
+  it('a row without a weight of its own hints at the other row of the move', () => {
+    const beast = run('body-beast', '2026-01-05', {
+      'bb-bulk-chest': {
+        sessions: [
+          {
+            programDayId: dayOf('body-beast', 'bb-bulk-chest'),
+            entries: {
+              'incline-press': { rounds: [{ reps: 15, assist: 25 }] },
+              'incline-press-2': { rounds: [{ reps: 6, assist: null }] },
+            },
+          },
+        ],
+      },
+    })
+    const row = exercise('bb-bulk-chest', 'incline-press-2')
+    const earlier = earlierSessions(moveHistory([beast]), 'bb-bulk-chest', row, '2026-12-01')
+    expect(earlierValue(earlier, row, 0, 'assist')).toBe(25)
+    expect(earlierValue(earlier, row, 0, 'reps')).toBe(6)
+  })
 })
 
 describe('bestSet', () => {
@@ -292,6 +312,18 @@ describe('earlierValue (ghost of a move from another workout or program)', () =>
     expect(row?.last.workoutKey).toBe('l4-w8d1')
     expect(earlierValue(row, press, 0, 'reps')).toBe(10)
     expect(earlierValue(row, press, 0, 'assist')).toBe(40)
+  })
+
+  it('takes the last session that has a weight, when the newest one has only reps', () => {
+    const week8 = session(dayOf('liift4', 'l4-w8d1'), 'chest-press', [12, null])
+    const since = run('liift4', '2026-01-05', { 'l4-w8d1': { sessions: [week8] } })
+    const all = moveHistory([liift4, since])
+    const row = earlierSessions(all, 'mb-chest-1', press, '2026-12-01')
+    expect(row?.last.date).toBe('2026-01-05')
+    expect(earlierValue(row, press, 0, 'assist')).toBe(20)
+    // no weight at all so far: the newest session, for its reps
+    const bare = earlierSessions(moveHistory([since]), 'mb-chest-1', press, '2026-12-01')
+    expect(bare?.last.workoutKey).toBe('l4-w8d1')
   })
 
   it('is null without an earlier session', () => {
