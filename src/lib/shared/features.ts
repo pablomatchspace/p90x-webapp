@@ -16,6 +16,7 @@ export const FEATURE_KEYS = [
   'notes',
   'calculators',
   'trends',
+  'records',
   'ffmi',
   'nutrition',
   'gear',
@@ -76,6 +77,13 @@ export const FEATURES: readonly FeatureDef[] = [
     title: 'Trends and strength progress',
     description:
       'Links to the Body trends and Strength progress charts from the dashboard and reports.',
+    group: 'sections',
+  },
+  {
+    key: 'records',
+    title: 'Personal records',
+    description:
+      'The More → Personal records page, and the last weight and all-time best of a move from earlier programs while you log. Your logs are kept.',
     group: 'sections',
   },
   {

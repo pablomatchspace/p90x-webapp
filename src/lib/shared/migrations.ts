@@ -172,6 +172,40 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => void> = {
   // week 13. Only accepts more, so nothing to convert — the bump makes an older
   // app ask for an update instead of calling such a document corrupt.
   15: () => {},
+  // v16 → v17 (E46): weigh-ins belong to the athlete, not to a round — each
+  // archived round's bodyLog joins the one top-level log. Of two entries for a
+  // date the newer log's values win (live, then the latest archive) and the
+  // older one only fills what is missing. Anything malformed is carried along
+  // or left in place of the log, so the final Zod validation still rejects it.
+  16: (doc) => {
+    const logs: unknown[] = []
+    for (const round of Array.isArray(doc.archivedRounds) ? doc.archivedRounds : []) {
+      if (typeof round !== 'object' || round === null || !('bodyLog' in round)) continue
+      logs.push(round.bodyLog)
+      delete round.bodyLog
+    }
+    logs.push(doc.bodyLog)
+    const broken = logs.find((log) => !Array.isArray(log))
+    if (broken !== undefined) {
+      doc.bodyLog = broken
+      return
+    }
+    const byDate = new Map<unknown, Record<string, unknown>>()
+    const odd: unknown[] = []
+    for (const entry of logs.flat()) {
+      if (typeof entry !== 'object' || entry === null) {
+        odd.push(entry)
+        continue
+      }
+      const newer = Object.entries(entry).filter(([, value]) => value !== null)
+      const date = (entry as { date?: unknown }).date
+      byDate.set(date, { ...entry, ...byDate.get(date), ...Object.fromEntries(newer) })
+    }
+    doc.bodyLog = [
+      ...[...byDate.values()].sort((a, b) => (String(a.date) < String(b.date) ? -1 : 1)),
+      ...odd,
+    ]
+  },
 }
 
 export function migrateToCurrent(raw: unknown): MigrationResult {

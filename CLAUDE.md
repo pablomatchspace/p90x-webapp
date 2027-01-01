@@ -22,7 +22,7 @@ backup restore, and restoring an archived round (E28). `startProgram` refuses to
 overwrite an existing program; moving day 1 afterwards is `setStartDate`, which
 Settings guards behind a confirm. Completed rounds live in the top-level `archivedRounds`
 archive (raw inputs + a frozen snapshot of the round-scoped SETUP inputs) —
-`completeRound` archives and resets, and reports/comparisons recompute from the
+`completeRound` archives and resets (weigh-ins stay in the one `bodyLog`, E46), and reports/comparisons recompute from the
 snapshot so later Settings changes never rewrite history.
 
 ## Non-negotiable rules

@@ -1,5 +1,6 @@
 import type { CatalogExercise } from '@/lib/shared'
 import { previousValue } from '@/lib/schedule'
+import { earlierValue, type MoveSession } from '@/lib/rounds'
 import type { ProgramDay } from '@/lib/schedule'
 import type { Session } from '@/lib/shared'
 import { setRoundValue } from '@/state/actions'
@@ -9,7 +10,7 @@ import { NumberField } from './NumberField'
 /**
  * The editable rounds of one exercise in one session — shared by the grid and
  * focus mode. Ghost prefill comes from the latest earlier occurrence with data
- * (US-042); the round-2 header tints red/green with the drop verdict for Excel
+ * (US-042), else from the move's last session anywhere (E46); the round-2 header tints red/green with the drop verdict for Excel
  * color parity (US-041).
  */
 export function RoundInputs({
@@ -21,6 +22,7 @@ export function RoundInputs({
   session,
   drop,
   rounds,
+  earlier = null,
 }: {
   workoutKey: string
   exercise: CatalogExercise
@@ -33,6 +35,8 @@ export function RoundInputs({
   drop: boolean | null
   /** subset of 0-based rounds to render; omitted = all (grid view) */
   rounds?: number[]
+  /** E46: the move's last session in any workout or program, for fields this history leaves empty */
+  earlier?: MoveSession | null
 }) {
   const programDayId = occurrences[occIndex].programDayId
   const entry = session?.entries?.[exercise.id]
@@ -43,7 +47,10 @@ export function RoundInputs({
       <NumberField
         label={fieldAria(exercise, round, name)}
         value={entry?.rounds[round]?.[name] ?? null}
-        prev={previousValue(occurrences, sessions, occIndex, exercise.id, round, name)}
+        prev={
+          previousValue(occurrences, sessions, occIndex, exercise.id, round, name) ??
+          earlierValue(earlier, exercise, workoutKey, round, name)
+        }
         step={name === 'assist' && kind === 'weight' ? 2.5 : 1}
         onChange={(value) =>
           setRoundValue(workoutKey, programDayId, exercise.id, round, name, value)

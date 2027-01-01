@@ -25,6 +25,7 @@ import {
 } from '@/state/actions'
 import {
   useExerciseHistory,
+  useMoveHistory,
   useFeature,
   useSchedule,
   useScoringSettings,
@@ -35,8 +36,10 @@ import { useStore } from '@/state/store'
 import { QuoteCard } from '@/features/dashboard/QuoteCard'
 import { MediaLinks } from './MediaLinks'
 import { focusSteps, resumeIndex } from '@/lib/workouts'
-import { SECONDARY_LABELS } from './entryLabels'
+import { lastSetsBefore, moveKey, newBests } from '@/lib/rounds'
+import { formatSet, SECONDARY_LABELS } from './entryLabels'
 import { RoundInputs } from './entryUi'
+import { MoveHints } from './MoveHints'
 import { GearList } from './GearList'
 import { TimerCard } from './TimerCard'
 import {
@@ -97,6 +100,8 @@ export function FocusPage() {
   const schedule = useSchedule()
   // E43: `occurrences`/`sessions` are the history to look back on (exerciseHistory)
   const { occurrences, sessions } = useExerciseHistory(key)
+  const moves = useMoveHistory()
+  const recordsOn = useFeature('records')
   const session = useWorkoutSessions(key).get(programDayId)
   const scoring = useScoringSettings()
   const [idx, setIdx] = useState(() => resumeIndex(steps, session))
@@ -279,6 +284,15 @@ export function FocusPage() {
   if (finished) {
     const totals = sessionTotals(session, def as WorkoutDef, scoring)
     const anyHistory = exercises.some((e) => historyNets(e.id, occIndex - 1).length > 0)
+    // E46: the same moves in earlier programs — this workout can be new while they are not
+    const anyEarlier =
+      recordsOn &&
+      exercises.some(
+        (e) =>
+          session?.entries?.[e.id] !== undefined &&
+          moves.get(moveKey(e))?.sessions.some((s) => s.date < day.date),
+      )
+    const bests = recordsOn ? newBests(moves, exercises, day.date) : []
     const prs = exercises.filter((e) => {
       const current = scoreExercise(session?.entries?.[e.id], e, scoring).net
       if (current === null) return false
@@ -321,7 +335,9 @@ export function FocusPage() {
           </p>
           <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
             {!anyHistory
-              ? 'First logged session — every rep sets the baseline.'
+              ? anyEarlier
+                ? 'First time you log this workout in this program.'
+                : 'First logged session — every rep sets the baseline.'
               : prs.length === 0
                 ? 'No PRs this time — the baseline holds.'
                 : `${prs.length} PR${prs.length === 1 ? '' : 's'} vs last time: ${prs
@@ -329,6 +345,12 @@ export function FocusPage() {
                     .map((e) => e.name)
                     .join(', ')}${prs.length > 4 ? '…' : ''}`}
           </p>
+          {bests.length > 0 ? (
+            <p className="mt-2 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+              New all-time best:{' '}
+              {bests.map((b) => `${b.name} ${formatSet(b.best, b.kind)}`).join(', ')}
+            </p>
+          ) : null}
           {targeted.length > 0 ? (
             <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
               Targets beaten:{' '}
@@ -420,6 +442,14 @@ export function FocusPage() {
                   : ''}
           </p>
         ) : null}
+        {recordsOn ? (
+          <MoveHints
+            history={moves}
+            exercise={exercise}
+            date={day.date}
+            showLast={historyNets(exercise.id, occIndex - 1).length === 0}
+          />
+        ) : null}
         {prior !== undefined &&
         ((prior.reps ?? null) !== null || (prior.assist ?? null) !== null) ? (
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -440,6 +470,7 @@ export function FocusPage() {
             session={session}
             drop={result.drop}
             rounds={step.rounds}
+            earlier={recordsOn ? lastSetsBefore(moves, exercise, day.date) : null}
           />
         </div>
 

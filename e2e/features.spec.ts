@@ -33,7 +33,7 @@ test('the Features page lists every switchable feature, all on by default', asyn
   await page.getByRole('link', { name: /^Features\b/ }).click()
   await expect(page.getByRole('heading', { name: 'Features', exact: true })).toBeVisible()
   const switches = page.getByRole('switch')
-  await expect(switches).toHaveCount(13)
+  await expect(switches).toHaveCount(14)
   for (const sw of await switches.all()) await expect(sw).toHaveAttribute('aria-checked', 'true')
   for (const group of ['Sections', 'Cards and aids', 'Workout player']) {
     await expect(page.getByRole('heading', { name: group })).toBeVisible()

@@ -52,10 +52,16 @@ const longFmt = new Intl.DateTimeFormat(undefined, {
   day: 'numeric',
 })
 const shortFmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' })
+const dateFmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' })
 
 /** e.g. "Mon, Jul 6" */
 export function formatLong(iso: ISODate): string {
   return longFmt.format(fromISO(iso))
+}
+
+/** e.g. "Jul 6, 2026" — for dates that can be from another year */
+export function formatDate(iso: ISODate): string {
+  return dateFmt.format(fromISO(iso))
 }
 
 /** e.g. "Jul 6" */

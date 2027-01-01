@@ -353,7 +353,8 @@ describe('round lifecycle (E28 US-143)', () => {
     expect(settings.startDate).toBeNull()
     expect(scheduleOps).toEqual([])
     expect(workoutLogs).toEqual({})
-    expect(bodyLog).toEqual([])
+    // E46: weigh-ins belong to the athlete, not to the round
+    expect(bodyLog.map((e) => e.date)).toEqual(['2026-01-06', '2026-03-30'])
     expect(archivedRounds).toHaveLength(1)
     const round = archivedRounds[0]
     expect(round.label).toBe('Round 1')
@@ -361,7 +362,7 @@ describe('round lifecycle (E28 US-143)', () => {
     expect(round.startDate).toBe('2026-01-05')
     expect(round.scheduleOps).toHaveLength(1)
     expect(round.workoutLogs['chest-back'].sessions).toHaveLength(1)
-    expect(round.bodyLog).toHaveLength(2)
+    expect('bodyLog' in round).toBe(false)
     expect(round.snapshot).toMatchObject({
       height: meters(1.8),
       startWeight: kg(82),
@@ -406,6 +407,25 @@ describe('round lifecycle (E28 US-143)', () => {
     restoreRound(useStore.getState().data.archivedRounds[0].id)
     const after = JSON.parse(JSON.stringify(useStore.getState().data))
     expect(after).toEqual(before)
+  })
+
+  it('restoring a round keeps the weigh-ins logged since it ended (E46)', () => {
+    liveRound()
+    completeRound()
+    upsertBodyEntry('2026-04-20', { weight: kg(78) })
+    restoreRound(useStore.getState().data.archivedRounds[0].id)
+    expect(useStore.getState().data.bodyLog.map((e) => e.date)).toEqual([
+      '2026-01-06',
+      '2026-03-30',
+      '2026-04-20',
+    ])
+  })
+
+  it('deleting a round keeps its weigh-ins (E46)', () => {
+    liveRound()
+    completeRound()
+    deleteRound(useStore.getState().data.archivedRounds[0].id)
+    expect(useStore.getState().data.bodyLog).toHaveLength(2)
   })
 
   it('refuses to restore while a program is running', () => {

@@ -1,6 +1,6 @@
 import { computeAdherence, type Adherence } from '@/lib/schedule'
 import { deriveBody } from '@/lib/body'
-import { compareISO, type ISODate } from '@/lib/shared'
+import { compareISO, toISO, type ISODate } from '@/lib/shared'
 import { progressTracksFor, type ProgramRef, type WorkoutStyle } from '@/lib/shared'
 import { sessionsByDay, workoutProgression, workoutTotalTrend, type TopMover } from '@/lib/workouts'
 import { materialize, type Schedule } from '@/lib/schedule'
@@ -49,13 +49,18 @@ export function liveRoundData(state: AppState): RoundData | null {
   }
 }
 
-export function archivedRoundData(round: ArchivedRound): RoundData {
+/**
+ * A round's weigh-ins are the body log's entries up to the day it was archived
+ * (E46) — one that ended early must not read those of the program after it.
+ */
+export function archivedRoundData(round: ArchivedRound, bodyLog: BodyEntry[]): RoundData {
+  const archivedOn = toISO(new Date(round.archivedAt))
   return {
     program: round.program,
     startDate: round.startDate,
     scheduleOps: round.scheduleOps,
     workoutLogs: round.workoutLogs,
-    bodyLog: round.bodyLog,
+    bodyLog: bodyLog.filter((e) => compareISO(e.date, archivedOn) <= 0),
     snapshot: round.snapshot,
   }
 }

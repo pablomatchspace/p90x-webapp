@@ -59,6 +59,13 @@ interface LineChartProps {
   ariaLabel: string
 }
 
+/** An 8px band label cut to what its band has room for (about 4.4px a character). */
+function fitLabel(label: string, width: number): string {
+  const room = Math.floor(width / 4.4)
+  if (label.length <= room) return label
+  return room < 3 ? '' : `${label.slice(0, room - 1).trimEnd()}…`
+}
+
 const W = 340
 const H = 200
 const M = { top: 10, right: 48, bottom: 22, left: 36 }
@@ -211,8 +218,10 @@ export function LineChart({
             />
           ),
         )}
-        {bands.map((b) =>
-          b.label === undefined || b.x0 > xMax || b.x1 < xMin ? null : (
+        {bands.map((b) => {
+          if (b.label === undefined || b.x0 > xMax || b.x1 < xMin) return null
+          const label = fitLabel(b.label, sx(Math.min(b.x1, xMax)) - sx(Math.max(b.x0, xMin)))
+          return label === '' ? null : (
             <text
               key={`band-label-${b.x0}`}
               x={(sx(Math.max(b.x0, xMin)) + sx(Math.min(b.x1, xMax))) / 2}
@@ -220,10 +229,10 @@ export function LineChart({
               textAnchor="middle"
               className="fill-zinc-400 text-[8px] dark:fill-zinc-500"
             >
-              {b.label}
+              {label}
             </text>
-          ),
-        )}
+          )
+        })}
 
         {ticks.map((t) => (
           <g key={`y${t}`}>

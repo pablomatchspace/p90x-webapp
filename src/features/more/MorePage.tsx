@@ -9,6 +9,7 @@ import {
   Quote,
   Settings,
   Timer,
+  Trophy,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
@@ -36,6 +37,13 @@ const items: MoreItem[] = [
     icon: Archive,
     title: 'Rounds',
     desc: 'End-of-round report, archive, round-over-round',
+  },
+  {
+    to: '/records',
+    icon: Trophy,
+    title: 'Personal records',
+    desc: 'Your best set of every move, across all programs',
+    feature: 'records',
   },
   {
     to: '/more/sync',
