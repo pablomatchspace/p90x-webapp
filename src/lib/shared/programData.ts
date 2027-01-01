@@ -1,7 +1,13 @@
 import catalogJson from '@/data/catalog.json'
 import gennextJson from '@/data/gennext.json'
 import templatesJson from '@/data/templates.json'
-import { isLibrarySuite, LIBRARY, type Effort, type LibrarySuite } from './programLibrary'
+import {
+  isLibrarySuite,
+  LIBRARY,
+  type Effort,
+  type LibrarySuite,
+  type LongSuite,
+} from './programLibrary'
 
 /**
  * Static program assets generated from the P90Xcel workbook by
@@ -77,6 +83,7 @@ export type ProgramRef =
   | { suite: 'p90x'; variant: 'classic' | 'lean' }
   | { suite: 'gennext'; variant: 'standard' }
   | { suite: LibrarySuite; variant: 'standard' }
+  | { suite: LongSuite; variant: 'long' }
 export type ProgramSuite = ProgramRef['suite']
 export type ProgramVariant = ProgramRef['variant']
 
@@ -84,7 +91,7 @@ const catalog = catalogJson as { workouts: WorkoutDef[] }
 const templates = templatesJson as Record<'classic' | 'lean', TemplateDay[]>
 const gennext = gennextJson as { workouts: WorkoutDef[]; template: TemplateDay[] }
 
-const VARIANT_LABELS: Record<ProgramVariant, string> = {
+const VARIANT_LABELS: Record<Exclude<ProgramVariant, 'long'>, string> = {
   classic: 'Classic',
   lean: 'Lean',
   standard: 'Generation Next',
@@ -113,16 +120,28 @@ export function hasWorkout(key: string): boolean {
 
 export function getTemplate(program: ProgramRef): TemplateDay[] {
   if (program.suite === 'p90x') return templates[program.variant]
-  return program.suite === 'gennext' ? gennext.template : LIBRARY[program.suite].template
+  return program.suite === 'gennext' ? gennext.template : libraryCalendar(program).template
+}
+
+/** The calendar a library program runs on: its main one, or the long one (E47). */
+function libraryCalendar(program: ProgramRef): { phases: string[]; template: TemplateDay[] } {
+  const library = LIBRARY[program.suite as LibrarySuite]
+  return (program.variant === 'long' ? library.long : undefined) ?? library
 }
 
 /** "Phase 2", a library program's own phase name ("Shred It"), or null without phases (E42/E43). */
 export function phaseLabel(program: ProgramRef, phase: number | null): string | null {
   if (phase === null) return null
-  return isLibrarySuite(program.suite) ? LIBRARY[program.suite].phases[phase - 1] : `Phase ${phase}`
+  return isLibrarySuite(program.suite)
+    ? libraryCalendar(program).phases[phase - 1]
+    : `Phase ${phase}`
 }
 
 export function programLabel(program: ProgramRef): string {
+  if (program.variant === 'long') {
+    const { label, long } = LIBRARY[program.suite]
+    return `${label}, ${long?.label}`
+  }
   return isLibrarySuite(program.suite)
     ? LIBRARY[program.suite].label
     : VARIANT_LABELS[program.variant]

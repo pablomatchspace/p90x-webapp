@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { FEATURE_KEYS } from './features'
 import { isHttpUrl } from './links'
-import { LIBRARY_SUITES } from './programLibrary'
+import { LIBRARY_SUITES, LONG_SUITES } from './programLibrary'
 import { bodyFractionSchema, kgSchema, metersSchema } from './units'
 
 /**
@@ -9,7 +9,7 @@ import { bodyFractionSchema, kgSchema, metersSchema } from './units'
  * (scores, penalties, BMI, adherence…) is recomputed by pure functions, mirroring
  * the Excel design where formulas derive everything from entered cells (PRD §8).
  */
-export const SCHEMA_VERSION = 17
+export const SCHEMA_VERSION = 18
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD')
 
@@ -45,6 +45,7 @@ export const programRefSchema = z.union([
   z.object({ suite: z.literal('p90x'), variant: z.enum(['classic', 'lean']) }),
   z.object({ suite: z.literal('gennext'), variant: z.literal('standard') }),
   z.object({ suite: z.enum(LIBRARY_SUITES), variant: z.literal('standard') }),
+  z.object({ suite: z.enum(LONG_SUITES), variant: z.literal('long') }),
 ])
 
 export const settingsSchema = z.object({

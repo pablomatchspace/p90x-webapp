@@ -1,0 +1,677 @@
+{
+  "id": "insanity-unhinged",
+  "label": "INSANITY: Unhinged",
+  "trainer": "TODO",
+  "hint": "TODO",
+  "rolling": true,
+  "workouts": [
+    {
+      "key": "iu-upper-power-1",
+      "name": "Upper Body Power 1",
+      "group": "Upper Body Power",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-metcon-1",
+      "name": "Metabolic Conditioning 1",
+      "group": "Metabolic Conditioning",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-engine-1",
+      "name": "Engine Work 1",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 30,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-1",
+      "name": "Overdrive 1",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-1",
+      "name": "Upper Body Strength 1",
+      "group": "Upper Body Strength",
+      "style": "completion",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-competition-1",
+      "name": "Competition Day 1",
+      "group": "Competition Day",
+      "style": "completion",
+      "minutes": 44,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-power-2",
+      "name": "Upper Body Power 2",
+      "group": "Upper Body Power",
+      "style": "completion",
+      "minutes": 30,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-metcon-2",
+      "name": "Metabolic Conditioning 2",
+      "group": "Metabolic Conditioning",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-engine-2",
+      "name": "Engine Work 2",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 30,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-2",
+      "name": "Overdrive 2",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-2",
+      "name": "Upper Body Strength 2",
+      "group": "Upper Body Strength",
+      "style": "completion",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-competition-2",
+      "name": "Competition Day 2",
+      "group": "Competition Day",
+      "style": "completion",
+      "minutes": 45,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-power-3",
+      "name": "Upper Body Power 3",
+      "group": "Upper Body Power",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-metcon-3",
+      "name": "Metabolic Conditioning 3",
+      "group": "Metabolic Conditioning",
+      "style": "completion",
+      "minutes": 40,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-engine-3",
+      "name": "Engine Work 3",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 36,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-3",
+      "name": "Overdrive 3",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 37,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-3",
+      "name": "Upper Body Strength 3",
+      "group": "Upper Body Strength",
+      "style": "completion",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-competition-3",
+      "name": "Competition Day 3",
+      "group": "Competition Day",
+      "style": "completion",
+      "minutes": 46,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-power-4",
+      "name": "Upper Body Power 4",
+      "group": "Upper Body Power",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-metcon-4",
+      "name": "Metabolic Conditioning 4",
+      "group": "Metabolic Conditioning",
+      "style": "completion",
+      "minutes": 39,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-engine-4",
+      "name": "Engine Work 4",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 37,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-4",
+      "name": "Overdrive 4",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 38,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-4",
+      "name": "Upper Body Strength 4",
+      "group": "Upper Body Strength",
+      "style": "completion",
+      "minutes": 41,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-competition-4",
+      "name": "Competition Day 4",
+      "group": "Competition Day",
+      "style": "completion",
+      "minutes": 47,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-power-5",
+      "name": "Upper Body Power 5",
+      "group": "Upper Body Power",
+      "style": "completion",
+      "minutes": 38,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-metcon-5",
+      "name": "Metabolic Conditioning 5",
+      "group": "Metabolic Conditioning",
+      "style": "completion",
+      "minutes": 45,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-engine-5",
+      "name": "Engine Work 5",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-5",
+      "name": "Overdrive 5",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 43,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-5",
+      "name": "Upper Body Strength 5",
+      "group": "Upper Body Strength",
+      "style": "completion",
+      "minutes": 47,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-competition-5",
+      "name": "Competition Day 5",
+      "group": "Competition Day",
+      "style": "completion",
+      "minutes": 48,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-power-6",
+      "name": "Upper Body Power 6",
+      "group": "Upper Body Power",
+      "style": "completion",
+      "minutes": 39,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-metcon-6",
+      "name": "Metabolic Conditioning 6",
+      "group": "Metabolic Conditioning",
+      "style": "completion",
+      "minutes": 45,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-engine-6",
+      "name": "Engine Work 6",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-6",
+      "name": "Overdrive 6",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 43,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-6",
+      "name": "Upper Body Strength 6",
+      "group": "Upper Body Strength",
+      "style": "completion",
+      "minutes": 48,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-competition-6",
+      "name": "Competition Day 6",
+      "group": "Competition Day",
+      "style": "completion",
+      "minutes": 48,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-push-pull",
+      "name": "Primer: Push + Pull",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 23,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-power",
+      "name": "Primer: Power",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 24,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-endurance",
+      "name": "Primer: Endurance",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 23,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-heavy-strength",
+      "name": "Primer: Heavy Strength",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 22,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-bodyweight",
+      "name": "Primer: Bodyweight Challenge",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 21,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-liit",
+      "name": "Primer: LIIT",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 22,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-recovery-1",
+      "name": "Recovery 1",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 24,
+      "effort": "mobility",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-recovery-2",
+      "name": "Recovery 2",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 23,
+      "effort": "mobility",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-game-day",
+      "name": "Game Day",
+      "group": "Game Day",
+      "style": "completion",
+      "minutes": 65,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    }
+  ],
+  "weeks": [
+    {
+      "days": [
+        "iu-upper-power-1",
+        "iu-metcon-1",
+        "iu-engine-1",
+        "iu-overdrive-1",
+        "iu-upper-strength-1",
+        "iu-competition-1",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-2",
+        "iu-metcon-2",
+        "iu-engine-2",
+        "iu-overdrive-2",
+        "iu-upper-strength-2",
+        "iu-competition-2",
+        "iu-recovery-2"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-3",
+        "iu-metcon-3",
+        "iu-engine-3",
+        "iu-overdrive-3",
+        "iu-upper-strength-3",
+        "iu-competition-3",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "recovery": true,
+      "days": [
+        "iu-primer-push-pull",
+        "iu-primer-power",
+        "iu-primer-endurance",
+        "iu-primer-heavy-strength",
+        "iu-primer-bodyweight",
+        "iu-primer-liit",
+        "iu-recovery-2"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-4",
+        "iu-metcon-4",
+        "iu-engine-4",
+        "iu-overdrive-4",
+        "iu-upper-strength-4",
+        "iu-competition-4",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-5",
+        "iu-metcon-5",
+        "iu-engine-5",
+        "iu-overdrive-5",
+        "iu-upper-strength-5",
+        "iu-competition-5",
+        "iu-recovery-2"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-6",
+        "iu-metcon-6",
+        "iu-engine-6",
+        "iu-overdrive-6",
+        "iu-upper-strength-6",
+        "iu-competition-6",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "days": ["iu-game-day"]
+    }
+  ],
+  "long": {
+    "label": "100 days",
+    "phases": ["Phase 1", "Phase 2", "Phase 3"],
+    "weeks": [
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-1",
+          "iu-metcon-1",
+          "iu-engine-1",
+          "iu-overdrive-1",
+          "iu-upper-strength-1",
+          "iu-competition-1",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-1",
+          "iu-metcon-1",
+          "iu-engine-1",
+          "iu-overdrive-1",
+          "iu-upper-strength-1",
+          "iu-competition-1",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-2",
+          "iu-metcon-2",
+          "iu-engine-2",
+          "iu-overdrive-2",
+          "iu-upper-strength-2",
+          "iu-competition-2",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-2",
+          "iu-metcon-2",
+          "iu-engine-2",
+          "iu-overdrive-2",
+          "iu-upper-strength-2",
+          "iu-competition-2",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 1,
+        "recovery": true,
+        "days": [
+          "iu-primer-push-pull",
+          "iu-primer-power",
+          "iu-primer-endurance",
+          "iu-primer-heavy-strength",
+          "iu-primer-bodyweight",
+          "iu-primer-liit",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-3",
+          "iu-metcon-3",
+          "iu-engine-3",
+          "iu-overdrive-3",
+          "iu-upper-strength-3",
+          "iu-competition-3",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-3",
+          "iu-metcon-3",
+          "iu-engine-3",
+          "iu-overdrive-3",
+          "iu-upper-strength-3",
+          "iu-competition-3",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-4",
+          "iu-metcon-4",
+          "iu-engine-4",
+          "iu-overdrive-4",
+          "iu-upper-strength-4",
+          "iu-competition-4",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-4",
+          "iu-metcon-4",
+          "iu-engine-4",
+          "iu-overdrive-4",
+          "iu-upper-strength-4",
+          "iu-competition-4",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 2,
+        "recovery": true,
+        "days": [
+          "iu-primer-push-pull",
+          "iu-primer-power",
+          "iu-primer-endurance",
+          "iu-primer-heavy-strength",
+          "iu-primer-bodyweight",
+          "iu-primer-liit",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-5",
+          "iu-metcon-5",
+          "iu-engine-5",
+          "iu-overdrive-5",
+          "iu-upper-strength-5",
+          "iu-competition-5",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-5",
+          "iu-metcon-5",
+          "iu-engine-5",
+          "iu-overdrive-5",
+          "iu-upper-strength-5",
+          "iu-competition-5",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-6",
+          "iu-metcon-6",
+          "iu-engine-6",
+          "iu-overdrive-6",
+          "iu-upper-strength-6",
+          "iu-competition-6",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-6",
+          "iu-metcon-6",
+          "iu-engine-6",
+          "iu-overdrive-6",
+          "iu-upper-strength-6",
+          "iu-competition-6",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": ["iu-primer-liit", "iu-game-day"]
+      }
+    ]
+  }
+}

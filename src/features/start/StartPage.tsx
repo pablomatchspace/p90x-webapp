@@ -2,11 +2,31 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
 import { formatLong, isISODate, todayISO } from '@/lib/shared'
-import { getTemplate, getWorkout, LIBRARY, LIBRARY_SUITES, type ProgramRef } from '@/lib/shared'
+import {
+  getTemplate,
+  getWorkout,
+  LIBRARY,
+  LIBRARY_SUITES,
+  LONG_SUITES,
+  programLabel,
+  type LibrarySuite,
+  type ProgramRef,
+} from '@/lib/shared'
 import { startProgram } from '@/state/actions'
 import { useSettings } from '@/state/selectors'
 
-const PROGRAMS: { value: ProgramRef; label: string; hint: string }[] = [
+interface ProgramOption {
+  value: ProgramRef
+  label: string
+  hint: string
+}
+
+function libraryOption(value: Extract<ProgramRef, { suite: LibrarySuite }>): ProgramOption {
+  const { trainer, hint } = LIBRARY[value.suite]
+  return { value, label: programLabel(value), hint: `${trainer} — ${hint}` }
+}
+
+const PROGRAMS: ProgramOption[] = [
   {
     value: { suite: 'p90x', variant: 'classic' },
     label: 'P90X Classic',
@@ -23,11 +43,9 @@ const PROGRAMS: { value: ProgramRef; label: string; hint: string }[] = [
     hint: 'BODi 2026 — strength, athletic and recovery pillars, 7 days a week. Dumbbells, bench, foam roller.',
   },
   // E43: every program of the library, with the facts from its own file
-  ...LIBRARY_SUITES.map((suite) => ({
-    value: { suite, variant: 'standard' } as const,
-    label: LIBRARY[suite].label,
-    hint: `${LIBRARY[suite].trainer} — ${LIBRARY[suite].hint}`,
-  })),
+  ...LIBRARY_SUITES.map((suite) => libraryOption({ suite, variant: 'standard' })),
+  // E47: a longer calendar of the same program is a choice of its own
+  ...LONG_SUITES.map((suite) => libraryOption({ suite, variant: 'long' })),
 ]
 
 const isSame = (a: ProgramRef, b: ProgramRef) => a.suite === b.suite && a.variant === b.variant
