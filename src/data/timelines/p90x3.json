@@ -951,5 +951,82 @@
         ]
       }
     ]
+  },
+  "x3-ab-ripper": {
+    "length": "18:10",
+    "end": "17:51",
+    "sections": [
+      {
+        "name": "Ab Ripper",
+        "moves": [
+          "00:56-02:00 Tin Man Windmill | 10 reps: flat back, one hand down, other up, switch",
+          "02:26-03:58 Dolphin Hop | 15 reps: three hops in on the forearms, float back",
+          "04:28-06:17 C-Y Reach | 10 reps: lean back, turn and reach up, switch sides",
+          "06:43-07:53 Sphinx Crunch Hold | 10 reps: knee to same elbow, hold, switch legs",
+          "08:31-09:31 5-Way Abrinome | Straight legs to each hand and down the center",
+          "09:58-10:42 Hip Drop Twist — Right | 6 reps: two hip drops, then reach the weight under",
+          "10:57-11:43 Hip Drop Twist — Left | 6 reps: two hip drops, then reach the weight under",
+          "11:55-13:21 Bridge Burner | 10 reps: banana, up to boat, four twists with weight",
+          "13:56 Speed Bike | 100 reps, 10 slow and 10 fast; legs higher is easier"
+        ]
+      },
+      {
+        "name": "Burnout",
+        "moves": ["15:25-15:53 Speed Bike | 10 extra reps, slow, hold the last ones"]
+      },
+      {
+        "name": "Cool-Down",
+        "moves": [
+          "16:09 Lying Double Knee Pull | Knees to the armpits, rock gently",
+          "16:19 Bridge Stretch | Hips high, then roll down bone by bone",
+          "16:39 Spinal Twist — Right | Knees to the right, look left",
+          "16:58 Spinal Twist — Left | Knees to the left, look right",
+          "17:20 Cobra | Hands under the shoulders, chest up",
+          "17:42 Child's Pose"
+        ]
+      }
+    ]
+  },
+  "x3-cold-start": {
+    "length": "13:05",
+    "end": "12:42",
+    "sections": [
+      {
+        "name": "Get Moving",
+        "moves": [
+          "00:30 Lateral Run | Easy steps from side to side",
+          "01:03 Twist and Pivot | Elbows up, eyes forward",
+          "01:36-02:06 Safety Jack | Arms at shoulder height, hands and feet cross",
+          "02:17-02:48 Roman Lunge | Arms out, step back, look over the front leg side"
+        ]
+      },
+      {
+        "name": "Leg Swings",
+        "moves": [
+          "03:06-03:26 Side Leg Swing — Right | 10 reps across the body, hold a chair if needed",
+          "03:31 Front Leg Swing — Right | 10 reps: straight leg forward, bent knee back",
+          "03:50-04:06 Side Leg Swing — Left | 10 reps across the body, hold a chair if needed",
+          "04:12-04:27 Front Leg Swing — Left | 10 reps: straight leg forward, bent knee back"
+        ]
+      },
+      {
+        "name": "Salutation",
+        "moves": [
+          "04:41 Swenson Salutation | 3 rounds: open the chest, fold, up dog, down dog",
+          "06:51 Downward Dog | Pedal the feet: one heel down, other knee bent"
+        ]
+      },
+      {
+        "name": "Floor Mobility",
+        "moves": [
+          "08:14-08:29 Groiner Push-Up — Right | Right foot by the right hand, small push-ups",
+          "08:36-08:51 Groiner Push-Up — Left | Left foot by the left hand, small push-ups",
+          "09:10-09:33 Hip/Ham Stretch — Right | 5 reps: lunge forward, sit back to straight leg",
+          "09:40-10:14 Hip/Ham Stretch — Left | 5 reps: lunge forward, sit back to straight leg",
+          "10:24 Cat Dog | 6 reps: breathe in to arch, breathe out to round",
+          "12:00 Vinyasa | Down dog, up dog, 3 push-ups, down dog, stand up"
+        ]
+      }
+    ]
   }
 }
