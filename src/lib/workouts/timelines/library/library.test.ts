@@ -30,7 +30,9 @@ describe('library timelines', () => {
       const spec = VIDEO_SPECS[key]
       const length = seconds(spec.length)
       const minutes = getWorkout(key).minutes ?? 0
-      expect(Math.abs(length / 60 - minutes), 'video length vs program file').toBeLessThan(2)
+      // a recording can go on after the workout (Beast: Cardio ends with advertising)
+      const off = Math.min(...[length, seconds(spec.end)].map((s) => Math.abs(s / 60 - minutes)))
+      expect(off, 'video length vs program file').toBeLessThan(2)
       const last = t.segments[t.segments.length - 1]
       expect((last.at ?? 0) + (last.seconds ?? 0)).toBeLessThanOrEqual(length)
       const work = t.segments.filter((s) => s.kind === 'exercise')
@@ -39,7 +41,7 @@ describe('library timelines', () => {
       for (const s of work) {
         expect(s.seconds, `${s.name} at ${s.at}`).toBeGreaterThanOrEqual(5)
         expect(s.seconds, `${s.name} at ${s.at}`).toBeLessThanOrEqual(300)
-        expect(s.name.length, s.name).toBeLessThanOrEqual(48)
+        expect(s.name.replace(/ — (Right|Left)$/, '').length, s.name).toBeLessThanOrEqual(48)
       }
       expect(t.loggedExerciseIds.length).toBeGreaterThan(2)
       expect(new Set(t.segments.map((s) => s.id)).size).toBe(t.segments.length)

@@ -1,0 +1,47 @@
+{
+  "bb-cardio": {
+    "length": "40:52",
+    "end": "31:22",
+    "sections": [
+      {
+        "name": "Warm-Up",
+        "moves": [
+          "01:14 High Knees",
+          "01:27 Hip Opener | Lift the knee, circle it out and back, alternate",
+          "01:45 Alternating Reverse Lunge",
+          "02:02 Side Squat | Step out to one side, then the other, go deeper",
+          "02:22 Bodyweight Sumo Squat | Wide feet, as low as is comfortable",
+          "02:45-02:59 High Knees | Bring the pace up"
+        ]
+      },
+      {
+        "name": "Beast Cardio",
+        "moves": [
+          "03:22-04:47 Squat to Overhead Press with Hold | 3 x 20 s, then hold the low squat 10 s; light weights",
+          "05:27-06:29 Toe Tap | Tap the bench or a dumbbell, alternate fast",
+          "07:47-09:20 Squat to Jump Squat with Hold | Down, half up, down, jump; 3 x 20 s, 10 s low hold",
+          "10:00-11:32 Mountain Climber, Row and Plank | 2 rounds, 15 s each, hands on the dumbbells",
+          "12:10-13:43 Sumo Squat with Hold | 3 x 20 s, 10 s low hold; one dumbbell under the chin",
+          "14:30-16:13 Weighted Burpee and Stretch | 2 x 20 s, then plank with opposite arm and leg up",
+          "16:47-18:22 Plyo Push-Up with Hold | 3 x 20 s, 10 s low hold; knees or no jump are fine",
+          "19:04-20:05 Sumo Jump | Feet jump in and out, stay low",
+          "21:11-22:46 Squat to Upright Row with Hold | 3 x 20 s, then hold at the top 10 s, elbows high",
+          "23:35-24:36 Alternating Lunge Jump with Hold | 2 x 20 s, then hold the lunge 10 s",
+          "25:13-26:47 Plank Press-Up with Hold | Forearms to hands and back; 3 x 20 s, 10 s hold",
+          "27:52-29:20 Plank, Twist and Sprint | 3 rounds: knee to elbow, twist under, 20 s sprint"
+        ]
+      },
+      {
+        "name": "Cool-Down",
+        "moves": [
+          "29:53 Standing Hamstring Stretch — Left | Heel out in front, reach for the toes",
+          "30:11 Standing Hamstring Stretch — Right | Heel out in front, reach for the toes",
+          "30:24 Standing Quad Stretch — Left | Hold the bench if you need it",
+          "30:39 Standing Quad Stretch — Right | Knees close together, do not force it",
+          "30:57 Kneeling Hip Flexor Stretch — Left | Left foot in front, knees at 90 degrees",
+          "31:10 Kneeling Hip Flexor Stretch — Right | Right foot in front, knees at 90 degrees"
+        ]
+      }
+    ]
+  }
+}
