@@ -51,6 +51,12 @@ const StrengthProgressPage = lazy(() =>
     default: m.StrengthProgressPage,
   })),
 )
+const NextProgramPage = lazy(() =>
+  import('@/features/rounds/NextProgramPage').then((m) => ({ default: m.NextProgramPage })),
+)
+const RemindersPage = lazy(() =>
+  import('@/features/schedule/RemindersPage').then((m) => ({ default: m.RemindersPage })),
+)
 const RecordsPage = lazy(() =>
   import('@/features/dashboard/RecordsPage').then((m) => ({ default: m.RecordsPage })),
 )
@@ -99,12 +105,14 @@ export default function App() {
           <Route path="schedule" element={<SchedulePage />} />
           <Route path="schedule/weekly" element={<WeeklyEditorPage />} />
           <Route path="schedule/history" element={<HistoryPage />} />
+          <Route path="schedule/reminders" element={<RemindersPage />} />
           <Route path="workouts" element={<WorkoutsPage />} />
           <Route path="workouts/:key" element={<WorkoutDetailPage />} />
           <Route path="workouts/:key/focus/:programDayId" element={<FocusPage />} />
           <Route path="workouts/:key/play/:programDayId" element={<PlayPage />} />
           <Route path="body" element={<BodyPage />} />
           <Route path="rounds" element={<RoundsPage />} />
+          <Route path="next" element={<NextProgramPage />} />
           <Route path="rounds/:id" element={<RoundReportPage />} />
           <Route path="trends" element={<BodyTrendsPage />} />
           <Route path="progress" element={<StrengthProgressPage />} />

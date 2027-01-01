@@ -1,6 +1,12 @@
 import { clock } from '@/state/ports'
 import { beginProgram } from '@/lib/schedule'
-import { isISODate, type ISODate, type ProgramRef, type ScheduleOp } from '@/lib/shared'
+import {
+  isISODate,
+  type ISODate,
+  type ProgramRef,
+  type ScheduleOp,
+  type Settings,
+} from '@/lib/shared'
 import { useStore } from '@/state/store'
 
 /** Schedule & program-lifecycle use-cases — invariants in `@/lib/schedule`. */
@@ -29,6 +35,14 @@ export function startProgram(startDate: ISODate, program: ProgramRef): void {
   if (!isISODate(startDate)) return
   useStore.getState().mutate((draft) => {
     beginProgram(draft.settings, startDate, program)
+  })
+}
+
+/** Plan what to start after the running program, or remove the plan (E50). */
+export function setNextProgram(next: Settings['nextProgram']): void {
+  if (next !== null && !isISODate(next.startDate)) return
+  useStore.getState().mutate((draft) => {
+    draft.settings.nextProgram = next
   })
 }
 

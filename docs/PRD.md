@@ -395,6 +395,7 @@ The table below is a snapshot; the **living record** is the story index
 | [E47 — INSANITY: Unhinged](epics/E47-insanity-unhinged.md)                            | US-199 → US-201 | ✅ delivered |
 | [E48 — Workout audio inside the app](epics/E48-audio-player.md)                       | US-202 → US-205 | ✅ delivered |
 | [E49 — Guided player for library workouts](epics/E49-guided-player.md)                | US-206 → US-208 | ✅ delivered |
+| [E50 — What comes next](epics/E50-next-program.md)                                    | US-209 → US-211 | ✅ delivered |
 
 E22/E24 carve an exception out of the §3 "Nutrition" non-goal: the excluded
 workbook nutrition _sheets_ stay excluded, but the app now derives calorie and

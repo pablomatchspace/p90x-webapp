@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
 import { todayISO } from '@/lib/shared'
-import { getWorkout } from '@/lib/shared'
+import { getWorkout, programLabel } from '@/lib/shared'
 import { BodyQuickAdd } from '@/features/body/BodyQuickAdd'
 import { AdherenceCard } from '@/features/dashboard/AdherenceCard'
 import { FfmiCard } from '@/features/body/FfmiCard'
@@ -49,6 +49,7 @@ function NextUp() {
  */
 function RoundCompleteCard() {
   const a = useAdherence()
+  const next = useStore((s) => s.data.settings.nextProgram)
   if (a === null || a.programDays === 0 || a.dayReached < a.programDays) return null
   return (
     <Card className="border-emerald-300 dark:border-emerald-700">
@@ -68,7 +69,7 @@ function RoundCompleteCard() {
           to="/rounds"
           className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
         >
-          Archive &amp; start next
+          Archive &amp; start {next === null ? 'next' : programLabel(next.program)}
         </Link>
       </div>
     </Card>

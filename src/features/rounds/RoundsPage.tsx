@@ -7,6 +7,7 @@ import type { ArchivedRound } from '@/lib/shared'
 import { completeRound, deleteRound, renameRound, restoreRound } from '@/state/actions'
 import { useAdherence, useSettings } from '@/state/selectors'
 import { useStore } from '@/state/store'
+import { UpNextCard } from './UpNextCard'
 
 /**
  * Rounds (E28 US-145): the lifecycle home. Complete-and-archive the running
@@ -259,6 +260,7 @@ export function RoundsPage() {
           setMessage(`${label} archived. Start your next round whenever you're ready.`)
         }
       />
+      <UpNextCard />
 
       {rounds.length > 0 ? (
         <>

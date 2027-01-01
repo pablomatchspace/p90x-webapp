@@ -9,7 +9,7 @@ import { bodyFractionSchema, kgSchema, metersSchema } from './units'
  * (scores, penalties, BMI, adherence…) is recomputed by pure functions, mirroring
  * the Excel design where formulas derive everything from entered cells (PRD §8).
  */
-export const SCHEMA_VERSION = 18
+export const SCHEMA_VERSION = 19
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD')
 
@@ -52,6 +52,8 @@ export const settingsSchema = z.object({
   program: programRefSchema,
   /** null until the user configures or imports a program */
   startDate: isoDate.nullable(),
+  /** E50: what the athlete plans to start after the running program; null = nothing planned */
+  nextProgram: z.object({ program: programRefSchema, startDate: isoDate }).nullable(),
   units: z.enum(['metric', 'imperial']),
   gender: z.enum(['male', 'female']),
   age: nullableNumber,
@@ -230,6 +232,7 @@ export function emptyState(): AppState {
     settings: {
       program: { suite: 'p90x', variant: 'classic' },
       startDate: null,
+      nextProgram: null,
       units: 'metric',
       gender: 'male',
       age: null,
