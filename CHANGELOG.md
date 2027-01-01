@@ -15,6 +15,15 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E50.U211.B00 (package 1.50.211) — 2027-01-01
+
+- **New: plan your next program.** Rounds has an **Up next** card: pick the program and its start date while
+  another one is running. When that one is finished, every screen offers the planned program and the start
+  screen is filled in. Nothing starts by itself.
+- **New: reminders.** Schedule → Reminders downloads your remaining workouts as a calendar file, at the time
+  and with the reminder you choose, for the calendar app on your phone.
+- Schema **v19**: the planned program.
+
 ## 1.E49.U208.B00 (package 1.49.208) — 2027-01-01
 
 - **Guided play for every cardio, yoga and mobility day** of the library programs: press **Play workout** and

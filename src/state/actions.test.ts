@@ -18,6 +18,7 @@ import {
   setSessionNotes,
   setStartDate,
   setWorkoutCompleted,
+  setNextProgram,
   startProgram,
   updateLimits,
   updatePlayerSettings,
@@ -326,6 +327,41 @@ describe('updateWorkoutLink (E23)', () => {
   it('ignores unknown workout keys', () => {
     updateWorkoutLink('nope', 'video', 'https://a.example/v')
     expect(links()).toEqual({})
+  })
+})
+
+describe('the next program (E50 US-209)', () => {
+  const next = {
+    program: { suite: 'liift4', variant: 'standard' },
+    startDate: '2026-04-13',
+  } as const
+  const planned = () => useStore.getState().data.settings.nextProgram
+
+  it('is planned, changed and removed while another program runs', () => {
+    startProgram('2026-01-05', { suite: 'p90x', variant: 'classic' })
+    expect(planned()).toBeNull()
+    setNextProgram(next)
+    expect(planned()).toEqual(next)
+    expect(useStore.getState().data.settings.startDate).toBe('2026-01-05')
+    setNextProgram(null)
+    expect(planned()).toBeNull()
+  })
+
+  it('survives finishing the running program and is used up by starting one', () => {
+    startProgram('2026-01-05', { suite: 'p90x', variant: 'classic' })
+    setNextProgram(next)
+    completeRound()
+    expect(planned()).toEqual(next)
+    startProgram(next.startDate, next.program)
+    expect(planned()).toBeNull()
+  })
+
+  it('stays when a start is refused, and ignores an impossible date', () => {
+    startProgram('2026-01-05', { suite: 'p90x', variant: 'classic' })
+    setNextProgram(next)
+    startProgram('2026-02-01', { suite: 'p90x', variant: 'lean' }) // one is running already
+    setNextProgram({ ...next, startDate: '2026-02-30' })
+    expect(planned()).toEqual(next)
   })
 })
 

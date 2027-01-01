@@ -139,6 +139,9 @@ export function SchedulePage() {
           <Link to="/schedule/history" className={actionLink}>
             History
           </Link>
+          <Link to="/schedule/reminders" className={actionLink}>
+            Reminders
+          </Link>
         </>
       }
     >

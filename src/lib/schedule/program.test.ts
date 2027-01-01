@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyState } from '@/lib/shared'
-import { beginProgram, canStartProgram } from './program'
+import { beginProgram, canStartProgram, suggestedNextStart } from './program'
 
 /**
  * Program-lifecycle invariant (US-084), extracted from the application layer:
@@ -31,5 +31,13 @@ describe('beginProgram', () => {
     expect(beginProgram(settings, '2026-02-02', { suite: 'p90x', variant: 'lean' })).toBe(false)
     expect(settings.startDate).toBe('2026-01-05')
     expect(settings.program).toEqual({ suite: 'p90x', variant: 'classic' })
+  })
+})
+
+describe('suggestedNextStart (E50)', () => {
+  it('is the Monday after the last program day', () => {
+    expect(suggestedNextStart('2026-04-05')).toBe('2026-04-06') // ends on a Sunday
+    expect(suggestedNextStart('2026-04-06')).toBe('2026-04-13') // ends on a Monday
+    expect(suggestedNextStart('2026-04-08')).toBe('2026-04-13')
   })
 })

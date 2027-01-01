@@ -404,3 +404,11 @@ Post-v1.0.0. Full write-up: [`docs/epics/E48-audio-player.md`](../epics/E48-audi
 - ✅ US-208 · Timelines for the other programs, E2E & release (L, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E49-guided-player.md`](../epics/E49-guided-player.md).
+
+## E50 — What comes next
+
+- ✅ US-209 · Plan the next program, schema v19 (M, P0)
+- ✅ US-210 · Reminders through a calendar file (M, P1)
+- ✅ US-211 · E2E, visual baselines & release (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E50-next-program.md`](../epics/E50-next-program.md).

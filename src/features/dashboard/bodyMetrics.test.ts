@@ -12,6 +12,7 @@ import {
 const sample: Settings = {
   program: { suite: 'p90x', variant: 'classic' },
   startDate: '2026-01-05',
+  nextProgram: null,
   units: 'metric',
   gender: 'male',
   age: 40,

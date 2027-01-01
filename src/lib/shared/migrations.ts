@@ -208,6 +208,13 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => void> = {
   },
   // v17 → v18 (E47): INSANITY: Unhinged and its second calendar. Only accepts more.
   17: () => {},
+  // v18 → v19 (E50): the planned next program, nothing planned for an existing document.
+  18: (doc) => {
+    const settings = doc.settings as { nextProgram?: unknown } | undefined
+    if (typeof settings === 'object' && settings !== null && settings.nextProgram === undefined) {
+      settings.nextProgram = null
+    }
+  },
 }
 
 export function migrateToCurrent(raw: unknown): MigrationResult {
