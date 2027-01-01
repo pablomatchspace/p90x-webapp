@@ -51,6 +51,9 @@ const StrengthProgressPage = lazy(() =>
     default: m.StrengthProgressPage,
   })),
 )
+const RecordsPage = lazy(() =>
+  import('@/features/dashboard/RecordsPage').then((m) => ({ default: m.RecordsPage })),
+)
 const MorePage = lazy(() =>
   import('@/features/more/MorePage').then((m) => ({ default: m.MorePage })),
 )
@@ -105,6 +108,7 @@ export default function App() {
           <Route path="rounds/:id" element={<RoundReportPage />} />
           <Route path="trends" element={<BodyTrendsPage />} />
           <Route path="progress" element={<StrengthProgressPage />} />
+          <Route path="records" element={<RecordsPage />} />
           <Route path="more" element={<MorePage />} />
           <Route path="more/data" element={<DataPage />} />
           <Route path="more/timer" element={<TimerPage />} />

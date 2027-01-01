@@ -50,16 +50,16 @@ Bounded-context column refers to [`docs/CONTEXT-MAP.md`](CONTEXT-MAP.md).
 
 ## Body & setup (context: body)
 
-| Term         | In code                                  | Meaning                                                                                                           |
-| ------------ | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Body entry   | `BodyEntry`, `bodyLog[]`                 | One scale reading per date: weight, body-fat, water, bone, zone minutes. Missing days stay missing (honest gaps). |
-| SETUP inputs | `settings` (age, height, startWeight, …) | The workbook SETUP sheet's raw inputs. Canonical storage is metric: meters / kg / body-fat fraction 0–1.          |
-| Limits       | `settings.limits`                        | SETUP warning thresholds (weight / body-fat / BMI) — drive warnings, never block input.                           |
-| Targets      | `settings.targets`                       | SETUP goals: lean-mass increase, body-fat, FFMI.                                                                  |
-| BMI / FFMI   | `body.ts`, `ffmi.ts`                     | Derived body metrics per workbook formulas. Never stored.                                                         |
-| Body fat     | `bodyFat.ts`                             | Derived estimates (Navy et al. calculators) — inputs raw, results derived.                                        |
-| Feasibility  | `feasibility.ts`                         | Whether the lean-mass target is achievable at the experience tier's rate (`settings.training`, E20).              |
-| Snapshot     | `RoundSnapshot`                          | The round-scoped SETUP inputs frozen at archive time, so later Settings edits never rewrite history (E28).        |
+| Term         | In code                                  | Meaning                                                                                                                                                                                          |
+| ------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Body entry   | `BodyEntry`, `bodyLog[]`                 | One scale reading per date: weight, body-fat, water, bone, zone minutes. Missing days stay missing (honest gaps). One log spans every program (E46); a round reads the entries inside its dates. |
+| SETUP inputs | `settings` (age, height, startWeight, …) | The workbook SETUP sheet's raw inputs. Canonical storage is metric: meters / kg / body-fat fraction 0–1.                                                                                         |
+| Limits       | `settings.limits`                        | SETUP warning thresholds (weight / body-fat / BMI) — drive warnings, never block input.                                                                                                          |
+| Targets      | `settings.targets`                       | SETUP goals: lean-mass increase, body-fat, FFMI.                                                                                                                                                 |
+| BMI / FFMI   | `body.ts`, `ffmi.ts`                     | Derived body metrics per workbook formulas. Never stored.                                                                                                                                        |
+| Body fat     | `bodyFat.ts`                             | Derived estimates (Navy et al. calculators) — inputs raw, results derived.                                                                                                                       |
+| Feasibility  | `feasibility.ts`                         | Whether the lean-mass target is achievable at the experience tier's rate (`settings.training`, E20).                                                                                             |
+| Snapshot     | `RoundSnapshot`                          | The round-scoped SETUP inputs frozen at archive time, so later Settings edits never rewrite history (E28).                                                                                       |
 
 ## Nutrition (context: nutrition)
 
@@ -71,10 +71,12 @@ Bounded-context column refers to [`docs/CONTEXT-MAP.md`](CONTEXT-MAP.md).
 
 ## Round reporting (context: rounds)
 
-| Term          | In code           | Meaning                                                                         |
-| ------------- | ----------------- | ------------------------------------------------------------------------------- |
-| Round report  | `roundReport.ts`  | End-of-round summary recomputed from an archived round's raw inputs + snapshot. |
-| Round compare | `roundCompare.ts` | Round-over-round comparison; always recomputed from archives, never stored.     |
+| Term            | In code                  | Meaning                                                                                                         |
+| --------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Round report    | `roundReport.ts`         | End-of-round summary recomputed from an archived round's raw inputs + snapshot.                                 |
+| Round compare   | `roundCompare.ts`        | Round-over-round comparison; always recomputed from archives, never stored.                                     |
+| Move            | `moveKey` (`records.ts`) | One exercise across all programs, joined by its name (E46). An `Exercise` is that move as one workout lists it. |
+| Personal record | `bestSet` (`records.ts`) | The best single set of a move over all programs; derived, never stored.                                         |
 
 ## Cloud sync (context: sync)
 

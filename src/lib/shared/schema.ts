@@ -9,7 +9,7 @@ import { bodyFractionSchema, kgSchema, metersSchema } from './units'
  * (scores, penalties, BMI, adherence…) is recomputed by pure functions, mirroring
  * the Excel design where formulas derive everything from entered cells (PRD §8).
  */
-export const SCHEMA_VERSION = 16
+export const SCHEMA_VERSION = 17
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD')
 
@@ -190,7 +190,6 @@ export const archivedRoundSchema = z.object({
   startDate: isoDate,
   scheduleOps: z.array(scheduleOpSchema),
   workoutLogs: workoutLogsSchema,
-  bodyLog: z.array(bodyEntrySchema),
   snapshot: roundSnapshotSchema,
 })
 
@@ -199,6 +198,7 @@ export const appStateSchema = z.object({
   settings: settingsSchema,
   scheduleOps: z.array(scheduleOpSchema),
   workoutLogs: workoutLogsSchema,
+  /** E46: every weigh-in, across all programs — a round's own are those inside its dates */
   bodyLog: z.array(bodyEntrySchema),
   /** E28: completed rounds, newest last — they travel with export/import/sync */
   archivedRounds: z.array(archivedRoundSchema),

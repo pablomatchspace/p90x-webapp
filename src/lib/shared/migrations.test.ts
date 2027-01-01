@@ -427,6 +427,82 @@ describe('migration never throws on malformed elements within otherwise-valid ar
   })
 })
 
+describe('v16 → v17: one body log for every program (E46)', () => {
+  const entry = (date: string, patch: Record<string, number> = {}) => ({
+    date,
+    weight: null,
+    bodyFat: null,
+    water: null,
+    bone: null,
+    zoneMinutes: null,
+    ...patch,
+  })
+  const round = (id: string, bodyLog: unknown) => ({
+    id,
+    archivedAt: '2026-04-05T00:00:00Z',
+    label: id,
+    program: { suite: 'p90x', variant: 'classic' },
+    startDate: '2026-01-05',
+    scheduleOps: [],
+    workoutLogs: {},
+    bodyLog,
+    snapshot: {
+      age: null,
+      height: null,
+      startWeight: null,
+      startBodyFat: null,
+      limits: emptyState().settings.limits,
+      targets: emptyState().settings.targets,
+      scoring: emptyState().settings.scoring,
+    },
+  })
+  const v16 = (bodyLog: unknown, ...rounds: unknown[]) => ({
+    ...structuredClone(emptyState()),
+    schemaVersion: 16,
+    bodyLog,
+    archivedRounds: rounds,
+  })
+  const migrated = (doc: unknown) => {
+    const result = migrateToCurrent(doc)
+    if (!result.ok) throw new Error(result.error)
+    return result.state
+  }
+
+  it('moves every round’s weigh-ins into the one log, in date order', () => {
+    const state = migrated(
+      v16(
+        [entry('2026-09-01', { weight: 78 })],
+        round('a', [entry('2026-01-06', { weight: 82 }), entry('2026-03-30', { weight: 80 })]),
+        round('b', [entry('2026-05-01', { weight: 79 })]),
+      ),
+    )
+    expect(state.bodyLog.map((e) => [e.date, e.weight])).toEqual([
+      ['2026-01-06', 82],
+      ['2026-03-30', 80],
+      ['2026-05-01', 79],
+      ['2026-09-01', 78],
+    ])
+    expect(state.archivedRounds.every((r) => !('bodyLog' in r))).toBe(true)
+  })
+
+  it('joins two entries of one date: the newer value wins, a missing one is filled in', () => {
+    const state = migrated(
+      v16(
+        [entry('2026-04-05', { weight: 79 })],
+        round('a', [entry('2026-04-05', { weight: 80, bodyFat: 0.2 })]),
+      ),
+    )
+    expect(state.bodyLog).toEqual([entry('2026-04-05', { weight: 79, bodyFat: 0.2 })])
+  })
+
+  it('rejects a damaged log instead of dropping it', () => {
+    expect(migrateToCurrent(v16([], round('a', 'not a list'))).ok).toBe(false)
+    expect(migrateToCurrent(v16([], round('a', [null]))).ok).toBe(false)
+    expect(migrateToCurrent(v16('not a list', round('a', [entry('2026-01-06')]))).ok).toBe(false)
+    expect(() => migrateToCurrent(v16([], null, 5))).not.toThrow()
+  })
+})
+
 describe('historical schema snapshots and unmapped keys validation', () => {
   function assertNoUnmappedKeys(val: unknown, pathStr = 'root'): void {
     if (typeof val !== 'object' || val === null) return

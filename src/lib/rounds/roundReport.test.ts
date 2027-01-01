@@ -174,7 +174,7 @@ describe('round data normalizers', () => {
 
   it('archivedRoundData exposes the frozen snapshot as-is', () => {
     const base = roundData()
-    const data = archivedRoundData({
+    const round = {
       id: 'r-1',
       archivedAt: '2026-04-05T00:00:00Z',
       label: 'Round 1',
@@ -182,9 +182,15 @@ describe('round data normalizers', () => {
       startDate: base.startDate,
       scheduleOps: base.scheduleOps,
       workoutLogs: base.workoutLogs,
-      bodyLog: base.bodyLog,
       snapshot: base.snapshot,
-    })
-    expect(data).toEqual(base)
+    }
+    expect(archivedRoundData(round, base.bodyLog)).toEqual(base)
+  })
+
+  it('a round archived early ignores the weigh-ins of the program after it (E46)', () => {
+    const base = roundData()
+    const { bodyLog, ...rest } = base
+    const round = { ...rest, id: 'r-1', archivedAt: '2026-02-01T18:00:00Z', label: 'Short' }
+    expect(archivedRoundData(round, bodyLog).bodyLog.map((e) => e.date)).toEqual(['2026-01-06'])
   })
 })

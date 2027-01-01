@@ -1,3 +1,4 @@
+import type { BestSet, MoveKind } from '@/lib/rounds'
 import type { CatalogExercise, SecondaryKind } from '@/lib/shared'
 
 /** Workbook column meanings (INSTRUCTIONS abbreviations: N/K, NC/C, R/W, RA/LA…). */
@@ -24,4 +25,10 @@ export function fieldAria(
   return exercise.rounds === 1
     ? `${exercise.name} ${name}`
     : `${exercise.name} round ${round + 1} ${name}`
+}
+
+/** One set as shown in hints and records: "22.5 × 9", "14 reps", "45 s". */
+export function formatSet(set: Pick<BestSet, 'reps' | 'weight'>, kind: MoveKind): string {
+  if (kind === 'weight') return `${set.weight} × ${set.reps}`
+  return kind === 'seconds' ? `${set.reps} s` : `${set.reps} reps`
 }

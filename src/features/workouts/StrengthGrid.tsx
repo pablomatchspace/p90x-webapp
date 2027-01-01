@@ -9,10 +9,13 @@ import { formatScore, scoreExercise, sessionTotals, type ExerciseScore } from '@
 import { setSessionAnnotation, setSessionNotes, setWorkoutCompleted } from '@/state/actions'
 import {
   useExerciseHistory,
+  useFeature,
+  useMoveHistory,
   useScoringSettings,
   useSettings,
   useWorkoutSessions,
 } from '@/state/selectors'
+import { lastSetsBefore } from '@/lib/rounds'
 import { RoundInputs } from './entryUi'
 
 function initialIndex(occurrences: ProgramDay[], dayParam: string | null, today: string): number {
@@ -69,6 +72,8 @@ const ghostBtn =
 export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrences: ProgramDay[] }) {
   const sessions = useWorkoutSessions(def.key)
   const history = useExerciseHistory(def.key)
+  const moves = useMoveHistory()
+  const recordsOn = useFeature('records')
   const { program } = useSettings()
   const scoring = useScoringSettings()
   const today = todayISO()
@@ -168,6 +173,7 @@ export function StrengthGrid({ def, occurrences }: { def: WorkoutDef; occurrence
                     sessions={history.sessions}
                     session={session}
                     drop={result.drop}
+                    earlier={recordsOn ? lastSetsBefore(moves, exercise, day.date) : null}
                   />
                 </div>
               </div>

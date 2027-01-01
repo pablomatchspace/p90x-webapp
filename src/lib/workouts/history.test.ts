@@ -49,7 +49,6 @@ describe('exerciseHistory (E43)', () => {
       startDate: START,
       scheduleOps: [],
       workoutLogs: logs,
-      bodyLog: [],
       snapshot: { limits: {}, targets: {}, scoring: SCORING },
     }
     expect(archiveLatestNets([round], 'l4-w1d1')?.get('chest-press')).toBe(

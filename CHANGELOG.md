@@ -15,6 +15,17 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E46.U198.B00 (package 1.46.198) — 2027-01-01
+
+- **New: one history across programs.** Your weigh-ins stay in one body log when you finish, restore or
+  delete a program. Body trends marks each program and can show just the running one.
+- **Your last weight follows the move.** The first time a move comes up in a new program, Focus mode and
+  the grid suggest the weight you last used for it, in whatever program that was.
+- **New: Personal records** (More → Personal records): the best set of every move over all programs. Focus
+  mode shows it while you train and the summary names new ones. It can be switched off in More → Features.
+- **Fixed:** restoring a finished program no longer deletes the weigh-ins logged after it ended.
+- Schema **v17**: the weigh-ins of finished programs move into the one body log.
+
 ## 1.E45.U194.B00 (package 1.45.194) — 2027-01-01
 
 - **New: load all video and audio links from one file.** Settings → Workout links has a **Load links file…**

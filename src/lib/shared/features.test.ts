@@ -14,7 +14,7 @@ describe('feature catalog', () => {
     expect(new Set(FEATURE_KEYS).size).toBe(FEATURE_KEYS.length)
   })
 
-  it('covers the 13 agreed switchable features and nothing core', () => {
+  it('covers the 14 agreed switchable features and nothing core', () => {
     expect([...FEATURE_KEYS].sort()).toEqual(
       [
         'adherence',
@@ -26,6 +26,7 @@ describe('feature catalog', () => {
         'nutrition',
         'overload',
         'quotes',
+        'records',
         'restTimer',
         'trends',
         'voiceEntry',

@@ -57,7 +57,7 @@ describe('buildArchivedRound', () => {
       program: { suite: 'p90x', variant: 'lean' },
       startDate: '2026-01-05',
     })
-    expect(round.bodyLog).toHaveLength(2)
+    expect('bodyLog' in round).toBe(false) // E46: one log for every program
     expect(round.snapshot).toMatchObject({ age: 40, height: 1.8, startWeight: 82 })
   })
 })

@@ -4,7 +4,8 @@ import type { AppState, ArchivedRound, BodyEntry, Settings } from '@/lib/shared'
  * Round-archive invariants (E28 US-143). The archive is a raw-input snapshot:
  * ops/logs move over as-is and the round-scoped SETUP inputs are frozen so
  * reports recompute the round exactly as it was, whatever later rounds do to
- * Settings (rule 2 still holds — nothing derived is stored).
+ * Settings (rule 2 still holds — nothing derived is stored). Weigh-ins are not
+ * part of it: they stay in the one body log, and a round reads its own by date (E46).
  */
 
 export function defaultRoundLabel(existingCount: number): string {
@@ -29,7 +30,6 @@ export function buildArchivedRound(
     startDate: s.startDate as string,
     scheduleOps: plain.scheduleOps,
     workoutLogs: plain.workoutLogs,
-    bodyLog: plain.bodyLog,
     snapshot: {
       age: s.age ?? null,
       height: s.height ?? null,

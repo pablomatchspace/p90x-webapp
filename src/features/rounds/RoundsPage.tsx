@@ -80,9 +80,9 @@ function CurrentRoundCard({ onArchived }: { onArchived: (label: string) => void 
         <div className="mt-4 rounded-xl border border-zinc-300 bg-zinc-50 p-4 dark:border-zinc-700 dark:bg-zinc-950/50">
           <h3 className="text-sm font-semibold">Archive this round?</h3>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            The round — schedule, logs and weigh-ins — moves into the archive below and the app
-            resets for the next one. Nothing is deleted, and you can restore it while no new round
-            is running. Consider{' '}
+            The round — schedule and workout logs — moves into the archive below and the app resets
+            for the next one. Your weigh-ins stay in the body log. Nothing is deleted, and you can
+            restore the round while no new one is running. Consider{' '}
             <Link to="/more/data" className="font-medium text-red-600 underline dark:text-red-400">
               downloading a backup
             </Link>{' '}

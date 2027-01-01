@@ -288,7 +288,11 @@ export function RoundReportPage() {
   const archived = live ? undefined : rounds.find((r) => r.id === id)
   const data = useMemo(
     () =>
-      live ? liveRoundData(state) : archived !== undefined ? archivedRoundData(archived) : null,
+      live
+        ? liveRoundData(state)
+        : archived !== undefined
+          ? archivedRoundData(archived, state.bodyLog)
+          : null,
     [live, state, archived],
   )
   const report = useMemo(
@@ -308,7 +312,11 @@ export function RoundReportPage() {
     }
     for (const round of [...rounds].reverse()) {
       if (!live && round.id === id) continue
-      candidates.push({ id: round.id, label: round.label, data: archivedRoundData(round) })
+      candidates.push({
+        id: round.id,
+        label: round.label,
+        data: archivedRoundData(round, state.bodyLog),
+      })
     }
     return candidates
   }, [live, id, state, rounds])

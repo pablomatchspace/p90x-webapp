@@ -7,7 +7,13 @@ import { formatShort } from '@/lib/shared'
 import { progressTracksFor } from '@/lib/shared'
 import { sessionsByDay, workoutProgression, workoutTotalTrend } from '@/lib/workouts'
 import { formatScore } from '@/lib/workouts'
-import { useSchedule, useScoringSettings, useSettings, useWorkoutLogs } from '@/state/selectors'
+import {
+  useFeature,
+  useSchedule,
+  useScoringSettings,
+  useSettings,
+  useWorkoutLogs,
+} from '@/state/selectors'
 
 /**
  * Strength progression charts (US-063, upgraded in E21): per-exercise net-score
@@ -38,6 +44,7 @@ const PALETTE = [
 
 export function StrengthProgressPage() {
   const suite = useSettings().program.suite
+  const recordsOn = useFeature('records')
   const LOGGABLE = useMemo(() => progressTracksFor(suite), [suite])
   const schedule = useSchedule()
   const scoring = useScoringSettings()
@@ -129,7 +136,20 @@ export function StrengthProgressPage() {
   const hasTotals = totalPoints.some((p) => p.y !== null)
 
   return (
-    <Page title="Strength progression" subtitle="Net score (score − penalty) across the weeks">
+    <Page
+      title="Strength progression"
+      subtitle="Net score (score − penalty) across the weeks"
+      actions={
+        recordsOn ? (
+          <Link
+            to="/records"
+            className="text-sm font-medium text-red-600 hover:underline dark:text-red-400"
+          >
+            Records →
+          </Link>
+        ) : undefined
+      }
+    >
       <Card>
         <label className="flex flex-wrap items-center gap-2 text-sm">
           <span className="font-medium">Workout</span>

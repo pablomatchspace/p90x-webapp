@@ -5,6 +5,7 @@ import { materialize, type Schedule } from '@/lib/schedule'
 import { previewOp, type OpPreview } from '@/lib/schedule'
 import { indexSessions, type SessionIndex } from '@/lib/schedule'
 import { exerciseHistory } from '@/lib/workouts'
+import { moveHistory, type MoveHistory } from '@/lib/rounds'
 import type {
   AppState,
   FeatureKey,
@@ -47,6 +48,23 @@ export function useExerciseHistory(workoutKey: string): ReturnType<typeof exerci
         ? { occurrences: [], sessions: new Map() }
         : exerciseHistory(schedule, workoutKey, logs),
     [schedule, workoutKey, logs],
+  )
+}
+
+/** Every move's sessions across the archived programs and the running one (E46). */
+export function useMoveHistory(): MoveHistory {
+  const archived = useStore((s) => s.data.archivedRounds)
+  const program = useStore((s) => s.data.settings.program)
+  const startDate = useStore((s) => s.data.settings.startDate)
+  const scheduleOps = useStore((s) => s.data.scheduleOps)
+  const workoutLogs = useWorkoutLogs()
+  return useMemo(
+    () =>
+      moveHistory([
+        ...archived,
+        ...(startDate === null ? [] : [{ program, startDate, scheduleOps, workoutLogs }]),
+      ]),
+    [archived, program, startDate, scheduleOps, workoutLogs],
   )
 }
 

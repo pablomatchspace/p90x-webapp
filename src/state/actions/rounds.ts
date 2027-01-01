@@ -33,7 +33,6 @@ export function completeRound(options: { label?: string; seedFromLatest?: boolea
     draft.settings.startDate = null
     draft.scheduleOps = []
     draft.workoutLogs = {}
-    draft.bodyLog = []
   })
 }
 
@@ -52,7 +51,6 @@ export function restoreRound(id: string): void {
     applySnapshot(draft.settings, round)
     draft.scheduleOps = round.scheduleOps
     draft.workoutLogs = round.workoutLogs
-    draft.bodyLog = round.bodyLog
   })
 }
 

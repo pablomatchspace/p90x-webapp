@@ -11,9 +11,21 @@ import {
   weightUnit,
 } from '@/lib/body'
 import { fillForward, movingAverage, type Pt } from '@/lib/shared'
-import { addDays, compareISO, diffDays, formatShort, todayISO, type ISODate } from '@/lib/shared'
+import {
+  addDays,
+  compareISO,
+  diffDays,
+  formatDate,
+  formatShort,
+  programLabel,
+  todayISO,
+  toISO,
+  type ArchivedRound,
+  type ISODate,
+} from '@/lib/shared'
 import type { Schedule } from '@/lib/schedule'
 import { useBodyLog, useFeature, useSchedule, useSettings } from '@/state/selectors'
+import { useStore } from '@/state/store'
 import { Chip } from '@/features/schedule/Chip'
 import { buildBodyMetrics, progressToTarget, TONE_CHIP, type MetricKey } from './bodyMetrics'
 
@@ -50,6 +62,33 @@ function phaseBands(schedule: Schedule | null, first: ISODate): Band[] {
   }))
 }
 
+/** One band per program, for a log that reaches back before the running one (E46). */
+function programBands(
+  archived: ArchivedRound[],
+  live: Schedule | null,
+  first: ISODate,
+  last: ISODate,
+): Band[] {
+  const runs = [
+    ...archived.map((round) => ({
+      label: programLabel(round.program),
+      start: round.startDate,
+      end: toISO(new Date(round.archivedAt)),
+    })),
+    ...(live === null
+      ? []
+      : [{ label: programLabel(live.program), start: live.startDate, end: live.lastProgramDate }]),
+  ]
+  return runs
+    .filter((run) => compareISO(run.end, first) >= 0 && compareISO(run.start, last) <= 0)
+    .sort((a, b) => compareISO(a.start, b.start))
+    .map((run) => ({
+      x0: diffDays(first, run.start),
+      x1: diffDays(first, run.end),
+      label: run.label,
+    }))
+}
+
 /** The date span of the phase that contains (or most recently preceded) today. */
 function currentPhaseWindow(
   schedule: Schedule,
@@ -72,8 +111,9 @@ export function BodyTrendsPage() {
   const settings = useSettings()
   const bodyLog = useBodyLog()
   const schedule = useSchedule()
+  const archived = useStore((s) => s.data.archivedRounds)
   const [metricKey, setMetricKey] = useState<MetricKey>('weight')
-  const [range, setRange] = useState<'all' | 'phase'>('all')
+  const [range, setRange] = useState<'all' | 'program' | 'phase'>('all')
   // null = auto-pick whichever mode has data, until the athlete explicitly toggles
   const [compMode, setCompMode] = useState<'abs' | 'pct' | null>(null)
 
@@ -89,7 +129,20 @@ export function BodyTrendsPage() {
     [schedule],
   )
 
+  // E46: the log spans every program, so the running one gets its own filter
+  const reachesBack =
+    bodyLog.length > 0 &&
+    (schedule === null ? archived.length > 0 : compareISO(bodyLog[0].date, schedule.startDate) < 0)
+  const ranges = [
+    'all' as const,
+    ...(schedule !== null && reachesBack ? (['program'] as const) : []),
+    ...(phaseWindow !== null ? (['phase'] as const) : []),
+  ]
+
   const entries = useMemo(() => {
+    if (range === 'program' && schedule !== null) {
+      return bodyLog.filter((e) => compareISO(e.date, schedule.startDate) >= 0)
+    }
     if (range === 'phase' && phaseWindow !== null) {
       return bodyLog.filter(
         (e) =>
@@ -97,7 +150,7 @@ export function BodyTrendsPage() {
       )
     }
     return bodyLog
-  }, [bodyLog, range, phaseWindow])
+  }, [bodyLog, range, phaseWindow, schedule])
 
   const chart = useMemo(() => {
     if (entries.length === 0) return null
@@ -136,6 +189,7 @@ export function BodyTrendsPage() {
     const latest = metric.value(latestEntry, deriveBody(latestEntry, settings))
     return {
       first,
+      last,
       points,
       // Averaged from the true samples (raw), not the filled line: movingAverage
       // already flows through null gaps correctly (chart.ts) — averaging the
@@ -152,10 +206,19 @@ export function BodyTrendsPage() {
   }, [entries, metric, settings])
 
   const bands = useMemo(
-    () => (chart === null ? [] : phaseBands(schedule, chart.first)),
-    [schedule, chart],
+    () =>
+      chart === null
+        ? []
+        : range === 'all' && reachesBack
+          ? programBands(archived, schedule, chart.first, chart.last)
+          : phaseBands(schedule, chart.first),
+    [schedule, chart, range, reachesBack, archived],
   )
-  const dateLabel = (x: number) => (chart === null ? '' : formatShort(addDays(chart.first, x)))
+  const dateLabel = (x: number) => {
+    if (chart === null) return ''
+    const date = addDays(chart.first, x)
+    return reachesBack ? formatDate(date) : formatShort(date)
+  }
 
   const refLines: RefLine[] = [
     metric.start !== null ? { label: 'Start', y: metric.start, tone: 'start' as const } : null,
@@ -268,9 +331,9 @@ export function BodyTrendsPage() {
                 {progress}% to target
               </span>
             ) : null}
-            {phaseWindow !== null ? (
+            {ranges.length > 1 ? (
               <div className="ml-auto flex gap-1">
-                {(['all', 'phase'] as const).map((r) => (
+                {ranges.map((r) => (
                   <button
                     key={r}
                     type="button"
@@ -282,7 +345,7 @@ export function BodyTrendsPage() {
                         : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'
                     }`}
                   >
-                    {r === 'all' ? 'All' : 'This phase'}
+                    {{ all: 'All', program: 'This program', phase: 'This phase' }[r]}
                   </button>
                 ))}
               </div>

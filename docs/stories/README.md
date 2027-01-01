@@ -370,3 +370,12 @@ Post-v1.0.0. Full write-up: [`docs/epics/E44-liift-more-the-work.md`](../epics/E
 - ✅ US-194 · Load a private links file in Settings → Workout links (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E45-links-file.md`](../epics/E45-links-file.md).
+
+## E46 — One history across programs
+
+- ✅ US-195 · One body log for every program, schema v17 (M, P0)
+- ✅ US-196 · Last weight of a move from any program (M, P0)
+- ✅ US-197 · Personal records page, hints and new bests (M, P1)
+- ✅ US-198 · Body trends across programs, E2E, visual baselines & release (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E46-one-history.md`](../epics/E46-one-history.md).

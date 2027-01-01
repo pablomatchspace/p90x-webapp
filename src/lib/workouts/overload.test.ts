@@ -34,7 +34,6 @@ function archive(id: string, sessions: Session[], chairFactor = 2): ArchivedRoun
     startDate: '2026-01-05',
     scheduleOps: [],
     workoutLogs: sessions.length > 0 ? { 'chest-back': { sessions } } : {},
-    bodyLog: [],
     snapshot: {
       age: null,
       height: null,
