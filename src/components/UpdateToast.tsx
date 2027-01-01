@@ -2,8 +2,11 @@ import { RefreshCw } from 'lucide-react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { setRegistration } from './swBridge'
 
-/** New-version prompt (registerType 'prompt') + first-install offline notice. */
-export function UpdateToast() {
+/**
+ * New-version prompt (registerType 'prompt') + first-install offline notice.
+ * `raised` keeps it clear of the audio dock (E48).
+ */
+export function UpdateToast({ raised }: { raised: boolean }) {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     offlineReady: [offlineReady, setOfflineReady],
@@ -16,7 +19,9 @@ export function UpdateToast() {
   if (!needRefresh && !offlineReady) return null
 
   return (
-    <div className="fixed inset-x-4 bottom-20 z-50 mx-auto max-w-md md:bottom-6">
+    <div
+      className={`fixed inset-x-4 z-50 mx-auto max-w-md ${raised ? 'bottom-36 md:bottom-20' : 'bottom-20 md:bottom-6'}`}
+    >
       <div
         role="status"
         className="flex items-center gap-3 rounded-xl border border-zinc-300 bg-white p-3 text-sm shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
