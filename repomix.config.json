@@ -24,7 +24,7 @@
       "public/icons/**",
       "docs/audits/**",
       "**/*.md",
-      "graphify-out/**"
+      ".graphify/graphify-out/**"
     ]
   },
   "security": {
