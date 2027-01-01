@@ -56,7 +56,7 @@ test('with the audio on the device, the screen follows the audio', async ({ page
   await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
   await page.goto(CVX)
   await page.getByRole('button', { name: 'Start with audio' }).click()
-  await expect(page.getByText('This screen follows the workout audio.')).toBeVisible()
+  await expect(page.getByText(/^This screen follows the workout audio/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible()
 
   await expect(page.getByRole('region', { name: 'Workout audio' })).toContainText('/ 2:50')
@@ -77,4 +77,31 @@ test('with the audio on the device, the screen follows the audio', async ({ page
   await expect(page.getByRole('heading', { name: /^Atlas Twist/ })).toBeVisible()
   await page.getByRole('button', { name: 'Stop', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
+})
+
+test('moves heard while another screen is open still count as done', async ({ page }) => {
+  await startP90X3(page)
+  await page.goto('#/more/settings')
+  await page
+    .getByLabel('Workout audio files')
+    .setInputFiles([{ name: 'CVX.wav', mimeType: 'audio/wav', buffer: wav(200) }])
+  await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  const dock = page.getByRole('region', { name: 'Workout audio' })
+  await expect(dock).toContainText('/ 3:20')
+  await page.getByLabel('Audio position').fill('133')
+  await expect(page.getByRole('heading', { name: 'Press Jack' })).toBeVisible()
+  await expect(page.getByText(/· 0 of \d+ moves done/)).toBeVisible()
+
+  await page.goto('#/body') // the move ends at 2:16
+  await expect(dock).toContainText(/2:1[789] \//, { timeout: 10_000 })
+  await page.goto(CVX)
+  await expect(page.getByRole('heading', { name: 'Atlas Twist — Right' })).toBeVisible()
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
+
+  // a fresh start counts from zero again
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(page.getByText(/· 0 of \d+ moves done/)).toBeVisible()
 })

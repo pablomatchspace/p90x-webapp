@@ -26,6 +26,7 @@ import {
 import { useAudioLibrary } from '@/state/audioLibrary'
 import { useFeature, useSchedule, useSettings, useWorkoutSessions } from '@/state/selectors'
 import {
+  audioPosition,
   closeAudio,
   pauseAudio,
   playWorkoutAudio,
@@ -51,6 +52,13 @@ import { useAudioFeature } from './useAudioFeature'
 
 const ghostBtn =
   'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
+
+/**
+ * Where a day's play was when this screen was left while the audio went on
+ * (E49), so the moves heard meanwhile still count. Not stored: a reload stops
+ * the audio as well.
+ */
+const leftAt = new Map<string, { done: Map<string, boolean>; index: number }>()
 
 /**
  * Guided in-video workout play (E16): runs an authored interval timeline for a
@@ -104,7 +112,10 @@ export function PlayPage() {
   const [playback, setPlayback] = useState<PlaybackState | null>(null)
   const [nowTick, setNowTick] = useState(() => Date.now())
   const [finished, setFinished] = useState(false)
-  const [doneMap, setDoneMap] = useState<Map<string, boolean>>(() => new Map())
+  const playId = `${key}/${programDayId}`
+  const [doneMap, setDoneMap] = useState<Map<string, boolean>>(
+    () => leftAt.get(playId)?.done ?? new Map(),
+  )
 
   const player = usePlayer()
   const stored = useAudioLibrary((s) => s.files[key] !== undefined)
@@ -215,17 +226,30 @@ export function PlayPage() {
 
   // E49: the audio moved on by itself → the segment it left is done. A jump (Skip,
   // the position bar) says nothing about the moves in between.
-  const heard = useRef<{ index: number; time: number } | null>(null)
+  const heard = useRef<{ index: number; time: number | null } | null>(
+    leftAt.has(playId) ? { index: leftAt.get(playId)?.index ?? 0, time: null } : null,
+  )
   const spotIndex = following ? (spot?.index ?? segments.length) : null
   useEffect(() => {
     const before = heard.current
     heard.current = spotIndex === null ? null : { index: spotIndex, time: player.time }
     if (before === null || spotIndex === null) return
-    const ranOn = player.time >= before.time && player.time - before.time < 2
-    if (!ranOn || spotIndex !== before.index + 1) return
-    if (isLastOfInstance(before.index)) markInstance(before.index, true)
+    const ranOn =
+      before.time === null // back on this screen: the audio went on without it
+        ? spotIndex > before.index
+        : spotIndex === before.index + 1 &&
+          player.time >= before.time &&
+          player.time - before.time < 2
+    if (!ranOn) return
+    for (let i = before.index; i < spotIndex; i++) {
+      if (isLastOfInstance(i)) markInstance(i, true)
+    }
     if (spotIndex === segments.length) setFinished(true)
   }, [spotIndex, player.time, segments.length, isLastOfInstance, markInstance])
+  useEffect(() => {
+    if (finished) leftAt.delete(playId)
+    else if (spotIndex !== null) leftAt.set(playId, { done: doneMap, index: spotIndex })
+  }, [finished, spotIndex, doneMap, playId])
 
   useWakeLock(playback !== null || (following && player.playing))
 
@@ -313,8 +337,11 @@ export function PlayPage() {
   const onPlayWithAudio = async () => {
     setFinished(false)
     setDoneMap(new Map())
+    heard.current = null
     await playWorkoutAudio(key, def.name)
     if (idx > 0) seekAudioTo(segments[idx].at ?? 0)
+    // left after the last move last time
+    else if (segmentAt({ segments }, audioPosition()) === null) seekAudioTo(0)
   }
   const onSkipAudio = () => {
     if (spot === null) return
@@ -325,9 +352,9 @@ export function PlayPage() {
   }
   /** back to the start of this move, or to the one before when it has just begun */
   const onBackAudio = () => {
-    if (spot === null) return
-    const start = segments[spot.index].at ?? 0
-    const target = player.time - start > 3 ? spot.index : Math.max(0, spot.index - 1)
+    const index = spot?.index ?? segments.length - 1
+    const start = segments[index].at ?? 0
+    const target = player.time - start > 3 ? index : Math.max(0, index - 1)
     seekAudioTo(segments[target].at ?? 0)
   }
   const onPause = () => setPlayback((p) => (p === null ? p : pausePlayback(p, Date.now())))
@@ -666,7 +693,9 @@ export function PlayPage() {
 
         {following ? (
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-            This screen follows the workout audio.
+            This screen follows the workout audio ·{' '}
+            {loggedIds.filter((id) => doneMap.get(id) === true).length} of {loggedIds.length} moves
+            done.
           </p>
         ) : null}
 

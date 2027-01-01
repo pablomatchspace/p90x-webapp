@@ -135,6 +135,11 @@ export function pauseAudio(): void {
   player().pause()
 }
 
+/** Where the audio is, in seconds. */
+export function audioPosition(): number {
+  return element?.currentTime ?? 0
+}
+
 /** Quieter while something else has to be heard. */
 export function duckAudio(quiet: boolean): void {
   player().volume = quiet ? DUCKED : 1

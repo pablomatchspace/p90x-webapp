@@ -734,5 +734,222 @@
         ]
       }
     ]
+  },
+  "x3-decelerator": {
+    "length": "34:19",
+    "end": "34:18",
+    "sections": [
+      {
+        "name": "Warm-Up",
+        "moves": [
+          "00:50 Run in Place",
+          "01:24 Jumping Jack",
+          "01:56 Twist and Pivot | Elbows up, eyes forward, head still",
+          "02:29 Forward Arm Circle | Thumb grip, big circles below shoulder height",
+          "02:44 Backward Arm Circle | Same grip, circle back",
+          "03:03 Elbow Butterfly | Knuckles at the temples, elbows together and wide",
+          "03:23 Double Knee Pull | Two pulls, then switch legs",
+          "03:44 Pigeon Pull | Shin across the body, two pulls, then switch",
+          "04:00-04:23 Standing Quad Stretch | Two pulls, knee past the other knee"
+        ]
+      },
+      {
+        "name": "Part 1",
+        "moves": [
+          "04:41-05:15 Bounding Squat — Right | Start on the right foot, leap sideways, hold on call",
+          "05:19-05:50 Bounding Squat — Left | Start on the left foot, leap sideways, hold on call",
+          "06:19-07:24 Crane Cracker Push-Up | Push-up, then knee on the bent elbow, hold, switch",
+          "07:48-08:50 Good God Squat | On the toes, flat back, arms forward, slow up and down",
+          "09:22-10:25 Elevator Pull-Up | Hold top, middle or bottom on call; band is easier",
+          "10:47-11:45 2-Pop Hop | Land on the right leg for 3, both feet low for 3, jump",
+          "12:16-13:14 Crawly Plyo Push-Up | Low, jump hands and feet to switch on call; or walk"
+        ]
+      },
+      {
+        "name": "Part 2",
+        "moves": [
+          "13:50-14:23 Holmsen Screamer Hold — Left | Land on the left leg, hold 3, back foot down, jump",
+          "14:37-15:09 Holmsen Screamer Hold — Right | Land on the right leg, hold 3, back foot down, jump",
+          "16:28-17:32 Chin Pull | Chin-up, then knees up, lower it all; own pace",
+          "18:24-18:58 Joel Jump Freeze — Right | Leap forward, right hand to the left foot, freeze, back",
+          "19:16-19:50 Joel Jump Freeze — Left | Leap forward, left hand to the right foot, freeze, back",
+          "20:13-21:17 Starfish Push-Up | Push-up, side arm balance with top leg up, switch",
+          "21:32-22:04 Duper 2 — Left | Left leg stands; slow down, other leg out, fast up",
+          "22:13-22:45 Duper 2 — Right | Right leg stands; slow down, other leg out, fast up",
+          "23:48-24:23 Vaulter Pull-Up — Right | One palm in, one palm out; count your reps",
+          "25:02-25:48 Vaulter Pull-Up — Left | Switch the hands, aim for the same number",
+          "26:04-27:07 Elevator Tiptoe Squat | Wide, heels up; bottom, middle, top on call",
+          "27:19-28:22 Superman/Bow | Superman, then hold the ankles and lift, on call",
+          "28:38-29:40 Spinning Plyo Squat Lunge | Squat, lunge, squat, lunge, squat, spin",
+          "29:50-30:50 Big Brother Burpee | Low push-up, knees to elbows, side arm balance, jump"
+        ]
+      },
+      {
+        "name": "Cool-Down",
+        "moves": [
+          "31:06 Easy Bounce | Shake out arms and legs",
+          "31:28 Wide-Leg Forward Fold | Arch back, then flat back with arms wide, then hang",
+          "31:51 Standing Side Stretch | Hands clasped to each side, then down each leg",
+          "32:20 Side Lunge Stretch | Right, left, then again deeper with the toes up",
+          "33:00 Runner Stretch — Left | Low lunge, then straight front leg, nose to knee",
+          "33:22 Runner Stretch — Right | Low lunge, then straight front leg, nose to knee",
+          "33:51 Downward Dog | One heel, then the other, then both",
+          "34:08 Standing Roll-Up | Feet to the hands, roll up slowly, reach up"
+        ]
+      }
+    ]
+  },
+  "x3-complex-upper": {
+    "length": "33:00",
+    "end": "32:43",
+    "sections": [
+      {
+        "name": "Warm-Up",
+        "moves": [
+          "00:13 Twist and Pivot | Elbows up, eyes forward, head still",
+          "00:43-01:14 Skip Lunge | Skip back and forth, bend the knee, use the arms",
+          "01:22 Side Lunge | Alternate sides, step to the middle",
+          "02:00 Forward Arm Circle | Thumb grip, big circles below shoulder height",
+          "02:22 Backward Arm Circle | Palms up, thumbs to the back, circle back",
+          "02:41-03:02 Elbow Butterfly | Knuckles at the temples, elbows together and wide"
+        ]
+      },
+      {
+        "name": "Round 1",
+        "moves": [
+          "03:19-03:57 Slow-Mo Chin-Up | 12 reps: 3 counts up, 3 down; band or chair is easier",
+          "04:21-04:39 X Plyo Push-Up | 8 reps: explode up, land pointing to the next towel",
+          "05:06-05:23 Lunge Thrust Press | 12 reps: lunge, then drive up and press, switch legs",
+          "06:07-06:32 W Pull-Up | 12 reps: pull right, center, left, center",
+          "06:46-07:46 Push-Up Bird Dog Crunch | 12 reps: push-up, opposite arm and leg, crunch, switch"
+        ]
+      },
+      {
+        "name": "Round 2",
+        "moves": [
+          "08:23-09:01 Slow-Mo Chin-Up | 12 reps: 3 counts up, 3 down; band or chair is easier",
+          "09:29-09:45 X Plyo Push-Up | 8 reps: explode up, land pointing to the next towel",
+          "10:16-10:34 Lunge Thrust Press | 12 reps: lunge, then drive up and press, switch legs",
+          "11:08-11:29 W Pull-Up | 12 reps: pull right, center, left, center",
+          "11:49-12:42 Push-Up Bird Dog Crunch | 12 reps: push-up, opposite arm and leg, crunch, switch"
+        ]
+      },
+      {
+        "name": "Round 3",
+        "moves": [
+          "14:06-14:46 Slow-Mo Chin-Up | 12 reps: 3 counts up, 3 down; band or chair is easier",
+          "15:41-15:58 X Plyo Push-Up | 8 reps: explode up, land pointing to the next towel",
+          "16:48-17:04 Lunge Thrust Press | 12 reps: lunge, then drive up and press, switch legs",
+          "17:53-18:15 W Pull-Up | 12 reps: pull right, center, left, center",
+          "18:43-19:38 Push-Up Bird Dog Crunch | 12 reps: push-up, opposite arm and leg, crunch, switch"
+        ]
+      },
+      {
+        "name": "Round 4",
+        "moves": [
+          "20:50-21:27 Slow-Mo Chin-Up | 12 reps: 3 counts up, 3 down; band or chair is easier",
+          "22:09-22:35 X Plyo Push-Up | 8 reps: explode up, land pointing to the next towel",
+          "23:23-23:42 Lunge Thrust Press | 12 reps; go lighter if the knees are tired",
+          "24:28-24:50 W Pull-Up | 12 reps: pull right, center, left, center",
+          "25:29-27:31 Push-Up Bird Dog Crunch | 12 reps, slow and exact: hold every crunch"
+        ]
+      },
+      {
+        "name": "Burnout",
+        "moves": [
+          "28:06 Slow-Mo Chin-Up | 6 reps, no break after it",
+          "28:32-28:46 X Plyo Push-Up | 6 reps, no towels needed",
+          "28:58 Lunge Thrust Press | 12 reps without dumbbells",
+          "29:23 W Pull-Up | 6 reps",
+          "29:41-30:13 Push-Up Bird Dog Crunch | Until the clock runs out"
+        ]
+      },
+      {
+        "name": "Cool-Down",
+        "moves": [
+          "30:45 Wide-Leg Forward Fold | Reach up, fold, rock side to side",
+          "31:08 Cat-Cow | Breathe in to arch, breathe out to round",
+          "31:25 Downward Dog | One heel, then the other, then both",
+          "31:43 Standing Roll-Up | Walk the feet to the hands, roll up slowly",
+          "31:54 Overhead Arm Opener | Reach up, forearms together, then open wide",
+          "32:10 Forward Hang | Straight legs, hang loose, then roll up slowly",
+          "32:28 Standing Shoulder Stretch | Palms together in front, then clasp behind the back"
+        ]
+      }
+    ]
+  },
+  "x3-complex-lower": {
+    "length": "33:49",
+    "end": "33:38",
+    "sections": [
+      {
+        "name": "Warm-Up",
+        "moves": [
+          "00:49 Run in Place",
+          "01:17 Twist and Pivot | Elbows up, eyes forward, head still",
+          "01:48-02:24 Mini Squat | Toes slightly out, drive the hands up and down",
+          "02:30-03:00 Side Lunge | Alternate sides, step to the middle",
+          "03:08 Atlas Twist — Right | No weight: reach low, pivot and press up high",
+          "03:26 Atlas Twist — Left | No weight: reach low, pivot and press up high",
+          "03:46 Double Knee Pull | Two pulls, then switch legs",
+          "04:03 Pigeon Pull | Shin across the body, two pulls, then switch",
+          "04:20-04:37 Standing Quad Stretch | Two pulls, knee goes behind the other knee"
+        ]
+      },
+      {
+        "name": "Round 1",
+        "moves": [
+          "05:04 Knee Drop Squat — Right | 10 reps: right leg stands, back foot off the floor",
+          "05:35-06:01 Knee Drop Squat — Left | 10 reps: left leg stands, back foot off the floor",
+          "06:21-06:41 Bounding Split Squat | 16 reps: two jumps forward, two back; light or no weight",
+          "07:00-07:30 Triple Speed Skater | 16 reps: three leaps to each side, doubles are easier",
+          "07:52-09:29 DS Double L | 10 reps: deadlift, squat, right lunge, left lunge",
+          "09:48-10:56 The Stabilizer | 10 holds of 5: forearm side plank, top leg up; switch"
+        ]
+      },
+      {
+        "name": "Round 2",
+        "moves": [
+          "11:49-12:20 Knee Drop Squat — Right | 10 reps: right leg stands, back foot off the floor",
+          "12:29-12:58 Knee Drop Squat — Left | 10 reps: left leg stands, back foot off the floor",
+          "13:29-13:46 Bounding Split Squat | 16 reps: two jumps forward, two back; light or no weight",
+          "14:12-14:42 Triple Speed Skater | 16 reps: three leaps to each side, doubles are easier",
+          "15:11-16:47 DS Double L | 10 reps: deadlift, squat, right lunge, left lunge",
+          "17:12-18:08 The Stabilizer | 10 holds of 5: forearm side plank, top leg up; switch"
+        ]
+      },
+      {
+        "name": "Round 3",
+        "moves": [
+          "18:49-19:15 Knee Drop Squat — Right | 10 reps: right leg stands, back foot off the floor",
+          "19:20-19:48 Knee Drop Squat — Left | 10 reps: left leg stands, back foot off the floor",
+          "20:02-20:21 Bounding Split Squat | 16 reps: two jumps forward, two back; light or no weight",
+          "20:37-21:07 Triple Speed Skater | 16 reps: three leaps to each side, doubles are easier",
+          "21:30-23:01 DS Double L | 10 reps: deadlift, squat, right lunge, left lunge",
+          "23:24-24:30 The Stabilizer | 10 holds of 5: forearm side plank, top leg up; switch"
+        ]
+      },
+      {
+        "name": "Round 4",
+        "moves": [
+          "25:05 Knee Drop Squat — Right | 10 reps: right leg stands, back foot off the floor",
+          "25:35-26:01 Knee Drop Squat — Left | 10 reps: left leg stands, back foot off the floor",
+          "26:21-26:36 Bounding Split Squat | 16 reps: two jumps forward, two back; light or no weight",
+          "26:58-27:27 Triple Speed Skater | 16 reps: three leaps to each side, doubles are easier",
+          "27:53-29:40 DS Double L | 10 reps: deadlift, squat, right lunge, left lunge",
+          "29:52-30:50 The Stabilizer | 10 holds of 5: forearm side plank, top leg up; switch"
+        ]
+      },
+      {
+        "name": "Cool-Down",
+        "moves": [
+          "31:54 Standing Chest Opener | Breathe in to reach up wide, breathe out to let go",
+          "32:10 Runner Stretch — Right | Side lunge, low lunge, then straight front leg",
+          "32:42 Runner Stretch — Left | Side lunge, low lunge, then straight front leg",
+          "33:08 Wide-Leg Forward Fold | Hang loose, then walk back to a plank",
+          "33:19 Downward Dog to Stand | Press the heels down, feet to the hands, roll up"
+        ]
+      }
+    ]
   }
 }
