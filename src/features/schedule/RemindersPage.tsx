@@ -118,7 +118,10 @@ export function RemindersPage() {
             Import into a separate calendar, for example “Workouts”. Then you can hide or delete all
             of them at once.
           </li>
-          <li>After you reschedule, download the file again and import it once more.</li>
+          <li>
+            After you reschedule, download the file again and import it once more. If you moved day
+            1 of the program, delete the old events first.
+          </li>
         </ul>
       </Card>
     </Page>
