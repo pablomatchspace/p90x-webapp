@@ -15,6 +15,24 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E51.U213.B02 (package 1.51.213-b2) — 2027-01-01
+
+Fixes from a second review.
+
+- **The timer and the audio play together again** on P90X and Generation Next: starting the timer no longer closes
+  the audio.
+- **After Stop or a reload, the done list no longer fills up with moves you did not do.** In Chrome it counted
+  everything before the point where the audio went on.
+- Stop, close or a reload in the last minute keeps the moves done so far.
+- The audio counts for the day it was started for, so opening another day of the same workout no longer completes
+  that one.
+- A reload on the summary keeps your corrections.
+- A round that only lost its start date can go on, but no other program can start on top of it. Every screen says
+  so and leads to its date.
+- A weigh-in on the day one program ends and the next one starts belongs to the new one. Body trends rates only
+  weigh-ins of the running program, and a height entered later also counts for older weigh-ins.
+- Yoga X reminders are 30 minutes long when Yoga X is set to the P90X3 version.
+
 ## 1.E51.U213.B01 (package 1.51.213-b1) — 2027-01-01
 
 Fixes from a full review of the last six releases.
@@ -25,7 +43,7 @@ Fixes from a full review of the last six releases.
   jump, on any screen, marks nothing; and going **Back** takes a mistaken Skip back.
 - The summary always comes: when the file ends a moment early, and with **Skip** after the last move. Leaving it
   puts the audio away, so opening the workout again no longer overwrites what was saved.
-- Every workout keeps its own position, for three hours. After that it starts over.
+- Every workout keeps its own position, for up to three hours while the app stays open. After that it starts over.
 - Dynamix can be played on P90X3 rest days. A move in the warm-up no longer counts for the same move in the main part.
 - The player stops when you switch it off, and when its file is replaced or removed. If a file cannot be played,
   the Audio link comes back.

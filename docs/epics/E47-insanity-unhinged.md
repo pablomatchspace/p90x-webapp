@@ -15,7 +15,7 @@ All 45 workout videos of INSANITY: Unhinged are available, so the program can jo
 
 | Topic | Decision |
 |---|---|
-| Two calendars | Both official ones. They are two choices on the start screen and two variants of one program, so they share history and can be compared |
+| Two calendars | Both official ones. They are two choices on the start screen and two variants of one program, so they share history. Comparing the two shows adherence and body; their strength tracks repeat the videos in a different order, so those are left out |
 | "Last time" | Rolling (E43): most videos come up once or twice, so the app looks back at the same move in any earlier workout |
 | What is logged | Moves with dumbbells and moves done for counted or maximum reps. Warm-ups, stretches and bodyweight cardio for time are not rows |
 | Primer Weeks | Marked as recovery weeks; the official text calls them time to recover and rebuild |

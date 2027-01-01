@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyState } from '@/lib/shared'
-import { beginProgram, canStartProgram, readyPlan, suggestedNextStart } from './program'
+import { beginProgram, readyPlan, suggestedNextStart } from './program'
 
 /**
  * Program-lifecycle invariant (US-084), extracted from the application layer:
@@ -8,29 +8,34 @@ import { beginProgram, canStartProgram, readyPlan, suggestedNextStart } from './
  * overwrites an existing program — re-anchoring goes through setStartDate.
  */
 
-describe('canStartProgram', () => {
-  it('is true only while no program exists', () => {
-    const settings = emptyState().settings
-    expect(canStartProgram(settings)).toBe(true)
-    settings.startDate = '2026-01-05'
-    expect(canStartProgram(settings)).toBe(false)
-  })
-})
-
 describe('beginProgram', () => {
+  const classic = { suite: 'p90x', variant: 'classic' } as const
+  const lean = { suite: 'p90x', variant: 'lean' } as const
+
   it('sets program and day 1 on a fresh document', () => {
-    const settings = emptyState().settings
-    expect(beginProgram(settings, '2026-01-05', { suite: 'p90x', variant: 'lean' })).toBe(true)
-    expect(settings.startDate).toBe('2026-01-05')
-    expect(settings.program).toEqual({ suite: 'p90x', variant: 'lean' })
+    const doc = emptyState()
+    expect(beginProgram(doc, '2026-01-05', lean)).toBe(true)
+    expect(doc.settings.startDate).toBe('2026-01-05')
+    expect(doc.settings.program).toEqual(lean)
   })
 
   it('refuses to overwrite an existing program', () => {
-    const settings = emptyState().settings
-    beginProgram(settings, '2026-01-05', { suite: 'p90x', variant: 'classic' })
-    expect(beginProgram(settings, '2026-02-02', { suite: 'p90x', variant: 'lean' })).toBe(false)
-    expect(settings.startDate).toBe('2026-01-05')
-    expect(settings.program).toEqual({ suite: 'p90x', variant: 'classic' })
+    const doc = emptyState()
+    beginProgram(doc, '2026-01-05', classic)
+    expect(beginProgram(doc, '2026-02-02', lean)).toBe(false)
+    expect(doc.settings.startDate).toBe('2026-01-05')
+    expect(doc.settings.program).toEqual(classic)
+  })
+
+  it('a round that only lost its start date can go on, but not as another program', () => {
+    const doc = emptyState()
+    beginProgram(doc, '2026-01-05', classic)
+    doc.workoutLogs = { 'chest-back': { sessions: [{ programDayId: 'd001' }] } }
+    doc.settings.startDate = null
+    expect(beginProgram(doc, '2026-02-02', lean)).toBe(false)
+    expect(doc.settings).toMatchObject({ startDate: null, program: classic })
+    expect(beginProgram(doc, '2026-02-02', classic)).toBe(true)
+    expect(doc.settings.startDate).toBe('2026-02-02')
   })
 })
 
@@ -62,13 +67,19 @@ describe('the planned next program (E50)', () => {
     expect(readyPlan(moved)).toBeNull()
   })
 
-  it('is used up by starting it, not by starting another one', () => {
-    const { settings } = planned()
-    beginProgram(settings, '2026-01-05', { suite: 'p90x', variant: 'classic' })
-    expect(settings.nextProgram).toEqual(plan)
-    settings.startDate = null
-    beginProgram(settings, '2026-04-20', plan.program)
-    expect(settings.nextProgram).toBeNull()
+  it('is used up by starting it, not by starting another one or going on with a round', () => {
+    const doc = planned()
+    beginProgram(doc, '2026-01-05', { suite: 'p90x', variant: 'classic' })
+    expect(doc.settings.nextProgram).toEqual(plan)
+    doc.settings.startDate = null
+    beginProgram(doc, '2026-04-20', plan.program)
+    expect(doc.settings.nextProgram).toBeNull()
+
+    const again = planned() // the same program once more, planned during its first round
+    again.settings.program = plan.program
+    again.workoutLogs = { 'l4-w1d1': { sessions: [{ programDayId: 'd001' }] } }
+    beginProgram(again, '2026-01-05', plan.program)
+    expect(again.settings.nextProgram).toEqual(plan)
   })
 })
 

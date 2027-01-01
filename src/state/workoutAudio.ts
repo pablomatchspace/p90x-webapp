@@ -28,8 +28,10 @@ const IDLE: PlayerState = {
 }
 export const usePlayer = create<PlayerState>()(() => IDLE)
 
-/** One workout's audio as far as it was played: where to go on, and what was heard. */
+/** One workout done on one day, as far as its audio was played: where to go on, and what was heard. */
 export interface AudioRun {
+  /** the program day; null while no screen that knows it has played or followed the audio */
+  day: string | null
   time: number
   duration: number
   heard: readonly Stretch[]
@@ -41,8 +43,6 @@ export const SEEK_SECONDS = 15
 const DUCKED = 0.25
 /** the runs, so a reload in the middle of a workout does not start over */
 const RUNS_KEY = 'workout-audio-runs'
-/** left this close to the end, the workout was over: the next time starts at 0:00 */
-const OVER_SECONDS = 60
 /** a workout left longer ago is not gone on with */
 const RUN_MS = 3 * 60 * 60 * 1000
 
@@ -50,6 +50,10 @@ let element: HTMLAudioElement | null = null
 let url: string | null = null
 /** what was heard of the loaded workout before its file was loaded this time */
 let heardBefore: readonly Stretch[] = []
+/** where the file being loaded has to go on */
+let startAt = 0
+/** counts what is loaded or closed, so a file that arrives late is not used any more */
+let turn = 0
 
 type Runs = Record<string, AudioRun | undefined>
 const useRuns = create<Runs>()(() => {
@@ -77,10 +81,20 @@ export function useAudioRun(workoutKey: string): AudioRun | undefined {
   return useRuns((runs) => fresh(runs[workoutKey]))
 }
 
-/** The workout is done: put its audio away, and start over the next time. */
-export function forgetAudioRun(workoutKey: string): void {
-  if (usePlayer.getState().workoutKey === workoutKey) closeAudio()
+/** The run belongs to this day, unless it has one already. */
+export function claimAudioRun(workoutKey: string, day: string): void {
+  const run = useRuns.getState()[workoutKey]
+  if (run?.day === null) saveRun(workoutKey, { ...run, day })
+}
+
+/** The workout is done and saved: the next time starts over. Its audio plays on. */
+export function finishAudioRun(workoutKey: string): void {
   saveRun(workoutKey, undefined)
+}
+
+/** Put the audio of a workout away, if it is the loaded one. */
+export function closeWorkoutAudio(workoutKey: string): void {
+  if (usePlayer.getState().workoutKey === workoutKey) closeAudio()
 }
 
 // the file of the loaded workout was replaced or removed
@@ -96,20 +110,26 @@ function player(): HTMLAudioElement {
   const sync = () =>
     usePlayer.setState({
       playing: !audio.paused && !audio.ended,
-      time: audio.currentTime,
+      time: audioPosition(),
       duration: Number.isFinite(audio.duration) ? audio.duration : 0,
     })
   for (const event of ['play', 'pause', 'ended', 'seeked', 'durationchange', 'timeupdate']) {
     audio.addEventListener(event, sync)
   }
+  // Not before the metadata: Chrome would count everything up to there as played.
+  audio.addEventListener('loadedmetadata', () => {
+    if (startAt > 0) audio.currentTime = startAt
+  })
   audio.addEventListener('timeupdate', () => {
     const { workoutKey } = usePlayer.getState()
-    // a closed file still sends its last event, when the next one is not loaded yet
-    if (workoutKey === null || !Number.isFinite(audio.duration)) return
+    const run = workoutKey === null ? undefined : useRuns.getState()[workoutKey]
     const { currentTime, duration, played } = audio
+    // no run: it is finished. No length: a closed file still sends its last event
+    if (workoutKey === null || run === undefined || Number.isNaN(duration)) return
     saveRun(workoutKey, {
-      time: duration - currentTime < OVER_SECONDS ? 0 : currentTime,
-      duration,
+      ...run,
+      time: currentTime,
+      duration: Number.isFinite(duration) ? duration : 0,
       // the browser keeps these itself, so they are right with the screen off too
       heard: [
         ...heardBefore,
@@ -146,31 +166,51 @@ function lockScreenControls(title: string): void {
   on('seekto', (d) => d.seekTime !== undefined && seekAudioTo(d.seekTime))
 }
 
-/** Start a workout's audio, where it was left in the last hours. */
-export async function playWorkoutAudio(workoutKey: string, title: string): Promise<void> {
+/**
+ * Start a workout's audio for a program day, where it was left in the last
+ * hours. Another day is a run of its own; a screen that knows no day goes on
+ * with the run there is.
+ */
+export async function playWorkoutAudio(
+  workoutKey: string,
+  title: string,
+  day: string | null = null,
+): Promise<void> {
   const audio = player()
   const current = usePlayer.getState()
-  if (current.workoutKey !== workoutKey || current.failed) {
+  const loaded = current.workoutKey === workoutKey && !current.failed
+  const left = fresh(useRuns.getState()[workoutKey])
+  const same = day === null || left?.day === day || (loaded && left?.day === null)
+  if (!loaded || left === undefined || !same) {
     closeAudio()
+    const mine = turn
     usePlayer.setState({ ...IDLE, workoutKey, title })
+    const run =
+      left !== undefined && same ? left : { day, time: 0, duration: 0, heard: [], at: Date.now() }
+    saveRun(workoutKey, { ...run, at: Date.now() })
+    heardBefore = run.heard
     const blob = await audioBlob(workoutKey)
-    if (usePlayer.getState().workoutKey !== workoutKey) return // closed or changed meanwhile
+    if (turn !== mine) return // closed or changed meanwhile
     if (blob === null) {
       usePlayer.setState({ failed: true })
       return
     }
-    const run = fresh(useRuns.getState()[workoutKey])
-    if (run === undefined || run.time === 0) saveRun(workoutKey, undefined) // starts over
-    heardBefore = (run?.time ?? 0) > 0 ? (run?.heard ?? []) : []
+    const ended = run.duration > 0 && run.duration - run.time < 1
+    startAt = ended ? 0 : run.time
     url = URL.createObjectURL(blob)
     audio.src = url
-    audio.currentTime = run?.time ?? 0
     lockScreenControls(title)
   }
+  if (day !== null) claimAudioRun(workoutKey, day)
   await resumeAudio()
 }
 
 export async function resumeAudio(): Promise<void> {
+  const { workoutKey, title } = usePlayer.getState()
+  const run = workoutKey === null ? undefined : useRuns.getState()[workoutKey]
+  if (workoutKey !== null && run !== undefined && fresh(run) === undefined) {
+    return playWorkoutAudio(workoutKey, title) // paused hours ago: this is another workout
+  }
   try {
     await player().play()
   } catch {
@@ -183,9 +223,10 @@ export function pauseAudio(): void {
   player().pause()
 }
 
-/** Where the audio is, in seconds. */
+/** Where the audio is, in seconds; while the file is loading, where it will start. */
 export function audioPosition(): number {
-  return element?.currentTime ?? 0
+  if (element === null) return 0
+  return Number.isNaN(element.duration) ? startAt : element.currentTime
 }
 
 /** Quieter while something else has to be heard. */
@@ -197,16 +238,18 @@ export function seekAudioTo(seconds: number): void {
   const audio = player()
   const end = Number.isFinite(audio.duration) ? audio.duration : seconds
   const time = Math.max(0, Math.min(end, seconds))
-  audio.currentTime = time
+  if (Number.isNaN(audio.duration)) startAt = time
+  else audio.currentTime = time
   usePlayer.setState({ time }) // the element reports it only once it is there
 }
 
 export function seekAudioBy(seconds: number): void {
-  seekAudioTo(player().currentTime + seconds)
+  seekAudioTo(audioPosition() + seconds)
 }
 
 /** Stop and put the dock away. */
 export function closeAudio(): void {
+  turn++
   if (element !== null) {
     element.pause()
     element.volume = 1 // closed in the middle of a cue

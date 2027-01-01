@@ -1,18 +1,22 @@
 import { Link } from 'react-router-dom'
+import { OpenRoundCard } from '@/components/OpenRoundCard'
 import { Card } from '@/components/Page'
 import { formatLong, programLabel } from '@/lib/shared'
-import { useReadyPlan } from '@/state/selectors'
+import { useReadyPlan, useRoundOpen } from '@/state/selectors'
 
 /**
  * The shared "no program yet" empty state (US-086). Every primary screen hits it
  * while `settings.startDate` is null, so the two ways in — start fresh from a
  * date, or import an existing dataset — live in one place rather than drifting
  * across four copies. `hint` carries the screen-specific line. A planned next
- * program (E50) takes its place, one tap from starting.
+ * program (E50) takes its place, one tap from starting; so does a round that
+ * only lost its start date.
  */
 export function NoProgramCard({ hint }: { hint: string }) {
   const plan = useReadyPlan()
+  const open = useRoundOpen()
   const next = plan === null ? null : programLabel(plan.program)
+  if (open) return <OpenRoundCard />
   return (
     <Card>
       <h2 className="font-semibold">{next === null ? 'No program yet' : `Up next: ${next}`}</h2>

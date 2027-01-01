@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Archive, Flag, Pencil, RotateCcw, Trash2 } from 'lucide-react'
+import { OpenRoundCard } from '@/components/OpenRoundCard'
 import { Card, Page } from '@/components/Page'
 import { archivedOn, latestStartStats } from '@/lib/rounds'
 import { formatDay, formatLong, programLabel, todayISO } from '@/lib/shared'
@@ -36,18 +37,7 @@ function CurrentRoundCard({ onArchived }: { onArchived: (label: string) => void 
 
   if (settings.startDate === null) {
     return open ? (
-      <Card>
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <Flag className="h-4 w-4 text-red-600" aria-hidden /> Your round has no start date
-        </h2>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Its logs are still here ({programLabel(settings.program)}). Set the start date again to go
-          on with it, or to archive it before you start or restore another one.
-        </p>
-        <Link to="/more/settings" className={`mt-3 inline-block ${primaryButton}`}>
-          Set the start date
-        </Link>
-      </Card>
+      <OpenRoundCard />
     ) : (
       <Card>
         <h2 className="flex items-center gap-2 text-base font-semibold">

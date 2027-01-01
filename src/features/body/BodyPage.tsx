@@ -173,10 +173,11 @@ export function BodyPage() {
   const [showAll, setShowAll] = useState(false)
 
   /** E46: start weight, targets and limits of the program a weigh-in was part of */
-  const settingsOn = (date: ISODate): Settings => ({
-    ...settings,
-    ...roundOfWeighIn(date, archived, settings.startDate)?.snapshot,
-  })
+  const settingsOn = (date: ISODate): Settings => {
+    const snapshot = roundOfWeighIn(date, archived, settings.startDate)?.snapshot
+    // a height entered later is still the athlete's height
+    return { ...settings, ...snapshot, height: snapshot?.height ?? settings.height }
+  }
   const units = settings.units
   const unit = weightUnit(units)
   const bounds = boundsFrom(settingsOn(selected))

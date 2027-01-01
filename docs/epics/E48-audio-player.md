@@ -21,7 +21,7 @@ has to switch between the audio and the log.
 | Finding the workout | By file name, compared by letters and digits only. The running program wins; another program matches only if the name is unique |
 | Next to the link | Stored audio takes the place of the Audio link; removing it brings the link back |
 | Timer cues | Beeps and spoken cues turn the audio down while they sound |
-| Going on | Each workout goes on where it was left in the last three hours; later, or in its last minute, it starts over |
+| Going on | A workout goes on where it was left, for the same program day and for up to three hours while the app stays open. Another day, later, or after the end of the file it starts at 0:00 |
 | Changes while loaded | The player closes when it is switched off, or when its file is replaced or removed. If the file cannot be played, the Audio link comes back |
 | Data reset | Keeps the files. They are media, not personal data, and take long to load again |
 
@@ -31,8 +31,9 @@ has to switch between the audio and the log.
 - `src/state/audioLibrary.ts` — the files in IndexedDB, plus the list the screens read. It asks the browser for
   persistent storage, and a full disk is reported, not thrown.
 - `src/state/workoutAudio.ts` — one `<audio>` element outside React, so it keeps playing between
-  screens. Media Session gives lock-screen controls. Per workout, the position and the stretches that were
-  played are kept in `sessionStorage` for a reload.
+  screens. Media Session gives lock-screen controls. An `AudioRun` per workout keeps its day, the position and
+  the stretches that were played, in `sessionStorage` for a reload. The position is set only once the file's
+  length is known, because Chrome counts everything up to an earlier one as played.
 - `AudioDock` — play/pause, 15 seconds back and forward, position and close, docked above the navigation.
 - `audio.ts` reports when a cue sounds (`onCue`), including cues scheduled on the audio clock.
 

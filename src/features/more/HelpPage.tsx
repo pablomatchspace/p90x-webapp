@@ -106,6 +106,11 @@ export function HelpPage() {
           silent switch mutes the beeps.
         </p>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+          <span className="font-medium">Your own audio files:</span> load them in Settings → Workout
+          audio. They play inside the app on every screen, offline and with the screen off. When
+          play follows the workout&rsquo;s audio, the app adds no beeps or voice of its own.
+        </p>
+        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
           <span className="font-medium">Speaking your reps:</span> in focus mode, tap{' '}
           <span className="font-medium">Voice entry</span> and say one phrase (English recognition):
         </p>

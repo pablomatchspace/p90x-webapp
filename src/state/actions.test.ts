@@ -366,6 +366,16 @@ describe('the next program (E50 US-209)', () => {
 })
 
 describe('a round whose start date was cleared (E28)', () => {
+  it('does not take another program on top', () => {
+    startProgram('2026-01-05', { suite: 'liift4', variant: 'standard' })
+    setRoundValue('l4-w1d1', 'd001', 'chest-press', 0, 'reps', 10)
+    setStartDate(null)
+    startProgram('2026-04-13', { suite: 'p90x', variant: 'classic' })
+    expect(useStore.getState().data.settings.startDate).toBeNull()
+    startProgram('2026-01-12', { suite: 'liift4', variant: 'standard' })
+    expect(useStore.getState().data.settings.startDate).toBe('2026-01-12')
+  })
+
   it('is not overwritten by restoring another one', () => {
     startProgram('2026-01-05', { suite: 'p90x', variant: 'classic' })
     completeRound()

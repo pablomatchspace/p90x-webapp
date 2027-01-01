@@ -157,16 +157,24 @@ test('switching the player off stops it', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Workout audio' })).toHaveCount(0)
 })
 
-test('an audio left in its last minute starts over next time', async ({ page }) => {
+test('an audio goes on in its last minute, and starts over after its end', async ({ page }) => {
   await startLiift4(page)
   await load(page, [file('W1D1 Chest-Triceps - 50-50.wav', wav(120))])
   await page.goto('#/today')
-  await page.getByRole('button', { name: /^Play W1D1/ }).click()
+  const play = page.getByRole('button', { name: /^Play W1D1/ })
+  await play.click()
   await expect(dock(page)).toContainText('/ 2:00')
   await dock(page).getByLabel('Audio position').fill('110')
-  await expect(dock(page)).toContainText(/1:5\d \//)
+  await expect(dock(page)).toContainText(/1:5[1-9] \//)
   await dock(page).getByRole('button', { name: 'Close audio' }).click()
-  await page.getByRole('button', { name: /^Play W1D1/ }).click()
+  await play.click()
+  await expect(dock(page)).toContainText(/1:5\d \/ 2:00/)
+
+  await dock(page).getByLabel('Audio position').fill('118')
+  await expect(dock(page).getByRole('button', { name: 'Play audio' })).toBeVisible()
+  await expect(dock(page)).toContainText('2:00 / 2:00')
+  await dock(page).getByRole('button', { name: 'Close audio' }).click()
+  await play.click()
   await expect(dock(page)).toContainText(/0:0\d \/ 2:00/)
 })
 
@@ -191,5 +199,12 @@ test('the guided play screen offers stored audio, also without any link', async 
   await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
   await page.goto('#/workouts/plyometrics/play/d002')
   await page.getByRole('button', { name: 'Play Plyometrics audio' }).click()
-  await expect(dock(page)).toContainText('Plyometrics')
+  await expect(dock(page)).toContainText(/0:0[1-9] \//)
+
+  // this timeline has no video times: the timer runs next to the audio
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(page.getByRole('timer', { name: 'Segment time remaining' })).toBeVisible()
+  await expect(dock(page).getByRole('button', { name: 'Pause audio' })).toBeVisible()
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await expect(dock(page).getByRole('button', { name: 'Pause audio' })).toBeVisible()
 })

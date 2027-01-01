@@ -553,7 +553,11 @@ export function FocusPage() {
                 Play
               </button>
               {/* E27: open the session video/audio deeplink in a new tab (parity with Today) */}
-              <MediaLinks workoutKey={key} workoutName={def?.name ?? ''} />
+              <MediaLinks
+                workoutKey={key}
+                workoutName={def?.name ?? ''}
+                programDayId={programDayId}
+              />
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
               <span>Work slot:</span>

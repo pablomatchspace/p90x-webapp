@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
-import { getWorkout, hasWorkoutIn } from '@/lib/shared'
+import { getWorkout, hasWorkoutIn, todayISO } from '@/lib/shared'
 import { workoutOccurrences } from '@/lib/schedule'
 import { useSchedule, useSettings } from '@/state/selectors'
 import { CompletionLog } from './CompletionLog'
@@ -23,11 +23,17 @@ export function WorkoutDetailPage() {
   const suite = useSettings().program.suite
   if (!hasWorkoutIn(suite, key)) return <Navigate to="/workouts" replace />
   const def = getWorkout(key)
+  const occurrences = schedule === null ? [] : workoutOccurrences(schedule, key)
+  const today = todayISO()
 
   const backLink = (
     <>
       {/* E23: open the session video/audio deeplink in a new tab */}
-      <MediaLinks workoutKey={key} workoutName={def.name} />
+      <MediaLinks
+        workoutKey={key}
+        workoutName={def.name}
+        programDayId={occurrences.find((d) => d.date === today)?.programDayId}
+      />
       <Link
         to="/workouts"
         className="flex h-9 items-center rounded-lg border border-zinc-300 px-3 text-sm font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
@@ -54,8 +60,6 @@ export function WorkoutDetailPage() {
       </Page>
     )
   }
-
-  const occurrences = workoutOccurrences(schedule, key)
 
   return (
     <Page title={def.name} subtitle={STYLE_LABELS[def.style]} actions={backLink}>

@@ -170,7 +170,11 @@ function WorkoutCard({
               </Link>
             ) : null}
             {/* E23: open the session video/audio deeplink in a new tab */}
-            <MediaLinks workoutKey={workoutKey} workoutName={def.name} />
+            <MediaLinks
+              workoutKey={workoutKey}
+              workoutName={def.name}
+              programDayId={day.programDayId}
+            />
           </div>
         </div>
       ) : (
@@ -214,7 +218,11 @@ function WorkoutCard({
             Open grid
           </Link>
           {/* E23: open the session video/audio deeplink in a new tab */}
-          <MediaLinks workoutKey={workoutKey} workoutName={def.name} />
+          <MediaLinks
+            workoutKey={workoutKey}
+            workoutName={def.name}
+            programDayId={day.programDayId}
+          />
         </div>
       )}
     </Card>

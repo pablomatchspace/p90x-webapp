@@ -80,9 +80,9 @@ export function roundOfWeighIn(
   const running = open
     .filter((r) => compareISO(r.startDate, date) <= 0)
     .sort((a, b) => compareISO(b.startDate, a.startDate))[0]
-  const live = liveStart !== null && compareISO(liveStart, date) < 0 ? liveStart : null
+  const live = liveStart !== null && compareISO(liveStart, date) <= 0 ? liveStart : null
   if (running !== undefined) {
-    return live !== null && compareISO(live, running.startDate) > 0 ? null : running
+    return live !== null && compareISO(live, running.startDate) >= 0 ? null : running
   }
   if (live !== null) return null
   return [...open].sort((a, b) => compareISO(a.startDate, b.startDate))[0] ?? null

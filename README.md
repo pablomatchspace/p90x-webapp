@@ -163,7 +163,7 @@ first if the source changed.
 ```
 src/lib/        pure logic — scoring, schedule, body/setup math, adherence, charts (fully unit-tested)
 src/state/      Zustand store, actions, localStorage persistence + recovery
-src/features/   screens by area (start, today, schedule, workouts, body, dashboard, more)
+src/features/   screens by area (start, today, schedule, workouts, body, dashboard, rounds, more)
 src/components/ shared UI (Layout, Page, NoProgramCard, ErrorBoundary, SystemBanners, LineChart)
 src/data/       generated static assets — Classic/Lean templates + exercise catalog, Generation Next and the BODi
                 program library in programs/, guided timelines in timelines/ (no personal data)

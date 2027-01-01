@@ -56,17 +56,22 @@ test('a plan waits while the round before it only lost its start date', async ({
   await page.goto('#/more/settings')
   await page.getByLabel('Start date').fill('')
   await page.getByRole('button', { name: 'Clear start date' }).click()
-  await page.goto('#/today')
-  await expect(page.getByRole('heading', { name: 'No program yet' })).toBeVisible()
-  await page.goto('#/start')
-  await expect(page.getByRole('radio', { name: /^MAX BUILT/ })).toBeChecked()
-  await page.goto('#/rounds')
-  await expect(page.getByRole('heading', { name: 'Your round has no start date' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Start LIIFT4' })).toHaveCount(0)
+  for (const screen of ['#/today', '#/rounds']) {
+    await page.goto(screen)
+    await expect(page.getByRole('heading', { name: 'Your round has no start date' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Start LIIFT4' })).toHaveCount(0)
+  }
 
-  // set again, the round goes on with its log and the plan is still there
+  // the round can only go on as what it is, with its log, and the plan is still there
   await page.getByRole('link', { name: 'Set the start date' }).click()
+  await expect(page.getByRole('heading', { name: 'Going on with MAX BUILT' })).toBeVisible()
+  await expect(page.getByRole('radio')).toHaveCount(0)
   await page.getByLabel('Start date').fill('2026-01-12')
+  await page.getByRole('button', { name: 'Go on' }).click()
+  await page.goto('#/workouts/mb-chest-1?day=d001')
+  await expect(
+    page.getByRole('textbox', { name: 'Bench Press round 1 reps', exact: true }),
+  ).toHaveValue('8')
   await page.goto('#/rounds')
   await expect(page.getByText('LIIFT4 · starts')).toBeVisible()
   await page.getByRole('button', { name: 'Complete round & archive…' }).click()

@@ -22,9 +22,15 @@ import {
   type ArchivedRound,
   type ISODate,
 } from '@/lib/shared'
-import { archivedOn } from '@/lib/rounds'
+import { archivedOn, withoutInnerRounds } from '@/lib/rounds'
 import type { Schedule } from '@/lib/schedule'
-import { useBodyLog, useFeature, useSchedule, useSettings } from '@/state/selectors'
+import {
+  useBodyLog,
+  useCurrentWeighIns,
+  useFeature,
+  useSchedule,
+  useSettings,
+} from '@/state/selectors'
 import { useStore } from '@/state/store'
 import { Chip } from '@/features/schedule/Chip'
 import { buildBodyMetrics, progressToTarget, TONE_CHIP, type MetricKey } from './bodyMetrics'
@@ -143,7 +149,11 @@ export function BodyTrendsPage() {
 
   const entries = useMemo(() => {
     if (range === 'program' && schedule !== null) {
-      return bodyLog.filter((e) => compareISO(e.date, schedule.startDate) >= 0)
+      return withoutInnerRounds(
+        bodyLog.filter((e) => compareISO(e.date, schedule.startDate) >= 0),
+        schedule.startDate,
+        archived,
+      )
     }
     if (range === 'phase' && phaseWindow !== null) {
       return bodyLog.filter(
@@ -152,7 +162,7 @@ export function BodyTrendsPage() {
       )
     }
     return bodyLog
-  }, [bodyLog, range, phaseWindow, schedule])
+  }, [bodyLog, range, phaseWindow, schedule, archived])
 
   const chart = useMemo(() => {
     if (entries.length === 0) return null
@@ -230,8 +240,11 @@ export function BodyTrendsPage() {
   ].filter((r): r is RefLine => r !== null)
 
   const latest = chart?.latest ?? null
-  const tone = metric.higherIsBetter ? null : threshold(latest, metric.target, metric.limit)
-  const progress = progressToTarget(metric, latest)
+  // the targets are those of the running program; an older weigh-in is not measured by them
+  const current = useCurrentWeighIns().some((e) => e.date === chart?.last)
+  const tone =
+    metric.higherIsBetter || !current ? null : threshold(latest, metric.target, metric.limit)
+  const progress = current ? progressToTarget(metric, latest) : null
 
   const series: ChartSeries[] =
     chart === null

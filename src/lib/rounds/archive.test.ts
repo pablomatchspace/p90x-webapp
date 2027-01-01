@@ -120,6 +120,13 @@ describe('whose weigh-in is it? (one body log for every program, E46)', () => {
     expect(of('2026-08-15', null)).toBeNull()
   })
 
+  it('the day one round ends and the next one starts belongs to the new one', () => {
+    const next = round('next', '2026-04-05', '2026-05-30')
+    expect(roundOfWeighIn('2026-04-05', [spring], '2026-04-05')).toBeNull()
+    expect(roundOfWeighIn('2026-04-05', [spring, next], null)?.id).toBe('next')
+    expect(roundOfWeighIn('2026-04-04', [spring], '2026-04-05')?.id).toBe('spring')
+  })
+
   it('a restored round owns its days around a shorter one in the middle', () => {
     const of = (date: string, live: string | null) =>
       roundOfWeighIn(date, live === null ? [summer, longer] : [summer], live)?.id ?? null
