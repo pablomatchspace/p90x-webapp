@@ -15,6 +15,14 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E49.U208.B00 (package 1.49.208) — 2027-01-01
+
+- **Guided play for every cardio, yoga and mobility day** of the library programs: press **Play workout** and
+  the app shows each move of the video in turn, with the time left, the next move and a short cue.
+- **It can follow the workout's audio.** With the audio file on the device, **Start with audio** keeps the
+  screen in step with the trainer, also when you pause or jump. Skip and Back move the audio.
+- No schema change (v18).
+
 ## 1.E48.U205.B00 (package 1.48.205) — 2027-01-01
 
 - **New: play workout audio inside the app.** Settings → Workout audio has **Load audio files…**. Pick the

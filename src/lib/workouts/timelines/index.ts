@@ -13,6 +13,7 @@ import {
   gnBonusGlutes,
   gnBonusShoulders,
 } from './gennext/bonus'
+import { libraryTimelines } from './library'
 import { gnAccelDecel, gnCardioBoxing, gnPlyometrix, gnSpeedAndAgility } from './gennext/npt'
 
 /**
@@ -41,11 +42,15 @@ const TIMELINES: PlayTimeline[] = [
   gnBonusClassicPushPull,
   gnBonusGlutes,
   gnBonusShoulders,
+  // E49 library programs — every workout without a log of its own
+  ...libraryTimelines,
 ]
 
 export function hasTimeline(workoutKey: string): boolean {
   return TIMELINES.some((t) => t.workoutKey === workoutKey)
 }
+
+export { segmentAt } from './library/build'
 
 /** All timelines for a workout key (e.g. yoga variants). Empty if none. */
 export function timelinesFor(workoutKey: string): PlayTimeline[] {

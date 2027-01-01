@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
 import { formatLong } from '@/lib/shared'
@@ -15,7 +15,7 @@ import {
 } from '@/lib/workouts'
 import { getWorkout, hasWorkoutIn } from '@/lib/shared'
 import { workoutOccurrences, type ProgramDay } from '@/lib/schedule'
-import { getTimeline, loggedLabels, timelinesFor } from '@/lib/workouts'
+import { getTimeline, loggedLabels, segmentAt, timelinesFor } from '@/lib/workouts'
 import type { PlaySegment, PlayTimeline } from '@/lib/workouts'
 import {
   setCompletionStatus,
@@ -23,7 +23,17 @@ import {
   setSessionNotes,
   updatePlayerSettings,
 } from '@/state/actions'
-import { useSchedule, useSettings, useWorkoutSessions } from '@/state/selectors'
+import { useAudioLibrary } from '@/state/audioLibrary'
+import { useFeature, useSchedule, useSettings, useWorkoutSessions } from '@/state/selectors'
+import {
+  audioPosition,
+  closeAudio,
+  pauseAudio,
+  playWorkoutAudio,
+  resumeAudio,
+  seekAudioTo,
+  usePlayer,
+} from '@/state/workoutAudio'
 import { GearList } from './GearList'
 import { MediaLinks } from './MediaLinks'
 import {
@@ -44,11 +54,22 @@ const ghostBtn =
   'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
 
 /**
+ * Where a day's play was when this screen was left while the audio went on
+ * (E49), so the moves heard meanwhile still count. Not stored: a reload stops
+ * the audio as well.
+ */
+const leftAt = new Map<string, { done: Map<string, boolean>; index: number }>()
+
+/**
  * Guided in-video workout play (E16): runs an authored interval timeline for a
  * completion-style workout — 5s get-ready gaps between exercises, a beep at every
  * switch, per-jump done/skipped logging (Q21c), and an optional auto-mark-done
  * setting (Q17). One engine: `playback.ts` with per-step durations + skippable
  * rests (Q15A). FocusPage stays strength-only (Q16).
+ *
+ * E49: when the timeline knows its video times and the workout's audio is on
+ * this device, the page can follow the audio instead: the position in the audio
+ * decides the segment, and no own clock, beep or voice runs.
  */
 export function PlayPage() {
   useAudioFeature()
@@ -91,7 +112,17 @@ export function PlayPage() {
   const [playback, setPlayback] = useState<PlaybackState | null>(null)
   const [nowTick, setNowTick] = useState(() => Date.now())
   const [finished, setFinished] = useState(false)
-  const [doneMap, setDoneMap] = useState<Map<string, boolean>>(() => new Map())
+  const playId = `${key}/${programDayId}`
+  const [doneMap, setDoneMap] = useState<Map<string, boolean>>(
+    () => leftAt.get(playId)?.done ?? new Map(),
+  )
+
+  const player = usePlayer()
+  const stored = useAudioLibrary((s) => s.files[key] !== undefined)
+  const playerOn = useFeature('workoutAudio')
+  const canFollow = playerOn && stored && segments[0]?.at !== undefined
+  const following = canFollow && player.workoutKey === key && !player.failed
+  const spot = following && timeline !== null ? segmentAt(timeline, player.time) : null
 
   // E16/E17 engine opts: each segment's work duration is authored; a null
   // duration (untimed rep drill) passes straight through so the engine enters
@@ -193,7 +224,34 @@ export function PlayPage() {
     return () => clearInterval(id)
   }, [playback, opts, segments.length, isLastOfInstance, markInstance, commitResult])
 
-  useWakeLock(playback !== null)
+  // E49: the audio moved on by itself → the segment it left is done. A jump (Skip,
+  // the position bar) says nothing about the moves in between.
+  const heard = useRef<{ index: number; time: number | null } | null>(
+    leftAt.has(playId) ? { index: leftAt.get(playId)?.index ?? 0, time: null } : null,
+  )
+  const spotIndex = following ? (spot?.index ?? segments.length) : null
+  useEffect(() => {
+    const before = heard.current
+    heard.current = spotIndex === null ? null : { index: spotIndex, time: player.time }
+    if (before === null || spotIndex === null) return
+    const ranOn =
+      before.time === null // back on this screen: the audio went on without it
+        ? spotIndex > before.index
+        : spotIndex === before.index + 1 &&
+          player.time >= before.time &&
+          player.time - before.time < 2
+    if (!ranOn) return
+    for (let i = before.index; i < spotIndex; i++) {
+      if (isLastOfInstance(i)) markInstance(i, true)
+    }
+    if (spotIndex === segments.length) setFinished(true)
+  }, [spotIndex, player.time, segments.length, isLastOfInstance, markInstance])
+  useEffect(() => {
+    if (finished) leftAt.delete(playId)
+    else if (spotIndex !== null) leftAt.set(playId, { done: doneMap, index: spotIndex })
+  }, [finished, spotIndex, doneMap, playId])
+
+  useWakeLock(playback !== null || (following && player.playing))
 
   // E38: put every upcoming beep on the audio clock. Browsers freeze page timers
   // with the screen off, but already-scheduled Web Audio keeps sounding. Runs on
@@ -276,6 +334,29 @@ export function PlayPage() {
     // E17: pass null straight through for untimed rep drills → engine wait.
     setPlayback(startPlayback(idx, segments[idx].seconds, now))
   }
+  const onPlayWithAudio = async () => {
+    setFinished(false)
+    setDoneMap(new Map())
+    heard.current = null
+    await playWorkoutAudio(key, def.name)
+    if (idx > 0) seekAudioTo(segments[idx].at ?? 0)
+    // left after the last move last time
+    else if (segmentAt({ segments }, audioPosition()) === null) seekAudioTo(0)
+  }
+  const onSkipAudio = () => {
+    if (spot === null) return
+    markInstance(spot.index, false)
+    const next = segments[spot.index + 1]
+    if (next?.at !== undefined) seekAudioTo(next.at)
+    else setFinished(true)
+  }
+  /** back to the start of this move, or to the one before when it has just begun */
+  const onBackAudio = () => {
+    const index = spot?.index ?? segments.length - 1
+    const start = segments[index].at ?? 0
+    const target = player.time - start > 3 ? index : Math.max(0, index - 1)
+    seekAudioTo(segments[target].at ?? 0)
+  }
   const onPause = () => setPlayback((p) => (p === null ? p : pausePlayback(p, Date.now())))
   const onResume = () => {
     unlockAudio()
@@ -327,7 +408,7 @@ export function PlayPage() {
         <Card>
           <h2 className="text-lg font-semibold">Workout complete 🎉</h2>
           <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-            Jumps done{' '}
+            {key === 'plyometrics' ? 'Jumps' : 'Moves'} done{' '}
             <strong className="tabular-nums">
               {doneCount} of {loggedIds.length}
             </strong>{' '}
@@ -395,16 +476,20 @@ export function PlayPage() {
   // E17: an untimed work segment waits with endsAt null and pausedMs null —
   // the tick guard holds it forever until Done/Skip advances it.
   const isWait = playback !== null && playback.endsAt === null && playback.pausedMs === null
-  const cursorIndex =
-    playback === null
+  const cursorIndex = following
+    ? (spot?.index ?? segments.length - 1)
+    : playback === null
       ? idx
       : playback.phase === 'work'
         ? playback.stepIndex
         : playback.stepIndex + 1
   const current = segments[Math.min(cursorIndex, segments.length - 1)]
   const isBreak = current?.kind === 'break'
-  const countdownSec =
-    playback === null ? (current?.seconds ?? 0) : Math.ceil(remainingMs(playback, nowTick) / 1000)
+  const countdownSec = following
+    ? Math.ceil(spot?.remaining ?? 0)
+    : playback === null
+      ? (current?.seconds ?? 0)
+      : Math.ceil(remainingMs(playback, nowTick) / 1000)
   const nextSeg = isRest ? segments[playback!.stepIndex + 1] : null
 
   return (
@@ -455,14 +540,47 @@ export function PlayPage() {
           </>
         )}
 
-        {playback === null ? (
+        {playback === null && !following ? (
           <div className="mt-3">
             <GearList workoutKey={key} />
           </div>
         ) : null}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          {playback !== null ? (
+          {following ? (
+            <>
+              <span
+                className={`rounded-md px-2 py-1 text-xs font-semibold tracking-wide text-white uppercase ${isBreak ? 'bg-emerald-600' : 'bg-red-600'}`}
+              >
+                {isBreak ? 'Break' : 'Work'}
+              </span>
+              <span
+                role="timer"
+                aria-label="Segment time remaining"
+                className="text-2xl font-bold tabular-nums"
+              >
+                {mmss(countdownSec)}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => (player.playing ? pauseAudio() : void resumeAudio())}
+                  className={ghostBtn}
+                >
+                  {player.playing ? 'Pause' : 'Resume'}
+                </button>
+                <button type="button" onClick={onBackAudio} className={ghostBtn}>
+                  Back
+                </button>
+                <button type="button" onClick={onSkipAudio} className={ghostBtn}>
+                  Skip
+                </button>
+                <button type="button" onClick={closeAudio} className={ghostBtn}>
+                  Stop
+                </button>
+              </div>
+            </>
+          ) : playback !== null ? (
             <>
               <span
                 className={`rounded-md px-2 py-1 text-xs font-semibold tracking-wide uppercase ${
@@ -533,12 +651,25 @@ export function PlayPage() {
                 >
                   Previous
                 </button>
+                {canFollow ? (
+                  <button
+                    type="button"
+                    className="rounded-lg bg-red-600 px-5 py-2 text-sm font-medium text-white hover:bg-red-700"
+                    onClick={() => void onPlayWithAudio()}
+                  >
+                    Start with audio
+                  </button>
+                ) : null}
                 <button
                   type="button"
-                  className="rounded-lg bg-red-600 px-5 py-2 text-sm font-medium text-white hover:bg-red-700"
+                  className={
+                    canFollow
+                      ? ghostBtn
+                      : 'rounded-lg bg-red-600 px-5 py-2 text-sm font-medium text-white hover:bg-red-700'
+                  }
                   onClick={onPlay}
                 >
-                  Start
+                  {canFollow ? 'Start timer only' : 'Start'}
                 </button>
                 {idx < segments.length - 1 ? (
                   <button
@@ -557,10 +688,18 @@ export function PlayPage() {
         {/* E27: launch/relaunch the session video/audio deeplink — kept visible
             during playback too, so the athlete can reopen media mid-session. */}
         <div className="mt-3 flex flex-wrap items-center gap-2 empty:hidden">
-          <MediaLinks workoutKey={key} workoutName={def.name} />
+          <MediaLinks workoutKey={key} workoutName={def.name} ownAudioButton={canFollow} />
         </div>
 
-        {playback === null ? (
+        {following ? (
+          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+            This screen follows the workout audio ·{' '}
+            {loggedIds.filter((id) => doneMap.get(id) === true).length} of {loggedIds.length} moves
+            done.
+          </p>
+        ) : null}
+
+        {playback === null && !following ? (
           <div className="mt-3 flex flex-col gap-2">
             {timelinesFor(key).length > 1 ? (
               <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">

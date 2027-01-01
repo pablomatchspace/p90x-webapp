@@ -19,6 +19,8 @@ export interface PlaySegment {
   reps?: number
   cue?: string
   section: string
+  /** E49: second of the video this segment starts at — lets the player follow the audio */
+  at?: number
 }
 
 export interface PlayTimeline {

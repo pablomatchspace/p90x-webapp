@@ -396,3 +396,11 @@ Post-v1.0.0. Full write-up: [`docs/epics/E47-insanity-unhinged.md`](../epics/E47
 - ✅ US-205 · Feature switch, E2E, visual baselines & release (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E48-audio-player.md`](../epics/E48-audio-player.md).
+
+## E49 — Guided player for library workouts
+
+- ✅ US-206 · Timelines from video times, P90X3 (L, P0)
+- ✅ US-207 · The player follows the workout audio (M, P0)
+- ✅ US-208 · Timelines for the other programs, E2E & release (L, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E49-guided-player.md`](../epics/E49-guided-player.md).
