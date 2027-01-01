@@ -1,8 +1,8 @@
-# P90X Tracker
+# PowerTracker
 
-A mobile-first, offline-capable **PWA** that replaces a 52-sheet P90X Excel
-workbook (P90Xcel v2.05) with a fast, client-only web app — workout logging,
-rescheduling, a body-metrics dashboard, and the workbook's exact scoring engine.
+A mobile-first, offline-capable **PWA** for home workout programs: pick a program,
+follow its calendar, log reps and weights, and see your progress from one program
+to the next. Client-only, without an account.
 
 **Live:** https://pablomatchspace.github.io/p90x-webapp/
 
@@ -15,11 +15,10 @@ rescheduling, a body-metrics dashboard, and the workbook's exact scoring engine.
 
 ## Why
 
-The Excel workbook works but is painful on a phone mid-workout: rescheduling
-means unprotecting sheets and running VBA macros, the charts are dated, and data
-entry is slow. This app keeps the workbook's proven data model and scoring math,
-and adds first-class rescheduling, a real dashboard, fast entry (ghost prefill,
-steppers, focus mode, rest timer), and more programs than P90X.
+Printed calendars and spreadsheets are painful on a phone in the middle of a
+workout. PowerTracker puts the calendar, the log and the timer on one screen,
+makes rescheduling a tap, and keeps one history over all programs. For P90X it
+reproduces the scoring of a proven Excel workbook exactly.
 
 ## Features
 
@@ -29,11 +28,15 @@ steppers, focus mode, rest timer), and more programs than P90X.
   Beast, MAX BUILT, 10 Minute MAX BUILT, LIIFT4, LIIFT MORE Super Block, 25 Minute
   Speed Train, 6 Weeks of THE WORK and INSANITY: Unhinged (50 or 100 days), each with
   its own calendar, exercises, sets and rep targets.
+- **One history** — weigh-ins, last weights and personal records follow you from one
+  program to the next. Plan the next program while one is running.
 - **Today & Schedule** — a calendar with per-day status, phase bands, and
   one-tap logging; four rescheduling modes (skip/shift, move/swap, pull-forward,
   weekly template remap) with preview, undo, and an audit trail.
-- **Workout logging** — the workbook's scoring engine computed live (adjusted
-  reps, penalties, R×W), a familiar week grid, and a one-exercise-at-a-time focus
+- **Reminders** — your remaining workouts as a calendar file for the calendar app on
+  your phone.
+- **Workout logging** — scores computed live (adjusted reps, penalties, R×W), a week
+  grid, and a one-exercise-at-a-time focus
   mode with per-exercise history and a forward-looking target per exercise
   (beat your last net score — or your last round's on day 1 of a new round).
 - **Voice rep entry** — a push-to-talk mic in focus mode: say
@@ -41,12 +44,13 @@ steppers, focus mode, rest timer), and more programs than P90X.
   opt-in hands-free mode re-arms the mic between sets so a whole session logs
   without touching the screen. English recognition, feature-detected —
   browsers without speech recognition simply don't show the button.
-- **Guided play mode** — press Play and the workout runs itself: authored
-  video timelines for Plyometrics, Kenpo X, X Stretch, Cardio X and Yoga
-  (classic or P90X3 30-min), plus a per-step timer in focus mode for strength
-  days. Beeps distinguish rest from work, spoken announcements name each
-  exercise (toggleable), and your video/audio deeplinks stay one tap away
-  mid-session.
+- **Guided play mode** — press Play and the workout runs itself: timelines made from
+  the videos for the cardio, yoga and mobility workouts, plus a per-step timer in
+  focus mode for strength days. Beeps distinguish rest from work, and spoken
+  announcements name each exercise (toggleable).
+- **Workout audio** — load the audio files of a program once and play them inside the
+  app, offline and with the screen off. Guided play can follow the audio. Links to
+  videos stay one tap away.
 - **Rounds** — complete a round, archive it with one tap and start the
   next: an end-of-round report (adherence, strength, body deltas), a
   round-over-round comparison, and archived history that feeds the next

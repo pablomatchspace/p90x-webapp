@@ -6,7 +6,8 @@ surrounding style.
 
 ## What this is
 
-A client-only, offline-first PWA replacing a P90X Excel workbook. No accounts, and
+PowerTracker: a client-only, offline-first PWA that tracks home workout programs (P90X,
+INSANITY: Unhinged, LIIFT4 and more). No accounts, and
 no network calls at runtime **except** the opt-in cloud sync of E10, which is off
 unless the user configures an endpoint they host themselves. (E30's voice entry
 relies on the browser's own speech-recognition engine, which may call its vendor's

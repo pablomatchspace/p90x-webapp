@@ -15,6 +15,11 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E51.U213.B00 (package 1.51.213) — 2027-01-01
+
+- **The app is called PowerTracker**, with a "PT" icon. Your data, backups and cloud sync stay as they are.
+- New backup files are named `powertracker-data-YYYYMMDD.json`; older ones still import.
+
 ## 1.E50.U211.B00 (package 1.50.211) — 2027-01-01
 
 - **New: plan your next program.** Rounds has an **Up next** card: pick the program and its start date while

@@ -6,6 +6,15 @@ import { expect, test } from '@playwright/test'
  * note — including E10's one opt-in exception to it — and the version + repo
  * link. Static content — no import.
  */
+test('the app is PowerTracker: title, installed app and About (E51)', async ({ page }) => {
+  await page.goto('#/more/help')
+  await expect(page).toHaveTitle('PowerTracker')
+  await expect(page.getByText('PowerTracker', { exact: true }).last()).toBeVisible()
+  const manifest = await page.locator('link[rel="manifest"]').getAttribute('href')
+  const response = await page.request.get(new URL(manifest ?? '', page.url()).href)
+  expect(await response.json()).toMatchObject({ name: 'PowerTracker', short_name: 'PowerTracker' })
+})
+
 test('help page shows abbreviations, audio guide, privacy note and version', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'More' }).first().click()

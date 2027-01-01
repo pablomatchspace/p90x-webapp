@@ -61,9 +61,9 @@ export function Layout() {
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-56 flex-col gap-6 border-r border-zinc-200 bg-white p-4 md:flex dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center gap-2 px-1">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-sm font-black text-white">
-            90X
+            PT
           </span>
-          <span className="text-lg font-bold tracking-tight">P90X Tracker</span>
+          <span className="text-lg font-bold tracking-tight">PowerTracker</span>
         </div>
         <nav className="flex flex-col gap-1" aria-label="Primary">
           {tabs.map(({ to, label, icon: Icon, end }) => (

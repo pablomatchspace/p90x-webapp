@@ -1,6 +1,7 @@
 import { migrateToCurrent } from '@/lib/shared'
 import { emptyState, type AppState } from '@/lib/shared'
 
+// Keys of data that already sits in browsers: never change them.
 const STATE_KEY = 'p90x.state'
 const BACKUP_KEY = 'p90x.backup'
 const CORRUPT_KEY = 'p90x.corrupt'

@@ -1,5 +1,5 @@
 /**
- * p90x-webapp cloud-sync Worker (Epic E10).
+ * PowerTracker cloud-sync Worker (Epic E10).
  *
  * Holds exactly one end-to-end-encrypted envelope and cannot read it: the app
  * encrypts with a key derived from the user's passphrase, and the `SYNC_TOKEN`
