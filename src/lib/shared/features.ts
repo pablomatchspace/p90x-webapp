@@ -25,6 +25,7 @@ export const FEATURE_KEYS = [
   'overload',
   'voiceEntry',
   'audio',
+  'workoutAudio',
 ] as const
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number]
@@ -134,6 +135,13 @@ export const FEATURES: readonly FeatureDef[] = [
     key: 'audio',
     title: 'Beeps and spoken cues',
     description: 'All workout beeps and spoken announcements, including the rest-timer beep.',
+    group: 'player',
+  },
+  {
+    key: 'workoutAudio',
+    title: 'Workout audio player',
+    description:
+      'The Play audio buttons and the Workout audio card in Settings. Stored files are kept.',
     group: 'player',
   },
 ]

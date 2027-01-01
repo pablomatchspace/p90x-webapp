@@ -1,9 +1,12 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { CalendarCheck2, CalendarDays, Dumbbell, LayoutDashboard, Menu, Scale } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { SystemBanners } from '@/components/SystemBanners'
 import { UpdateToast } from '@/components/UpdateToast'
+import { AudioDock } from '@/features/workouts/AudioDock'
+import { usePlayer } from '@/state/workoutAudio'
+import { loadAudioLibrary } from '@/state/audioLibrary'
 
 const tabs = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -39,6 +42,8 @@ function PageFallback() {
 
 export function Layout() {
   const { pathname } = useLocation()
+  const docked = usePlayer((s) => s.workoutKey !== null)
+  useEffect(() => void loadAudioLibrary(), [])
   return (
     <div className="min-h-dvh md:flex">
       <a
@@ -73,7 +78,7 @@ export function Layout() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="min-w-0 flex-1 pb-24 focus:outline-none md:pb-10 md:pl-56"
+        className={`min-w-0 flex-1 focus:outline-none md:pl-56 ${docked ? 'pb-40 md:pb-24' : 'pb-24 md:pb-10'}`}
       >
         <div className="mx-auto w-full max-w-5xl px-4 pt-4 md:px-8 md:pt-8">
           <SystemBanners />
@@ -83,8 +88,10 @@ export function Layout() {
             </Suspense>
           </ErrorBoundary>
         </div>
-        <UpdateToast />
+        <UpdateToast raised={docked} />
       </main>
+
+      <AudioDock />
 
       <nav
         aria-label="Primary"

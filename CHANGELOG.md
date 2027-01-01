@@ -15,6 +15,15 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E48.U205.B00 (package 1.48.205) — 2027-01-01
+
+- **New: play workout audio inside the app.** Settings → Workout audio has **Load audio files…**. Pick the
+  MP3s of your program once; they are copied into this browser and play offline and with the screen off.
+- **Controls stay with you.** Play/pause, 15 seconds back or forward and a position bar sit above the
+  navigation on every screen, and on the phone's lock screen. Beeps and spoken cues turn the audio down.
+- Stored audio takes the place of the Audio link. The files stay on this device: backup and cloud sync do not
+  include them. It can be switched off in More → Features. No schema change (v17).
+
 ## 1.E47.U201.B00 (package 1.47.201) — 2027-01-01
 
 - **New: INSANITY: Unhinged**, the thirteenth program, on its official **50-day** or **100-day** calendar. Both are

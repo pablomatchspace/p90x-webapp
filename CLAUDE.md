@@ -68,7 +68,7 @@ src/lib/        pure domain logic in seven bounded contexts (docs/CONTEXT-MAP.md
                 with a public index.ts barrel enforced by architecture.test.ts:
                   schedule/   materialize, occurrences, ops, status, adherence, program
                   workouts/   scoring, progression, overload, playback, focusSteps, voiceEntry,
-                              sessions, playerSettings, timelines/*
+                              sessions, playerSettings, audioFiles, timelines/*
                   body/       body, bodyLog, bodyFat, ffmi, setup, feasibility
                   nutrition/  nutrition
                   rounds/     roundReport, roundCompare, archive
@@ -78,7 +78,8 @@ src/lib/        pure domain logic in seven bounded contexts (docs/CONTEXT-MAP.md
                 Cross-context imports use the barrel (`@/lib/<context>`); vocabulary in docs/GLOSSARY.md
 src/state/      store.ts (Zustand+Immer + lifecycle events), actions/* per-context use-cases
                 (barrel actions.ts; all mutations funnel through useStore.getState().mutate,
-                invariants live in src/lib), selectors.ts, ports.ts (clock + wiring contracts), persist.ts
+                invariants live in src/lib), selectors.ts, ports.ts (clock + wiring contracts), persist.ts,
+                audioLibrary.ts + workoutAudio.ts (audio files in IndexedDB and their player, E48)
 src/features/   screens by area: start, today, schedule, workouts, body, dashboard, more
 src/components/ Layout, Page, NoProgramCard, ErrorBoundary, SystemBanners, LineChart, UpdateToast (+ swBridge)
 src/data/       templates.json + catalog.json — generated from the workbook by tools/, never hand-edited

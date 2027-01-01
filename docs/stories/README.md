@@ -387,3 +387,12 @@ Post-v1.0.0. Full write-up: [`docs/epics/E46-one-history.md`](../epics/E46-one-h
 - ✅ US-201 · E2E, visual baselines & release (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E47-insanity-unhinged.md`](../epics/E47-insanity-unhinged.md).
+
+## E48 — Workout audio inside the app
+
+- ✅ US-202 · Audio player with docked controls (M, P0)
+- ✅ US-203 · Load audio files on the device (M, P0)
+- ✅ US-204 · Lock-screen controls, cues turn the audio down (S, P1)
+- ✅ US-205 · Feature switch, E2E, visual baselines & release (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E48-audio-player.md`](../epics/E48-audio-player.md).

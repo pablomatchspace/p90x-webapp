@@ -19,6 +19,29 @@ const BEEP_GAIN = 0.35
 /** How long each beep sounds, so a spoken cue can start right after it. */
 export const BEEP_MS: Record<BeepKind, number> = { work: 650, rest: 900 }
 
+// ---- who should be quiet -------------------------------------------------
+
+/** E48: beeps and speech that sound right now — the workout audio turns down for them. */
+let sounding = 0
+const cueListeners = new Set<(sounding: boolean) => void>()
+
+function cueChange(by: 1 | -1): void {
+  const was = sounding > 0
+  sounding = Math.max(0, sounding + by)
+  if (was !== sounding > 0) for (const cb of cueListeners) cb(sounding > 0)
+}
+
+/** Observe cues starting and ending. Returns the unsubscribe. */
+export function onCue(cb: (sounding: boolean) => void): () => void {
+  cueListeners.add(cb)
+  return () => void cueListeners.delete(cb)
+}
+
+function announceBeep(kind: BeepKind): void {
+  cueChange(1)
+  setTimeout(() => cueChange(-1), BEEP_MS[kind])
+}
+
 let ctx: AudioContext | null = null
 
 /** E41: the Features → "Beeps and spoken cues" switch — off silences every cue below. */
@@ -92,6 +115,7 @@ function tones(c: AudioContext, kind: BeepKind, start: number): Tone[] {
 /** Play a cue now (foreground ticks, skips, the rest timer). */
 export function beep(kind: BeepKind = 'work'): void {
   if (!audioEnabled) return
+  announceBeep(kind)
   const c = audioContext()
   if (c === null) return
   try {
@@ -112,6 +136,7 @@ export function beep(kind: BeepKind = 'work'): void {
 interface ScheduledCue {
   at: number
   tones: Tone[]
+  announce: ReturnType<typeof setTimeout>
 }
 let scheduled: ScheduledCue[] = []
 
@@ -122,6 +147,7 @@ export function cancelCues(): void {
   generation++
   const now = ctx?.currentTime ?? 0
   for (const cue of scheduled) {
+    clearTimeout(cue.announce)
     for (const t of cue.tones) {
       if (t.at > now) {
         try {
@@ -152,7 +178,11 @@ export function scheduleCues(cues: { at: number; kind: BeepKind }[], nowMs = Dat
       for (const cue of cues) {
         const delay = (cue.at - from) / 1000
         if (delay < 0) continue
-        scheduled.push({ at: cue.at, tones: tones(c, cue.kind, c.currentTime + delay) })
+        scheduled.push({
+          at: cue.at,
+          tones: tones(c, cue.kind, c.currentTime + delay),
+          announce: setTimeout(() => announceBeep(cue.kind), delay * 1000),
+        })
       }
       return true
     } catch {
@@ -189,6 +219,7 @@ function setSpeaking(next: boolean) {
   }
   if (speaking === next) return
   speaking = next
+  cueChange(next ? 1 : -1)
   for (const cb of listeners) cb(next)
 }
 

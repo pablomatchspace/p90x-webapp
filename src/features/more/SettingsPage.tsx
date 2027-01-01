@@ -57,6 +57,7 @@ import {
 import { useBodyLog, useFeature, useSchedule, useSettings } from '@/state/selectors'
 import { useStore } from '@/state/store'
 import { Link } from 'react-router-dom'
+import { WorkoutAudioCard } from './WorkoutAudioCard'
 import { WorkoutLinksCard } from './WorkoutLinksCard'
 
 /**
@@ -1218,6 +1219,9 @@ export function SettingsPage() {
           </Row>
         </div>
       </Card>
+
+      {/* E48: audio files stored on this device */}
+      <WorkoutAudioCard />
 
       {/* E23: per-workout video/audio deeplinks */}
       <WorkoutLinksCard />

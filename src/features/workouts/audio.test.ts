@@ -301,3 +301,58 @@ describe('setAudioEnabled (E41 audio feature switch)', () => {
     expect(spoken).toHaveLength(1)
   })
 })
+
+describe('onCue — the workout audio turns down for cues (E48)', () => {
+  it('reports a beep for exactly as long as it sounds', async () => {
+    const audio = await load()
+    const heard = vi.fn()
+    audio.onCue(heard)
+    audio.beep('work')
+    expect(heard.mock.calls).toEqual([[true]])
+    vi.advanceTimersByTime(audio.BEEP_MS.work)
+    expect(heard.mock.calls).toEqual([[true], [false]])
+  })
+
+  it('a spoken cue right after the beep keeps it turned down until the voice ends', async () => {
+    const audio = await load()
+    const heard = vi.fn()
+    audio.onCue(heard)
+    audio.beep('work')
+    audio.speak('Push-Ups')
+    spoken[0].onstart?.()
+    vi.advanceTimersByTime(audio.BEEP_MS.work)
+    expect(heard.mock.calls).toEqual([[true]])
+    spoken[0].onend?.()
+    expect(heard.mock.calls).toEqual([[true], [false]])
+  })
+
+  it('reports scheduled beeps when they sound, and cancelled ones never', async () => {
+    const audio = await load()
+    const heard = vi.fn()
+    audio.onCue(heard)
+    const now = Date.now()
+    audio.scheduleCues([
+      { at: now + 5_000, kind: 'work' },
+      { at: now + 60_000, kind: 'rest' },
+    ])
+    expect(heard).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(5_000)
+    expect(heard.mock.calls).toEqual([[true]])
+    vi.advanceTimersByTime(audio.BEEP_MS.work)
+    audio.cancelCues()
+    vi.advanceTimersByTime(120_000)
+    expect(heard.mock.calls).toEqual([[true], [false]])
+  })
+
+  it('is silent when cues are switched off, and after unsubscribing', async () => {
+    const audio = await load()
+    const heard = vi.fn()
+    const off = audio.onCue(heard)
+    audio.setAudioEnabled(false)
+    audio.beep('work')
+    off()
+    audio.setAudioEnabled(true)
+    audio.beep('work')
+    expect(heard).not.toHaveBeenCalled()
+  })
+})

@@ -23,7 +23,7 @@ import {
   setSessionNotes,
   updatePlayerSettings,
 } from '@/state/actions'
-import { useSchedule, useSettings, useWorkoutLinks, useWorkoutSessions } from '@/state/selectors'
+import { useSchedule, useSettings, useWorkoutSessions } from '@/state/selectors'
 import { GearList } from './GearList'
 import { MediaLinks } from './MediaLinks'
 import {
@@ -62,7 +62,6 @@ export function PlayPage() {
   const sessions = useWorkoutSessions(key)
   const settings = useSettings()
   const session = sessions.get(programDayId)
-  const links = useWorkoutLinks(key)
 
   // Local variant override (e.g. choice between classic vs x3 Yoga). One-off, not persisted.
   const [chosenVariant, setChosenVariant] = useState<string | undefined>(undefined)
@@ -557,11 +556,9 @@ export function PlayPage() {
 
         {/* E27: launch/relaunch the session video/audio deeplink — kept visible
             during playback too, so the athlete can reopen media mid-session. */}
-        {links !== undefined ? (
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <MediaLinks workoutKey={key} workoutName={def.name} />
-          </div>
-        ) : null}
+        <div className="mt-3 flex flex-wrap items-center gap-2 empty:hidden">
+          <MediaLinks workoutKey={key} workoutName={def.name} />
+        </div>
 
         {playback === null ? (
           <div className="mt-3 flex flex-col gap-2">
