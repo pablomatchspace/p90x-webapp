@@ -1,4 +1,5 @@
 import bodyBeast from '@/data/programs/body-beast.json'
+import insanityUnhinged from '@/data/programs/insanity-unhinged.json'
 import liift4 from '@/data/programs/liift4.json'
 import liiftMore from '@/data/programs/liift-more.json'
 import maxBuilt from '@/data/programs/max-built.json'
@@ -28,8 +29,13 @@ export const LIBRARY_SUITES = [
   'liift-more',
   'speed-train',
   'the-work',
+  'insanity-unhinged',
 ] as const
 export type LibrarySuite = (typeof LIBRARY_SUITES)[number]
+
+/** Programs whose official material has a second, longer calendar (E47). */
+export const LONG_SUITES = ['insanity-unhinged'] as const satisfies readonly LibrarySuite[]
+export type LongSuite = (typeof LONG_SUITES)[number]
 
 /** How hard a session is — picks the MET value for the energy estimate (nutrition/energy). */
 export type Effort = 'strength' | 'circuit' | 'hiit' | 'cardio' | 'martial' | 'yoga' | 'mobility'
@@ -66,7 +72,15 @@ export interface ProgramFile {
     gear?: string[]
     blocks?: ProgramBlock[]
   }[]
-  weeks: { phase?: number; recovery?: boolean; days: (string | string[])[] }[]
+  weeks: ProgramWeek[]
+  /** E47: the longer calendar of a program in LONG_SUITES, stored as variant `long` */
+  long?: { label: string; phases?: string[]; weeks: ProgramWeek[] }
+}
+
+export interface ProgramWeek {
+  phase?: number
+  recovery?: boolean
+  days: (string | string[])[]
 }
 
 export interface LibraryProgram extends Pick<
@@ -77,6 +91,7 @@ export interface LibraryProgram extends Pick<
   restOptions: string[]
   workouts: WorkoutDef[]
   template: TemplateDay[]
+  long?: { label: string; phases: string[]; template: TemplateDay[] }
 }
 
 /** The library's own rest day; P90X's `rest` offers X Stretch. */
@@ -128,8 +143,8 @@ export function expandBlocks(
   return { exercises, focusOrder }
 }
 
-export function expandProgram(file: ProgramFile): LibraryProgram {
-  const template: TemplateDay[] = file.weeks.flatMap((week, w) =>
+function expandWeeks(weeks: ProgramWeek[]): TemplateDay[] {
+  return weeks.flatMap((week, w) =>
     week.days.map((day, d) => ({
       day: w * 7 + d + 1,
       week: w + 1,
@@ -138,6 +153,9 @@ export function expandProgram(file: ProgramFile): LibraryProgram {
       workouts: [day].flat().map((key) => (key === 'rest' ? REST_DAY.key : key)),
     })),
   )
+}
+
+export function expandProgram(file: ProgramFile): LibraryProgram {
   return {
     label: file.label,
     trainer: file.trainer,
@@ -151,7 +169,16 @@ export function expandProgram(file: ProgramFile): LibraryProgram {
       ),
       REST_DAY,
     ],
-    template,
+    template: expandWeeks(file.weeks),
+    ...(file.long !== undefined
+      ? {
+          long: {
+            label: file.long.label,
+            phases: file.long.phases ?? [],
+            template: expandWeeks(file.long.weeks),
+          },
+        }
+      : {}),
   }
 }
 
@@ -166,6 +193,7 @@ export const LIBRARY_FILES = {
   'liift-more': liiftMore,
   'speed-train': speedTrain,
   'the-work': theWork,
+  'insanity-unhinged': insanityUnhinged,
 } as unknown as Record<LibrarySuite, ProgramFile>
 
 export const LIBRARY = Object.fromEntries(

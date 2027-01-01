@@ -1,0 +1,1305 @@
+{
+  "id": "insanity-unhinged",
+  "label": "INSANITY: Unhinged",
+  "trainer": "Hunter McIntyre",
+  "hint": "Strength, power and conditioning with dumbbells, no rest days.",
+  "rolling": true,
+  "workouts": [
+    {
+      "key": "iu-upper-power-1",
+      "name": "Upper Body Power 1",
+      "group": "Upper Body Power",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Push + Pull Block",
+          "rounds": 2,
+          "moves": [
+            "Dumbbell Push-Up|reps",
+            "Bent-Over Row",
+            "Chest Fly",
+            "Pullover",
+            "Push Press",
+            "Upright Row"
+          ]
+        },
+        {
+          "name": "Upper Body Pyramid",
+          "rounds": 4,
+          "reps": [2, 4, 6, 8],
+          "moves": [
+            "Forearm Plank to Push-Up|reps",
+            "Renegade Row",
+            "Lateral Raise",
+            "Bicep Curl",
+            "Triceps Kickback"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "iu-metcon-1",
+      "name": "Metabolic Conditioning 1",
+      "group": "Metabolic Conditioning",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Hybrid Block 1",
+          "rounds": 2,
+          "moves": [
+            "Front-Loaded Squat",
+            "Reverse Lunge",
+            "Single-Arm Upright Row",
+            "Single-Arm Squat Clean"
+          ]
+        },
+        {
+          "name": "Hybrid Block 2",
+          "rounds": 2,
+          "moves": ["Dumbbell Swing", "Around the World", "Romanian Deadlift to Row"]
+        },
+        {
+          "name": "Unhinged Burnout",
+          "rounds": 2,
+          "moves": ["Thruster"]
+        }
+      ]
+    },
+    {
+      "key": "iu-engine-1",
+      "name": "Engine Work 1",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 30,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-1",
+      "name": "Overdrive 1",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-1",
+      "name": "Upper Body Strength 1",
+      "group": "Upper Body Strength",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Strength Endurance Block",
+          "rounds": 2,
+          "moves": ["Push-Up to Renegade Row", "Squat to Curl to Press", "Triceps Kickback"]
+        },
+        {
+          "name": "Heavy Strength Block",
+          "rounds": 2,
+          "moves": ["Chest Press", "Single-Arm Row", "Lateral Raise"]
+        }
+      ]
+    },
+    {
+      "key": "iu-competition-1",
+      "name": "Competition Day 1",
+      "group": "Competition Day",
+      "style": "strength",
+      "minutes": 44,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Upper Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Dumbbell Push-Up|reps",
+            "Bent-Over Row",
+            "Chest Fly",
+            "Pullover",
+            "Single-Arm Push Press"
+          ]
+        },
+        {
+          "name": "Lower Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Front-Loaded Squat",
+            "Reverse Lunge",
+            "Goblet Sumo",
+            "Dumbbell Swing",
+            "Romanian Deadlift"
+          ]
+        },
+        {
+          "name": "Full Body Assault",
+          "rounds": 2,
+          "moves": ["Thruster"]
+        }
+      ]
+    },
+    {
+      "key": "iu-upper-power-2",
+      "name": "Upper Body Power 2",
+      "group": "Upper Body Power",
+      "style": "strength",
+      "minutes": 30,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Push + Pull Block",
+          "rounds": 2,
+          "moves": [
+            "Push-Up Side Arm Balance|reps",
+            "Alternating Bent-Over Row",
+            "Glute Bridge Chest Fly",
+            "Glute Bridge Alternating Pullover",
+            "Alternating Push Press",
+            "Upright Row"
+          ]
+        },
+        {
+          "name": "Upper Body Pyramid",
+          "rounds": 4,
+          "reps": [2, 4, 6, 8],
+          "moves": [
+            "Sphinx Push-Up|reps",
+            "Renegade Row",
+            "Bicep Curl",
+            "Lateral Raise",
+            "Triceps Kickback",
+            "Front Raise"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "iu-metcon-2",
+      "name": "Metabolic Conditioning 2",
+      "group": "Metabolic Conditioning",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Hybrid Block 1",
+          "rounds": 2,
+          "moves": [
+            "Sumo Squat",
+            "Alternating Forward Lunge",
+            "Single-Arm Clean",
+            "Single-Arm Clean to Press"
+          ]
+        },
+        {
+          "name": "Hybrid Block 2",
+          "rounds": 2,
+          "moves": [
+            "Alternating Dumbbell Swing",
+            "Around the World",
+            "2x Romanian Deadlift to 2x Row"
+          ]
+        },
+        {
+          "name": "Unhinged Burnout",
+          "rounds": 2,
+          "moves": ["Rotating Thruster"]
+        }
+      ]
+    },
+    {
+      "key": "iu-engine-2",
+      "name": "Engine Work 2",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 30,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-2",
+      "name": "Overdrive 2",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-2",
+      "name": "Upper Body Strength 2",
+      "group": "Upper Body Strength",
+      "style": "strength",
+      "minutes": 36,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Strength Endurance Block",
+          "rounds": 2,
+          "moves": [
+            "2x Push-Up to 2x Renegade Row",
+            "Sumo Squat to Curl to Press",
+            "Skull Crusher to Crunch"
+          ]
+        },
+        {
+          "name": "Heavy Strength Block",
+          "rounds": 2,
+          "moves": ["Chest Fly", "Pullover", "Shoulder Press"]
+        },
+        {
+          "name": "Core Block",
+          "rounds": 2,
+          "moves": ["Weighted Sit-Up", "Weighted Russian Twist", "Weighted Accordion Crunch"]
+        }
+      ]
+    },
+    {
+      "key": "iu-competition-2",
+      "name": "Competition Day 2",
+      "group": "Competition Day",
+      "style": "strength",
+      "minutes": 45,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Upper Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Push-Up Side Arm Balance|reps",
+            "Glute Bridge Alternating Pullover",
+            "Alternating Push Press",
+            "Alternating Bent-Over Row",
+            "Hammer Curl",
+            "Overhead Tricep Extension"
+          ]
+        },
+        {
+          "name": "Lower Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Alternating Dumbbell Swing",
+            "Alternating Forward Lunge",
+            "Alternating Lateral Lunge",
+            "Reverse Alternate Lunge",
+            "Romanian Deadlift",
+            "Sumo Squat"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "iu-upper-power-3",
+      "name": "Upper Body Power 3",
+      "group": "Upper Body Power",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Push + Pull Block",
+          "rounds": 2,
+          "moves": [
+            "Push-Up Side Arm Balance|reps",
+            "Single-Arm Rotating Row",
+            "Standing Chest Fly",
+            "Straight-Arm Kickback",
+            "Arnold Press",
+            "Single-Arm Reverse Fly"
+          ]
+        },
+        {
+          "name": "Core Stability Block",
+          "rounds": 2,
+          "moves": ["Weighted Russian Twist", "Weighted Sit-Up"]
+        },
+        {
+          "name": "Upper Power Lift Block",
+          "rounds": 1,
+          "moves": ["Single-Arm Clean to Press", "Plyo Push-Up|reps"]
+        },
+        {
+          "name": "Upper Body Pyramid",
+          "rounds": 4,
+          "reps": [2, 4, 6, 8],
+          "moves": [
+            "Renegade Row",
+            "Diamond Push-Up|reps",
+            "Gorilla Row",
+            "Squat Hold Bicep Curl",
+            "Single-Arm Triceps Kickback"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "iu-metcon-3",
+      "name": "Metabolic Conditioning 3",
+      "group": "Metabolic Conditioning",
+      "style": "strength",
+      "minutes": 40,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Hybrid Block 1",
+          "rounds": 2,
+          "moves": ["Goblet Squat", "Lateral Lunge", "Suitcase Clean", "Suitcase Clean to Press"]
+        },
+        {
+          "name": "Hybrid Block 2",
+          "rounds": 2,
+          "moves": ["Skier Swing", "Around the World with Hop", "Romanian Deadlift to Row"]
+        },
+        {
+          "name": "Unhinged Burnout",
+          "rounds": 2,
+          "moves": ["Rotating Thruster"]
+        }
+      ]
+    },
+    {
+      "key": "iu-engine-3",
+      "name": "Engine Work 3",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 36,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-3",
+      "name": "Overdrive 3",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 37,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-3",
+      "name": "Upper Body Strength 3",
+      "group": "Upper Body Strength",
+      "style": "strength",
+      "minutes": 37,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Strength Endurance Block",
+          "rounds": 2,
+          "moves": [
+            "2x Push-Up to 2x Gorilla Row",
+            "Single-Arm Squat to Curl to Press",
+            "Skull Crusher to Crunch"
+          ]
+        },
+        {
+          "name": "Heavy Strength Block",
+          "rounds": 2,
+          "moves": ["Squeeze Press", "Wide Row", "Upright Row"]
+        }
+      ]
+    },
+    {
+      "key": "iu-competition-3",
+      "name": "Competition Day 3",
+      "group": "Competition Day",
+      "style": "strength",
+      "minutes": 46,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Upper Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Push-Up Side Arm Balance|reps",
+            "Single-Arm Rotating Row",
+            "Standing Chest Fly",
+            "Straight-Arm Kickback",
+            "Arnold Press",
+            "Y Raise"
+          ]
+        },
+        {
+          "name": "Lower Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Goblet Squat",
+            "Lateral Lunge",
+            "Skier Swing",
+            "Front to Back Lunge",
+            "Suitcase Clean to Press"
+          ]
+        },
+        {
+          "name": "Carry Challenge",
+          "rounds": 1,
+          "moves": ["Marching Hammer Curl"]
+        }
+      ]
+    },
+    {
+      "key": "iu-upper-power-4",
+      "name": "Upper Body Power 4",
+      "group": "Upper Body Power",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Push + Pull Block",
+          "rounds": 2,
+          "moves": [
+            "Hand-Release Push-Up|reps",
+            "Narrow-to-Wide Row",
+            "Kneeling Chest Fly",
+            "Straight-Arm Kickback",
+            "Single-Leg Shoulder Press",
+            "Front Raise"
+          ]
+        },
+        {
+          "name": "Core Stability Block",
+          "rounds": 2,
+          "moves": ["Kayaker Twist", "Weighted Sit-Up"]
+        },
+        {
+          "name": "Upper Power Lift Block",
+          "rounds": 1,
+          "moves": ["Single-Arm Snatch", "Plyo Push-Up|reps"]
+        },
+        {
+          "name": "Upper Body Pyramid",
+          "rounds": 5,
+          "reps": [2, 4, 6, 8, 10],
+          "moves": [
+            "Gorilla Row",
+            "Squat Hold Bicep Curl",
+            "Overhead Tricep Extension",
+            "Diamond Push-Up|reps",
+            "Renegade Row"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "iu-metcon-4",
+      "name": "Metabolic Conditioning 4",
+      "group": "Metabolic Conditioning",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Hybrid Block 1",
+          "rounds": 2,
+          "moves": ["Single-Leg Squat", "Curtsy Lunge"]
+        },
+        {
+          "name": "Hybrid Block 2",
+          "rounds": 2,
+          "moves": ["Skier Swing", "Reverse Lunge with Halo", "Single-Arm Romanian Deadlift to Row"]
+        },
+        {
+          "name": "Unhinged Burnout",
+          "rounds": 2,
+          "moves": ["Plyo Push-Up|reps"]
+        }
+      ]
+    },
+    {
+      "key": "iu-engine-4",
+      "name": "Engine Work 4",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 37,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-4",
+      "name": "Overdrive 4",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 38,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-4",
+      "name": "Upper Body Strength 4",
+      "group": "Upper Body Strength",
+      "style": "strength",
+      "minutes": 41,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Strength Endurance Block",
+          "rounds": 2,
+          "moves": [
+            "2x Standing Chest Fly to 2x Reverse Fly",
+            "Hammer Curl to Lateral Raise",
+            "Skull Crusher to Crunch"
+          ]
+        },
+        {
+          "name": "Heavy Strength Block",
+          "rounds": 2,
+          "moves": ["Chest Fly to Squeeze Press", "Wide Row", "Alternating Shoulder Press"]
+        }
+      ]
+    },
+    {
+      "key": "iu-competition-4",
+      "name": "Competition Day 4",
+      "group": "Competition Day",
+      "style": "strength",
+      "minutes": 47,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Upper Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Hand-Release Push-Up|reps",
+            "Pullover",
+            "Kneeling Chest Fly",
+            "Straight-Arm Kickback",
+            "Shoulder Press to Tricep Extension",
+            "Zottman Curl"
+          ]
+        },
+        {
+          "name": "Lower Body Grind",
+          "rounds": 2,
+          "moves": ["Single-Leg Squat", "Curtsy Lunge", "Skier Swing", "Reverse Lunge with Halo"]
+        }
+      ]
+    },
+    {
+      "key": "iu-upper-power-5",
+      "name": "Upper Body Power 5",
+      "group": "Upper Body Power",
+      "style": "strength",
+      "minutes": 38,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Push Block",
+          "rounds": 2,
+          "moves": ["Chest Press", "Alternating Shoulder Press", "X Push-Up|reps"]
+        },
+        {
+          "name": "Pull Block",
+          "rounds": 2,
+          "moves": ["Underhand Row", "Alternating Pullover", "Single-Arm Reverse Fly"]
+        },
+        {
+          "name": "Core Stability Block",
+          "rounds": 2,
+          "moves": ["Weighted Sit-Up with Twist", "Weighted Russian Twist|1"]
+        },
+        {
+          "name": "Upper Power Lift Block",
+          "rounds": 1,
+          "moves": ["Single-Arm Clean to Rotating Press", "Nordic Push-Up|reps"]
+        },
+        {
+          "name": "Upper Body Timed Drop",
+          "rounds": 3,
+          "reps": [10, 8, 6],
+          "moves": ["Wide Push-Up|reps", "Shoulder Press", "Kneeling Chop", "Single-Arm Row"]
+        }
+      ]
+    },
+    {
+      "key": "iu-metcon-5",
+      "name": "Metabolic Conditioning 5",
+      "group": "Metabolic Conditioning",
+      "style": "strength",
+      "minutes": 45,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Hybrid Block 1",
+          "rounds": 2,
+          "moves": ["Front-Loaded Squat", "Reverse Lunge", "Alternating Side Squat"]
+        },
+        {
+          "name": "Hybrid Block 2",
+          "rounds": 2,
+          "moves": ["Single-Arm Dumbbell Swing", "Squat Clean", "Romanian Deadlift to 3x Row"]
+        }
+      ]
+    },
+    {
+      "key": "iu-engine-5",
+      "name": "Engine Work 5",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-5",
+      "name": "Overdrive 5",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 43,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-5",
+      "name": "Upper Body Strength 5",
+      "group": "Upper Body Strength",
+      "style": "strength",
+      "minutes": 47,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Strength Endurance Block",
+          "rounds": 3,
+          "moves": [
+            "Chest Fly to Pullover",
+            "Wide Curl to Press",
+            "Push-Up to Renegade Row to Kickback"
+          ]
+        },
+        {
+          "name": "Heavy Strength Block",
+          "rounds": 3,
+          "moves": ["Chest Press", "Single-Arm Row", "Shoulder Press"]
+        },
+        {
+          "name": "Core Block",
+          "rounds": 2,
+          "moves": ["Weighted Russian Twist|1", "Weighted Leg Raise"]
+        }
+      ]
+    },
+    {
+      "key": "iu-competition-5",
+      "name": "Competition Day 5",
+      "group": "Competition Day",
+      "style": "strength",
+      "minutes": 48,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Upper Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Chest Press",
+            "Curl to Rotating Press",
+            "X Push-Up|reps",
+            "Pullover",
+            "Kneeling Chest Fly",
+            "Straight-Arm Kickback"
+          ]
+        },
+        {
+          "name": "Lower Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Front-Loaded Squat",
+            "Reverse Lunge",
+            "Alternating Side Squat",
+            "Curtsy Lunge with Halo"
+          ]
+        },
+        {
+          "name": "Push-Up Challenge",
+          "rounds": 1,
+          "moves": ["Iron Man Push-Up|reps"]
+        }
+      ]
+    },
+    {
+      "key": "iu-upper-power-6",
+      "name": "Upper Body Power 6",
+      "group": "Upper Body Power",
+      "style": "strength",
+      "minutes": 39,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Push Block",
+          "rounds": 2,
+          "moves": ["Glute Bridge Chest Press", "Squat Hold Halo", "Traveling Push-Up|reps"]
+        },
+        {
+          "name": "Pull Block",
+          "rounds": 2,
+          "moves": ["Alternating Bent-Over Row", "Sumo Squat to Upright Row", "Reverse Fly"]
+        },
+        {
+          "name": "Upper Power Lift Block",
+          "rounds": 1,
+          "moves": ["Single-Arm Snatch", "Traveling Plyo Push-Up|reps"]
+        },
+        {
+          "name": "Upper Body Timed Drop",
+          "rounds": 5,
+          "reps": [10, 8, 6, 4, 2],
+          "moves": [
+            "Wide Row",
+            "Hammer Curl",
+            "Standing Chest Fly",
+            "Overhead Tricep Extension",
+            "Lunge Chop"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "iu-metcon-6",
+      "name": "Metabolic Conditioning 6",
+      "group": "Metabolic Conditioning",
+      "style": "strength",
+      "minutes": 45,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Hybrid Block 1",
+          "rounds": 2,
+          "moves": ["Overhead Squat", "Reverse Lunge", "Alternating Side Squat"]
+        },
+        {
+          "name": "Hybrid Block 2",
+          "rounds": 2,
+          "moves": ["Single-Arm Dumbbell Swing", "Romanian Deadlift to 5x Row"]
+        }
+      ]
+    },
+    {
+      "key": "iu-engine-6",
+      "name": "Engine Work 6",
+      "group": "Engine Work",
+      "style": "completion",
+      "minutes": 35,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-overdrive-6",
+      "name": "Overdrive 6",
+      "group": "Overdrive",
+      "style": "completion",
+      "minutes": 43,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-upper-strength-6",
+      "name": "Upper Body Strength 6",
+      "group": "Upper Body Strength",
+      "style": "strength",
+      "minutes": 48,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Strength Endurance Block",
+          "rounds": 3,
+          "moves": [
+            "Glute Bridge Chest Fly to Pullover",
+            "Hammer Curl to Upright Row",
+            "Renegade Row to Kickback"
+          ]
+        },
+        {
+          "name": "Heavy Strength Block",
+          "rounds": 3,
+          "moves": ["Chest Press", "Bent-Over Row", "Lateral Raise"]
+        }
+      ]
+    },
+    {
+      "key": "iu-competition-6",
+      "name": "Competition Day 6",
+      "group": "Competition Day",
+      "style": "strength",
+      "minutes": 48,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Upper Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Chest Press to Fly to Squeeze Press",
+            "Squat Hold Halo",
+            "Traveling Push-Up|reps",
+            "Overhand-to-Underhand Row",
+            "21s Bicep Curl",
+            "Overhead Tricep Extension"
+          ]
+        },
+        {
+          "name": "Lower Body Grind",
+          "rounds": 2,
+          "moves": [
+            "Overhead Squat",
+            "Reverse Alternate Lunge",
+            "Alternating Side Squat",
+            "Single-Arm Snatch to Push Press"
+          ]
+        },
+        {
+          "name": "Squat Jump Challenge",
+          "rounds": 2,
+          "reps": [10, 10],
+          "moves": [
+            "Squat Jump|reps",
+            "Lateral Squat Jump|reps",
+            "Front-to-Back Squat Jump|reps",
+            "Rotational Squat Jump|reps",
+            "Catcher to Squat Jump|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "iu-primer-push-pull",
+      "name": "Primer: Push + Pull",
+      "group": "Primer",
+      "style": "strength",
+      "minutes": 23,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Push + Pull Block",
+          "rounds": 3,
+          "moves": ["Dumbbell Push-Up|reps", "Wide Row", "Arnold Press"]
+        },
+        {
+          "name": "Tabata",
+          "rounds": 8,
+          "moves": ["Push-Up to Renegade Row"]
+        }
+      ]
+    },
+    {
+      "key": "iu-primer-power",
+      "name": "Primer: Power",
+      "group": "Primer",
+      "style": "strength",
+      "minutes": 24,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": ["Single-Arm Snatch", "Thruster"]
+        },
+        {
+          "name": "Tabata",
+          "rounds": 8,
+          "moves": ["Push Press"]
+        }
+      ]
+    },
+    {
+      "key": "iu-primer-endurance",
+      "name": "Primer: Endurance",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 23,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-heavy-strength",
+      "name": "Primer: Heavy Strength",
+      "group": "Primer",
+      "style": "strength",
+      "minutes": 22,
+      "effort": "strength",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 3,
+          "moves": ["Chest Press", "Squeeze Press"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 3,
+          "moves": ["Bent-Over Row", "Squat Hold Bicep Curl"]
+        },
+        {
+          "name": "Core Block",
+          "rounds": 3,
+          "moves": ["Weighted Leg Raise", "Weighted Sit-Up", "Plank Rotation to Press"]
+        }
+      ]
+    },
+    {
+      "key": "iu-primer-bodyweight",
+      "name": "Primer: Bodyweight Challenge",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 21,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-primer-liit",
+      "name": "Primer: LIIT",
+      "group": "Primer",
+      "style": "completion",
+      "minutes": 22,
+      "effort": "circuit",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-recovery-1",
+      "name": "Recovery 1",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 24,
+      "effort": "mobility",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-recovery-2",
+      "name": "Recovery 2",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 23,
+      "effort": "mobility",
+      "gear": ["dumbbells", "mat"]
+    },
+    {
+      "key": "iu-game-day",
+      "name": "Game Day",
+      "group": "Game Day",
+      "style": "strength",
+      "minutes": 65,
+      "effort": "hiit",
+      "gear": ["dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Pull Block",
+          "rounds": 2,
+          "moves": ["Renegade Row", "Upright Row", "Reverse Fly"]
+        },
+        {
+          "name": "Lower Hybrid Block",
+          "rounds": 2,
+          "moves": [
+            "Reverse Lunge with Halo",
+            "Alternating Lateral Lunge",
+            "Sumo Squat",
+            "Single-Arm Squat Clean to Press",
+            "Sumo Squat"
+          ]
+        },
+        {
+          "name": "Push Block",
+          "rounds": 2,
+          "moves": ["Push-Up Mix|reps", "Chest Fly", "Arnold Press"]
+        },
+        {
+          "name": "VO2 Max Primer",
+          "rounds": 2,
+          "moves": ["Marching Hammer Curl"]
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "days": [
+        "iu-upper-power-1",
+        "iu-metcon-1",
+        "iu-engine-1",
+        "iu-overdrive-1",
+        "iu-upper-strength-1",
+        "iu-competition-1",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-2",
+        "iu-metcon-2",
+        "iu-engine-2",
+        "iu-overdrive-2",
+        "iu-upper-strength-2",
+        "iu-competition-2",
+        "iu-recovery-2"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-3",
+        "iu-metcon-3",
+        "iu-engine-3",
+        "iu-overdrive-3",
+        "iu-upper-strength-3",
+        "iu-competition-3",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "recovery": true,
+      "days": [
+        "iu-primer-push-pull",
+        "iu-primer-power",
+        "iu-primer-endurance",
+        "iu-primer-heavy-strength",
+        "iu-primer-bodyweight",
+        "iu-primer-liit",
+        "iu-recovery-2"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-4",
+        "iu-metcon-4",
+        "iu-engine-4",
+        "iu-overdrive-4",
+        "iu-upper-strength-4",
+        "iu-competition-4",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-5",
+        "iu-metcon-5",
+        "iu-engine-5",
+        "iu-overdrive-5",
+        "iu-upper-strength-5",
+        "iu-competition-5",
+        "iu-recovery-2"
+      ]
+    },
+    {
+      "days": [
+        "iu-upper-power-6",
+        "iu-metcon-6",
+        "iu-engine-6",
+        "iu-overdrive-6",
+        "iu-upper-strength-6",
+        "iu-competition-6",
+        "iu-recovery-1"
+      ]
+    },
+    {
+      "days": ["iu-game-day"]
+    }
+  ],
+  "long": {
+    "label": "100 days",
+    "phases": ["Phase 1", "Phase 2", "Phase 3"],
+    "weeks": [
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-1",
+          "iu-metcon-1",
+          "iu-engine-1",
+          "iu-overdrive-1",
+          "iu-upper-strength-1",
+          "iu-competition-1",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-1",
+          "iu-metcon-1",
+          "iu-engine-1",
+          "iu-overdrive-1",
+          "iu-upper-strength-1",
+          "iu-competition-1",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-2",
+          "iu-metcon-2",
+          "iu-engine-2",
+          "iu-overdrive-2",
+          "iu-upper-strength-2",
+          "iu-competition-2",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          "iu-upper-power-2",
+          "iu-metcon-2",
+          "iu-engine-2",
+          "iu-overdrive-2",
+          "iu-upper-strength-2",
+          "iu-competition-2",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 1,
+        "recovery": true,
+        "days": [
+          "iu-primer-push-pull",
+          "iu-primer-power",
+          "iu-primer-endurance",
+          "iu-primer-heavy-strength",
+          "iu-primer-bodyweight",
+          "iu-primer-liit",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-3",
+          "iu-metcon-3",
+          "iu-engine-3",
+          "iu-overdrive-3",
+          "iu-upper-strength-3",
+          "iu-competition-3",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-3",
+          "iu-metcon-3",
+          "iu-engine-3",
+          "iu-overdrive-3",
+          "iu-upper-strength-3",
+          "iu-competition-3",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-4",
+          "iu-metcon-4",
+          "iu-engine-4",
+          "iu-overdrive-4",
+          "iu-upper-strength-4",
+          "iu-competition-4",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "iu-upper-power-4",
+          "iu-metcon-4",
+          "iu-engine-4",
+          "iu-overdrive-4",
+          "iu-upper-strength-4",
+          "iu-competition-4",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 2,
+        "recovery": true,
+        "days": [
+          "iu-primer-push-pull",
+          "iu-primer-power",
+          "iu-primer-endurance",
+          "iu-primer-heavy-strength",
+          "iu-primer-bodyweight",
+          "iu-primer-liit",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-5",
+          "iu-metcon-5",
+          "iu-engine-5",
+          "iu-overdrive-5",
+          "iu-upper-strength-5",
+          "iu-competition-5",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-5",
+          "iu-metcon-5",
+          "iu-engine-5",
+          "iu-overdrive-5",
+          "iu-upper-strength-5",
+          "iu-competition-5",
+          "iu-recovery-1"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-6",
+          "iu-metcon-6",
+          "iu-engine-6",
+          "iu-overdrive-6",
+          "iu-upper-strength-6",
+          "iu-competition-6",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": [
+          "iu-upper-power-6",
+          "iu-metcon-6",
+          "iu-engine-6",
+          "iu-overdrive-6",
+          "iu-upper-strength-6",
+          "iu-competition-6",
+          "iu-recovery-2"
+        ]
+      },
+      {
+        "phase": 3,
+        "days": ["iu-primer-liit", "iu-game-day"]
+      }
+    ]
+  }
+}

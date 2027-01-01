@@ -77,10 +77,33 @@ test('a 63-day round completes and the next program can start', async ({ page })
 test('the picker shows each program once and keeps one selected', async ({ page }) => {
   await page.goto('#/start')
   const options = page.getByRole('radiogroup', { name: 'Program' }).getByRole('radio')
-  await expect(options).toHaveCount(12)
+  await expect(options).toHaveCount(14) // thirteen programs, INSANITY: Unhinged with two calendars
   await page.getByRole('radio', { name: /P90X3/ }).click()
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
   await expect(page.getByRole('radio', { name: /P90X3/ })).toBeChecked()
   await page.keyboard.press('ArrowDown')
   await expect(page.getByRole('radio', { name: /P90X2/ })).toBeChecked()
+})
+
+test('INSANITY: Unhinged runs on its 50-day or its 100-day calendar (E47)', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-12T09:00:00Z') })
+  await start(page, /^INSANITY: Unhinged 8 weeks/, '2026-01-05')
+  await expect(page.getByText('Day 8 of 50', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Upper Body Power 2' })).toBeVisible()
+
+  // the weight of week 1 is the hint in week 2, although the video is another one
+  await page.goto('#/workouts/iu-upper-power-1?day=d001')
+  await field(page, 'Upright Row round 1 reps').fill('15')
+  await field(page, 'Upright Row round 1 weight').fill('12.5')
+  await page.goto('#/workouts/iu-upper-power-2?day=d008')
+  await expect(field(page, 'Upright Row round 1 weight')).toHaveAttribute('placeholder', '12.5')
+
+  await page.goto('#/rounds')
+  await page.getByRole('button', { name: 'Complete round & archive…' }).click()
+  await page.getByRole('button', { name: 'Archive round', exact: true }).click()
+  await start(page, /^INSANITY: Unhinged, 100 days 15 weeks/, '2026-01-05')
+  await expect(page.getByText('Day 8 of 100', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Upper Body Power 1' })).toBeVisible()
+  await page.goto('#/rounds')
+  await expect(page.getByText(/INSANITY: Unhinged, 100 days · started/)).toBeVisible()
 })

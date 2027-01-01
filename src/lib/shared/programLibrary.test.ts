@@ -154,6 +154,7 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
     ['liift-more', 28],
     ['speed-train', 56],
     ['the-work', 42],
+    ['insanity-unhinged', 50],
   ] as const)('%s runs %i days', (suite, days) => {
     expect(getTemplate(ref(suite))).toHaveLength(days)
   })
@@ -245,6 +246,75 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
       'Legs & Glutes 3',
       'Rest',
     ])
+  })
+})
+
+describe('INSANITY: Unhinged has two official calendars (E47)', () => {
+  const long: ProgramRef = { suite: 'insanity-unhinged', variant: 'long' }
+  const weekOf = (program: ProgramRef, n: number) =>
+    getTemplate(program)
+      .filter((d) => d.week === n)
+      .map((d) => d.workouts.map((k) => getWorkout(k).name).join(' + '))
+  const training = (n: number) => [
+    `Upper Body Power ${n}`,
+    `Metabolic Conditioning ${n}`,
+    `Engine Work ${n}`,
+    `Overdrive ${n}`,
+    `Upper Body Strength ${n}`,
+    `Competition Day ${n}`,
+  ]
+  const primers = [
+    'Primer: Push + Pull',
+    'Primer: Power',
+    'Primer: Endurance',
+    'Primer: Heavy Strength',
+    'Primer: Bodyweight Challenge',
+    'Primer: LIIT',
+  ]
+
+  it('50 days: one new set a week, a Primer Week in week 4, Game Day on day 50', () => {
+    const program = ref('insanity-unhinged')
+    const numbers = [1, 2, 3, 0, 4, 5, 6]
+    const recovery = [1, 2, 1, 2, 1, 2, 1]
+    numbers.forEach((n, i) => {
+      const expected = [...(n === 0 ? primers : training(n)), `Recovery ${recovery[i]}`]
+      expect(weekOf(program, i + 1), `week ${i + 1}`).toEqual(expected)
+    })
+    expect(weekOf(program, 8)).toEqual(['Game Day'])
+    expect(getTemplate(program).every((d) => d.phase === null)).toBe(true)
+    expect([...new Set(getTemplate(program).flatMap((d) => (d.recovery ? d.week : [])))]).toEqual([
+      4,
+    ])
+  })
+
+  it('100 days: every set twice in three phases, Primer Weeks 5 and 10, Game Day on day 100', () => {
+    const numbers = [1, 1, 2, 2, 0, 3, 3, 4, 4, 0, 5, 5, 6, 6]
+    const recovery = [1, 1, 2, 2, 1, 1, 1, 2, 2, 2, 1, 1, 2, 2]
+    numbers.forEach((n, i) => {
+      const expected = [...(n === 0 ? primers : training(n)), `Recovery ${recovery[i]}`]
+      expect(weekOf(long, i + 1), `week ${i + 1}`).toEqual(expected)
+    })
+    expect(weekOf(long, 15)).toEqual(['Primer: LIIT', 'Game Day'])
+    const template = getTemplate(long)
+    expect(template).toHaveLength(100)
+    expect(template.map((d) => d.day)).toEqual(template.map((_, i) => i + 1))
+    expect(template.filter((d) => d.phase === 1)).toHaveLength(35)
+    expect(template.filter((d) => d.phase === 2)).toHaveLength(35)
+    expect(template.filter((d) => d.phase === 3)).toHaveLength(30)
+  })
+
+  it('names, labels and stores the long calendar as its own variant', () => {
+    expect(programLabel(ref('insanity-unhinged'))).toBe('INSANITY: Unhinged')
+    expect(programLabel(long)).toBe('INSANITY: Unhinged, 100 days')
+    expect(phaseLabel(long, 2)).toBe('Phase 2')
+    const state = emptyState()
+    state.settings.program = long
+    expect(appStateSchema.safeParse(state).success).toBe(true)
+    const wrong = {
+      ...state,
+      settings: { ...state.settings, program: { suite: 'liift4', variant: 'long' } },
+    }
+    expect(appStateSchema.safeParse(wrong).success).toBe(false)
   })
 })
 

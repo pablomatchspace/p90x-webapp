@@ -379,3 +379,11 @@ Post-v1.0.0. Full write-up: [`docs/epics/E45-links-file.md`](../epics/E45-links-
 - ✅ US-198 · Body trends across programs, E2E, visual baselines & release (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E46-one-history.md`](../epics/E46-one-history.md).
+
+## E47 — INSANITY: Unhinged
+
+- ✅ US-199 · Two calendars, 50 and 100 days, schema v18 (M, P0)
+- ✅ US-200 · Workouts from the videos (L, P0)
+- ✅ US-201 · E2E, visual baselines & release (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E47-insanity-unhinged.md`](../epics/E47-insanity-unhinged.md).

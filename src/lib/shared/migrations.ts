@@ -206,6 +206,8 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => void> = {
       ...odd,
     ]
   },
+  // v17 → v18 (E47): INSANITY: Unhinged and its second calendar. Only accepts more.
+  17: () => {},
 }
 
 export function migrateToCurrent(raw: unknown): MigrationResult {
