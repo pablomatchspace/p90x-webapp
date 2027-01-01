@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Archive, Flag, Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { Card, Page } from '@/components/Page'
-import { formatLong, programLabel } from '@/lib/shared'
+import { archivedOn, latestStartStats } from '@/lib/rounds'
+import { formatDay, formatLong, programLabel, todayISO } from '@/lib/shared'
 import type { ArchivedRound } from '@/lib/shared'
 import { completeRound, deleteRound, renameRound, restoreRound } from '@/state/actions'
-import { useAdherence, useSettings } from '@/state/selectors'
+import { useAdherence, useRoundOpen, useSettings } from '@/state/selectors'
 import { useStore } from '@/state/store'
 import { UpNextCard } from './UpNextCard'
 
@@ -30,13 +31,24 @@ function CurrentRoundCard({ onArchived }: { onArchived: (label: string) => void 
   const [confirming, setConfirming] = useState(false)
   const defaultLabel = `Round ${roundCount + 1}`
   const [label, setLabel] = useState(defaultLabel)
-  const hasWeighIn = bodyLog.some(
-    (e) => (e.weight ?? null) !== null || (e.bodyFat ?? null) !== null,
-  )
+  const open = useRoundOpen()
   const [seed, setSeed] = useState(true)
 
   if (settings.startDate === null) {
-    return (
+    return open ? (
+      <Card>
+        <h2 className="flex items-center gap-2 text-base font-semibold">
+          <Flag className="h-4 w-4 text-red-600" aria-hidden /> Your round has no start date
+        </h2>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          Its logs are still here ({programLabel(settings.program)}). Set the start date again to go
+          on with it, or to archive it before you start or restore another one.
+        </p>
+        <Link to="/more/settings" className={`mt-3 inline-block ${primaryButton}`}>
+          Set the start date
+        </Link>
+      </Card>
+    ) : (
       <Card>
         <h2 className="flex items-center gap-2 text-base font-semibold">
           <Flag className="h-4 w-4 text-red-600" aria-hidden /> No round running
@@ -52,6 +64,7 @@ function CurrentRoundCard({ onArchived }: { onArchived: (label: string) => void 
     )
   }
 
+  const hasWeighIn = Object.keys(latestStartStats(bodyLog, settings.startDate)).length > 0
   const day = adherence === null ? 0 : adherence.dayReached
   const total = adherence === null ? 0 : adherence.programDays
   const finished = adherence !== null && total > 0 && day >= total
@@ -175,8 +188,8 @@ function ArchivedRoundCard({ round, canRestore }: { round: ArchivedRound; canRes
             <h2 className="truncate font-semibold">{round.label}</h2>
           )}
           <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
-            {programLabel(round.program)} · started {formatLong(round.startDate)} · archived{' '}
-            {formatLong(round.archivedAt.slice(0, 10))}
+            {programLabel(round.program)} · started {formatDay(round.startDate, todayISO())} ·
+            archived {formatDay(archivedOn(round), todayISO())}
           </p>
         </div>
         <Link
@@ -241,7 +254,7 @@ function ArchivedRoundCard({ round, canRestore }: { round: ArchivedRound; canRes
 
 export function RoundsPage() {
   const rounds = useStore((s) => s.data.archivedRounds)
-  const startDate = useStore((s) => s.data.settings.startDate)
+  const open = useRoundOpen()
   const [message, setMessage] = useState<string | null>(null)
 
   return (
@@ -268,7 +281,7 @@ export function RoundsPage() {
             <Archive className="h-4 w-4" aria-hidden /> Archived rounds
           </h2>
           {[...rounds].reverse().map((round) => (
-            <ArchivedRoundCard key={round.id} round={round} canRestore={startDate === null} />
+            <ArchivedRoundCard key={round.id} round={round} canRestore={!open} />
           ))}
         </>
       ) : (

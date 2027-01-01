@@ -16,9 +16,10 @@ export interface CalendarFileOptions {
   reminderMinutes: number | null
   /** creation time as YYYYMMDDTHHMMSSZ */
   stamp: string
+  /** length of a workout; undefined = not known */
+  minutesOf: (workoutKey: string) => number | undefined
 }
 
-/** P90X's workbook states no lengths; its videos run about an hour. */
 const DEFAULT_MINUTES = 60
 
 const trainingKeys = (day: ProgramDay) =>
@@ -35,7 +36,7 @@ export function upcomingWorkoutDays(schedule: Schedule, from: ISODate): ProgramD
 const escapeText = (text: string) => text.replace(/[\\;,]/g, '\\$&').replaceAll('\n', '\\n')
 
 /** A content line may have at most 75 bytes; the rest continues after a space. */
-function fold(line: string): string {
+export function foldLine(line: string): string {
   const encoder = new TextEncoder()
   let out = ''
   let used = 0
@@ -55,9 +56,9 @@ export function calendarFile(schedule: Schedule, options: CalendarFileOptions): 
   const { suite, variant } = schedule.program
   const label = programLabel(schedule.program)
   const events = upcomingWorkoutDays(schedule, options.from).flatMap((day) => {
-    const workouts = trainingKeys(day).map(getWorkout)
-    const title = workouts.map((w) => w.name).join(' + ')
-    const minutes = workouts.reduce((sum, w) => sum + (w.minutes ?? DEFAULT_MINUTES), 0)
+    const keys = trainingKeys(day)
+    const title = keys.map((key) => getWorkout(key).name).join(' + ')
+    const minutes = keys.reduce((sum, key) => sum + (options.minutesOf(key) ?? DEFAULT_MINUTES), 0)
     return [
       'BEGIN:VEVENT',
       `UID:${schedule.startDate}-${suite}-${variant}-${day.programDayId}@powertracker`,
@@ -88,6 +89,6 @@ export function calendarFile(schedule: Schedule, options: CalendarFileOptions): 
     'END:VCALENDAR',
     '',
   ]
-    .map(fold)
+    .map(foldLine)
     .join('\r\n')
 }

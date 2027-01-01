@@ -6,6 +6,7 @@ import {
   defaultRoundLabel,
   latestStartStats,
 } from '@/lib/rounds'
+import { roundOpen } from '@/lib/schedule'
 import { useStore } from '@/state/store'
 
 /**
@@ -28,7 +29,7 @@ export function completeRound(options: { label?: string; seedFromLatest?: boolea
       }),
     )
     if (options.seedFromLatest === true) {
-      Object.assign(draft.settings, latestStartStats(plain.bodyLog))
+      Object.assign(draft.settings, latestStartStats(plain.bodyLog, draft.settings.startDate))
     }
     draft.settings.startDate = null
     draft.scheduleOps = []
@@ -38,12 +39,12 @@ export function completeRound(options: { label?: string; seedFromLatest?: boolea
 
 /**
  * Move an archived round back to live — the "archived too early" escape
- * hatch. Refused while a program is running (same guard philosophy as
+ * hatch. Refused while another round is open (same guard philosophy as
  * `startProgram`); the snapshot restores Settings exactly as archived.
  */
 export function restoreRound(id: string): void {
   useStore.getState().mutate((draft) => {
-    if (draft.settings.startDate !== null) return
+    if (roundOpen(draft)) return
     const index = draft.archivedRounds.findIndex((r) => r.id === id)
     if (index === -1) return
     const round = current(draft.archivedRounds[index])

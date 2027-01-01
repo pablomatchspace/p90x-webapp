@@ -122,16 +122,39 @@ test('stored audio takes the place of the audio link; removing it brings the lin
 test('a file the browser cannot play says so', async ({ page }) => {
   await startLiift4(page)
   await load(page, [file('W1D1 Chest-Triceps - 50-50.mp3', Buffer.from('this is not audio'))])
+  const link = page.getByLabel('W1D1 Chest/Triceps: 50/50 audio link')
+  await link.fill('https://media.example/w1d1.mp3')
+  await link.blur()
   await page.goto('#/today')
+  const external = page.getByRole('link', { name: /audio in a new tab$/ })
+  await expect(external).toHaveCount(0)
   await page.getByRole('button', { name: /^Play W1D1/ }).click()
   await expect(dock(page).getByRole('alert')).toContainText('this file cannot be played')
+  await expect(external).toBeVisible() // the link still works
 
   // loading a good file repairs it, without closing the player first
+  await load(page, [file('W1D1 Chest-Triceps - 50-50.wav')])
+  await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
+  await expect(dock(page)).toHaveCount(0)
+  await page.goto('#/today')
+  await page.getByRole('button', { name: /^Play W1D1/ }).click()
+  await expect(dock(page)).toContainText(/0:0[1-9] \//)
+})
+
+test('switching the player off stops it', async ({ page }) => {
+  await startLiift4(page)
   await load(page, [file('W1D1 Chest-Triceps - 50-50.wav')])
   await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
   await page.goto('#/today')
   await page.getByRole('button', { name: /^Play W1D1/ }).click()
   await expect(dock(page)).toContainText(/0:0[1-9] \//)
+  await page.goto('#/more/features')
+  await page.getByRole('switch', { name: 'Workout audio player', exact: true }).click()
+  await expect(dock(page)).toHaveCount(0)
+  await page.goto('#/today')
+  await expect(page.getByRole('button', { name: /^Play W1D1/ })).toHaveCount(0)
+  await page.goto('#/more/settings')
+  await expect(page.getByRole('heading', { name: 'Workout audio' })).toHaveCount(0)
 })
 
 test('an audio left in its last minute starts over next time', async ({ page }) => {

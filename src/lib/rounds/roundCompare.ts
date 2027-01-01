@@ -56,9 +56,14 @@ export function netSeriesByOccurrence(data: RoundData, key: string): Pt[] {
   return totals.map((total, i) => ({ x: i + 1, y: total }))
 }
 
-/** Track keys with at least one logged net total in either round (both of the same suite, E33). */
+/**
+ * Track keys with at least one logged net total in either round (both of the same suite, E33).
+ * The nth session of a track of several videos is the same video only on the same calendar,
+ * so the 50-day and the 100-day INSANITY cannot be compared on those (E47).
+ */
 export function comparableWorkouts(a: RoundData, b: RoundData): string[] {
   return progressTracksFor(a.program.suite)
+    .filter((track) => track.members === undefined || a.program.variant === b.program.variant)
     .filter((track) =>
       [a, b].some((data) =>
         netSeriesByOccurrence(data, track.key).some((point) => point.y !== null),

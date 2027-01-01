@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyState, type ExerciseEntry } from '@/lib/shared'
+import { emptyState, getTemplate, getWorkout, type ExerciseEntry } from '@/lib/shared'
 import { bodySeriesByDay, comparableWorkouts, netSeriesByOccurrence } from './roundCompare'
 import type { RoundData } from './roundReport'
 import { kg, meters } from '@/lib/shared'
@@ -138,5 +138,34 @@ describe('comparableWorkouts (US-146)', () => {
       'yoga-x': { sessions: [{ programDayId: 'd004', completion: 'yes' }] }, // completion-style: excluded
     }
     expect(comparableWorkouts(a, b)).toEqual(['ab-ripper-x', 'chest-back'])
+  })
+
+  it('leaves out tracks of several videos when the two calendars repeat them differently', () => {
+    const insanity = (variant: 'standard' | 'long', startDate: string) => {
+      const program = { suite: 'insanity-unhinged', variant } as const
+      const first = getTemplate(program).find((d) =>
+        d.workouts.some((key) => getWorkout(key).style === 'strength'),
+      )
+      const key = first?.workouts.find((k) => getWorkout(k).style === 'strength') ?? ''
+      const exercise = getWorkout(key).exercises?.[0]
+      const programDayId = `d${String(first?.day).padStart(3, '0')}`
+      return {
+        ...round(startDate, [], []),
+        program,
+        workoutLogs: {
+          [key]: {
+            sessions: [
+              {
+                programDayId,
+                entries: { [exercise?.id ?? '']: { rounds: [{ reps: 9, assist: 9 }] } },
+              },
+            ],
+          },
+        },
+      }
+    }
+    const short = insanity('standard', '2026-01-05')
+    expect(comparableWorkouts(short, insanity('standard', '2026-04-06'))).toHaveLength(1)
+    expect(comparableWorkouts(short, insanity('long', '2026-04-06'))).toEqual([])
   })
 })

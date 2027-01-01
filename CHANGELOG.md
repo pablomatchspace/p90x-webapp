@@ -15,6 +15,40 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E51.U213.B01 (package 1.51.213-b1) — 2027-01-01
+
+Fixes from a full review of the last six releases.
+
+**Playing along with the audio**
+
+- The list of done moves now follows what you really heard. It survives Stop, a reload and a locked phone; a
+  jump, on any screen, marks nothing; and going **Back** takes a mistaken Skip back.
+- The summary always comes: when the file ends a moment early, and with **Skip** after the last move. Leaving it
+  puts the audio away, so opening the workout again no longer overwrites what was saved.
+- Every workout keeps its own position, for three hours. After that it starts over.
+- Dynamix can be played on P90X3 rest days. A move in the warm-up no longer counts for the same move in the main part.
+- The player stops when you switch it off, and when its file is replaced or removed. If a file cannot be played,
+  the Audio link comes back.
+
+**One history across programs**
+
+- Calories, FFMI and the body cards use the start weight and body fat of a new program until its first weigh-in,
+  not the last one of an older program. Archiving takes start values only from the round itself.
+- Each weigh-in in the Body history is measured against the start weight and targets of its own program.
+- A restored round no longer counts the weigh-ins of a program that ran in between.
+- Rep hints are back on a second run of a program, and a workout with the same move twice hints each row by itself.
+  "Pull-Over" and "Pullover" are one move.
+- Typing stays fast with many finished programs, and the Body history shows the newest 90 lines first.
+
+**Programs**
+
+- The planned program is offered only when no round is open. A round without a start date says so on Rounds, and
+  restoring another round can no longer overwrite it.
+- Calendar events have the real length of P90X and Generation Next workouts.
+- P90X programs are called **P90X Classic** and **P90X Lean** everywhere.
+- INSANITY: Unhinged asks for dumbbells only where the video uses them. Its two calendars are compared only where
+  they can be.
+
 ## 1.E51.U213.B00 (package 1.51.213) — 2027-01-01
 
 - **The app is called PowerTracker**, with a "PT" icon. Your data, backups and cloud sync stay as they are.
@@ -44,7 +78,7 @@ that was actually shipped.
 - **Controls stay with you.** Play/pause, 15 seconds back or forward and a position bar sit above the
   navigation on every screen, and on the phone's lock screen. Beeps and spoken cues turn the audio down.
 - Stored audio takes the place of the Audio link. The files stay on this device: backup and cloud sync do not
-  include them. It can be switched off in More → Features. No schema change (v17).
+  include them. It can be switched off in More → Features. No schema change (v18).
 
 ## 1.E47.U201.B00 (package 1.47.201) — 2027-01-01
 

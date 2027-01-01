@@ -209,7 +209,7 @@ export function LineChart({
         {bands.map((b, i) =>
           i % 2 === 0 ? null : (
             <rect
-              key={`band-${b.x0}`}
+              key={`band-${i}`}
               x={sx(Math.max(b.x0, xMin))}
               y={PLOT_T}
               width={Math.max(0, sx(Math.min(b.x1, xMax)) - sx(Math.max(b.x0, xMin)))}
@@ -218,12 +218,12 @@ export function LineChart({
             />
           ),
         )}
-        {bands.map((b) => {
+        {bands.map((b, i) => {
           if (b.label === undefined || b.x0 > xMax || b.x1 < xMin) return null
           const label = fitLabel(b.label, sx(Math.min(b.x1, xMax)) - sx(Math.max(b.x0, xMin)))
           return label === '' ? null : (
             <text
-              key={`band-label-${b.x0}`}
+              key={`band-label-${i}`}
               x={(sx(Math.max(b.x0, xMin)) + sx(Math.min(b.x1, xMax))) / 2}
               y={PLOT_T + 8}
               textAnchor="middle"

@@ -22,7 +22,7 @@ test('Lean is chosen at start and then locked for the round', async ({ page }) =
   await expect(page).toHaveURL(/#\/today/)
 
   await openSettings(page)
-  await expect(page.getByText('Lean', { exact: true })).toBeVisible()
+  await expect(page.getByText('P90X Lean', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /Switch to/ })).toHaveCount(0)
   await expect(page.getByText(/Locked for this round/)).toBeVisible()
   await page.getByRole('link', { name: 'Change program on Rounds' }).click()
@@ -40,8 +40,8 @@ test('an imported Lean backup keeps its variant (v1 export → v14 ref)', async 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sample)),
   })
-  await expect(page.getByText('Lean', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('P90X Lean', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Import & replace' }).click()
   await openSettings(page)
-  await expect(page.getByText('Lean', { exact: true })).toBeVisible()
+  await expect(page.getByText('P90X Lean', { exact: true })).toBeVisible()
 })

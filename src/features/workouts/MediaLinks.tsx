@@ -14,7 +14,8 @@ const KIND_ICONS = { video: MonitorPlay, audio: Headphones } as const
  * noreferrer` keeps the opened tab off this window.
  *
  * E48: audio stored on this device plays inside the app and takes the place of
- * the audio link; its controls are in the AudioDock.
+ * the audio link, unless the file turns out to be broken; its controls are in
+ * the AudioDock.
  */
 export function MediaLinks({
   workoutKey,
@@ -31,9 +32,10 @@ export function MediaLinks({
   const stored = useAudioLibrary((s) => s.files[workoutKey] !== undefined)
   const playerOn = useFeature('workoutAudio')
   const loaded = usePlayer((s) => s.workoutKey === workoutKey && !s.failed)
+  const failed = usePlayer((s) => s.workoutKey === workoutKey && s.failed)
   const inApp = playerOn && stored
   const kinds = MEDIA_KINDS.filter(
-    (kind) => linksOn && links?.[kind] !== undefined && !(kind === 'audio' && inApp),
+    (kind) => linksOn && links?.[kind] !== undefined && !(kind === 'audio' && inApp && !failed),
   )
   return (
     <>

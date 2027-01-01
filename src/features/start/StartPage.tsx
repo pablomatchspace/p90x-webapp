@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
 import { compareISO, formatLong, isISODate, todayISO, type ProgramRef } from '@/lib/shared'
 import { startProgram } from '@/state/actions'
-import { useSettings } from '@/state/selectors'
+import { useReadyPlan, useSettings } from '@/state/selectors'
 import { ProgramPicker } from './ProgramPicker'
 
 const primaryButton =
@@ -20,7 +20,7 @@ export function StartPage() {
   const settings = useSettings()
   const navigate = useNavigate()
   // E50: the planned program is the starting point; a planned date in the past is today
-  const planned = settings.nextProgram
+  const planned = useReadyPlan()
   const [date, setDate] = useState(() => {
     const today = todayISO()
     return planned !== null && compareISO(planned.startDate, today) > 0 ? planned.startDate : today

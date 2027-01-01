@@ -498,6 +498,8 @@ describe('v16 → v17: one body log for every program (E46)', () => {
   it('rejects a damaged log instead of dropping it', () => {
     expect(migrateToCurrent(v16([], round('a', 'not a list'))).ok).toBe(false)
     expect(migrateToCurrent(v16([], round('a', [null]))).ok).toBe(false)
+    const { bodyLog: _gone, ...cut } = round('a', [])
+    expect(migrateToCurrent(v16([], cut)).ok).toBe(false)
     expect(migrateToCurrent(v16('not a list', round('a', [entry('2026-01-06')]))).ok).toBe(false)
     expect(() => migrateToCurrent(v16([], null, 5))).not.toThrow()
   })

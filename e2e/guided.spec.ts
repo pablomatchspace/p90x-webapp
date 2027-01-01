@@ -4,8 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
  * E49 — guided play for library workouts: the moves of the video on the app's
  * own timer, or following the workout's audio when it is on this device.
  */
-function wav(seconds: number): Buffer {
-  const rate = 8000
+function wav(seconds: number, rate = 8000): Buffer {
   const head = Buffer.alloc(44)
   head.write('RIFF', 0)
   head.writeUInt32LE(36 + rate * seconds, 4)
@@ -34,6 +33,24 @@ async function startP90X3(page: Page) {
 }
 
 const CVX = '#/workouts/x3-cvx/play/d005'
+
+async function loadCvx(page: Page, seconds: number) {
+  await page.goto('#/more/settings')
+  await page
+    .getByLabel('Workout audio files')
+    .setInputFiles([{ name: 'CVX.wav', mimeType: 'audio/wav', buffer: wav(seconds, 4000) }])
+  await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
+}
+
+/** The moves of CVX that are stored as done. */
+const savedMoves = (page: Page) =>
+  page.evaluate(() => {
+    const doc = JSON.parse(localStorage.getItem('p90x.state') ?? '{}')
+    const done = doc.workoutLogs?.['x3-cvx']?.sessions?.[0]?.exerciseDone ?? {}
+    return Object.keys(done)
+      .filter((id) => done[id])
+      .sort()
+  })
 
 test('a cardio day of the library plays move by move on the timer', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-01-09T09:00:00Z') })
@@ -100,8 +117,101 @@ test('moves heard while another screen is open still count as done', async ({ pa
   await expect(page.getByRole('heading', { name: 'Atlas Twist — Right' })).toBeVisible()
   await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
 
-  // a fresh start counts from zero again
+  // a jump made on another screen is not listening
+  await page.goto('#/body')
+  await page.getByLabel('Audio position').fill('195')
+  await page.goto(CVX)
+  await expect(page.getByRole('heading', { name: 'Atlas Twist — Left' })).toBeVisible()
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
+})
+
+test('after a stop and a reload, the moves done go on with the audio', async ({ page }) => {
+  await startP90X3(page)
+  await loadCvx(page, 300)
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  const dock = page.getByRole('region', { name: 'Workout audio' })
+  await expect(dock).toContainText('/ 5:00')
+  await page.getByLabel('Audio position').fill('134')
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible({ timeout: 10_000 })
+
   await page.getByRole('button', { name: 'Stop', exact: true }).click()
   await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(dock).toContainText(/2:[12]\d \/ 5:00/)
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
+
+  await page.waitForTimeout(600) // the document is saved 300 ms after the last change
+  await page.reload()
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(dock).toContainText(/2:[1-3]\d \/ 5:00/)
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
+})
+
+test('Back takes a mistaken Skip back', async ({ page }) => {
+  await startP90X3(page)
+  await loadCvx(page, 300)
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(page.getByRole('region', { name: 'Workout audio' })).toContainText('/ 5:00')
+  await page.getByLabel('Audio position').fill('130')
+  await page.getByRole('button', { name: 'Skip', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Atlas Twist — Right' })).toBeVisible()
   await expect(page.getByText(/· 0 of \d+ moves done/)).toBeVisible()
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Press Jack' })).toBeVisible()
+  await page.getByLabel('Audio position').fill('134')
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible({ timeout: 10_000 })
+})
+
+test('the end of the audio is the end of the workout, once', async ({ page }) => {
+  await startP90X3(page)
+  await loadCvx(page, 2076.5) // the last move ends at 34:37, half a second after the file
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Auto-mark done' }).click()
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  const dock = page.getByRole('region', { name: 'Workout audio' })
+  await expect(dock).toContainText('/ 34:36')
+  await page.getByLabel('Audio position').fill('134')
+  await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible({ timeout: 10_000 })
+  await page.getByLabel('Audio position').fill('2074')
+  await expect(page.getByRole('heading', { name: /^Workout complete/ })).toBeVisible({
+    timeout: 10_000,
+  })
+  await expect(page.getByText(/^Moves done 1 of \d+/)).toBeVisible()
+  await page.getByRole('checkbox', { name: 'March and Reach' }).check()
+  await expect(page.getByText(/^Moves done 2 of \d+/)).toBeVisible()
+
+  // leaving the summary puts the audio away, and the next visit starts over
+  await page.getByRole('link', { name: 'Back to Today' }).click()
+  await expect(dock).toHaveCount(0)
+  await page.goto(CVX)
+  await expect(page.getByRole('button', { name: 'Start with audio' })).toBeVisible()
+  await expect.poll(() => savedMoves(page)).toEqual(['march-and-reach', 'press-jack'])
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(dock).toContainText(/0:0\d \/ 34:36/)
+  await expect(page.getByText(/· 0 of \d+ moves done/)).toBeVisible()
+})
+
+test('Skip after the last move shows the summary', async ({ page }) => {
+  await startP90X3(page)
+  await loadCvx(page, 2095)
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start with audio' }).click()
+  await expect(page.getByRole('region', { name: 'Workout audio' })).toContainText('/ 34:55')
+  await page.getByLabel('Audio position').fill('2085')
+  await page.getByRole('button', { name: 'Skip', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /^Workout complete/ })).toBeVisible()
+  await expect(page.getByText(/^Moves done 0 of \d+/)).toBeVisible()
+})
+
+test('a workout that is a choice on a rest day can be played on it', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-11T09:00:00Z') }) // day 7: rest or Dynamix
+  await page.goto('#/start')
+  await page.getByLabel('Start date').fill('2026-01-05')
+  await page.getByRole('radio', { name: /^P90X3/ }).click()
+  await page.getByRole('button', { name: 'Start program' }).click()
+  await page.getByRole('button', { name: '+ Dynamix' }).click()
+  await page.getByRole('link', { name: 'Play workout' }).click()
+  await expect(page.getByText('Play mode · Week 1')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })

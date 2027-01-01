@@ -78,7 +78,7 @@
       "style": "completion",
       "minutes": 30,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-overdrive-1",
@@ -226,7 +226,7 @@
       "style": "completion",
       "minutes": 30,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-overdrive-2",
@@ -380,7 +380,7 @@
       "style": "completion",
       "minutes": 36,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-overdrive-3",
@@ -533,7 +533,7 @@
       "style": "completion",
       "minutes": 37,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-overdrive-4",
@@ -662,7 +662,7 @@
       "style": "completion",
       "minutes": 35,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-overdrive-5",
@@ -807,7 +807,7 @@
       "style": "completion",
       "minutes": 35,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-overdrive-6",
@@ -937,7 +937,7 @@
       "style": "completion",
       "minutes": 23,
       "effort": "circuit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-primer-heavy-strength",
@@ -972,7 +972,7 @@
       "style": "completion",
       "minutes": 21,
       "effort": "hiit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-primer-liit",
@@ -981,7 +981,7 @@
       "style": "completion",
       "minutes": 22,
       "effort": "circuit",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-recovery-1",
@@ -990,7 +990,7 @@
       "style": "completion",
       "minutes": 24,
       "effort": "mobility",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-recovery-2",
@@ -999,7 +999,7 @@
       "style": "completion",
       "minutes": 23,
       "effort": "mobility",
-      "gear": ["dumbbells", "mat"]
+      "gear": ["mat"]
     },
     {
       "key": "iu-game-day",

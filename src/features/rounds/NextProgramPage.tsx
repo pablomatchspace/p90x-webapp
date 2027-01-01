@@ -16,9 +16,10 @@ export function NextProgramPage() {
   const schedule = useSchedule()
   const navigate = useNavigate()
   const lastDay = schedule?.lastProgramDate ?? null
-  const [date, setDate] = useState(
-    () => nextProgram?.startDate ?? suggestedNextStart(lastDay ?? todayISO()),
-  )
+  const [date, setDate] = useState(() => {
+    const today = todayISO()
+    return nextProgram?.startDate ?? suggestedNextStart(lastDay ?? today, today)
+  })
   const [program, setProgram] = useState<ProgramRef>(nextProgram?.program ?? running)
   const valid = isISODate(date)
   const overlaps = valid && lastDay !== null && compareISO(date, lastDay) <= 0

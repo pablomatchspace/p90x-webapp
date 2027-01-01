@@ -67,12 +67,12 @@ snapshot so later Settings changes never rewrite history.
 ```
 src/lib/        pure domain logic in seven bounded contexts (docs/CONTEXT-MAP.md), each
                 with a public index.ts barrel enforced by architecture.test.ts:
-                  schedule/   materialize, occurrences, ops, status, adherence, program
+                  schedule/   materialize, occurrences, ops, status, adherence, program, calendarFile
                   workouts/   scoring, progression, overload, playback, focusSteps, voiceEntry,
                               sessions, playerSettings, audioFiles, timelines/*
                   body/       body, bodyLog, bodyFat, ffmi, setup, feasibility
                   nutrition/  nutrition
-                  rounds/     roundReport, roundCompare, archive
+                  rounds/     roundReport, roundCompare, archive, records
                   sync/       sync, syncCrypto
                   shared/     schema, units, migrations, importExport, dates, programData, chart,
                               links, quotes, version
@@ -86,6 +86,7 @@ src/components/ Layout, Page, NoProgramCard, ErrorBoundary, SystemBanners, LineC
 src/data/       templates.json + catalog.json — generated from the workbook by tools/, never hand-edited
                 programs/<id>.json — BODi library (E43), authored from docs/requirements/programs/<id>.md
                 and checked by programLibrary.test.ts; ids and move names are in user data, never rename them
+                timelines/<id>.json — guided play with video times (E49), checked by timelines/library/
 e2e/            Playwright specs (per-feature + journeys.spec.ts)
 tools/          convert_xlsm.py (workbook→JSON) and program/catalog generators
 worker/         optional self-hosted sync Worker — plain JS, no imports (paste-able

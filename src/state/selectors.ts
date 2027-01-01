@@ -1,11 +1,11 @@
 import { useMemo } from 'react'
 import { computeAdherence, type Adherence } from '@/lib/schedule'
 import { todayISO } from '@/lib/shared'
-import { materialize, type Schedule } from '@/lib/schedule'
+import { materialize, readyPlan, roundOpen, type Schedule } from '@/lib/schedule'
 import { previewOp, type OpPreview } from '@/lib/schedule'
 import { indexSessions, type SessionIndex } from '@/lib/schedule'
 import { exerciseHistory } from '@/lib/workouts'
-import { moveHistory, type MoveHistory } from '@/lib/rounds'
+import { currentWeighIns, joinHistories, moveHistory, type MoveHistory } from '@/lib/rounds'
 import type {
   AppState,
   FeatureKey,
@@ -51,20 +51,27 @@ export function useExerciseHistory(workoutKey: string): ReturnType<typeof exerci
   )
 }
 
-/** Every move's sessions across the archived programs and the running one (E46). */
+const NO_HISTORY: MoveHistory = new Map()
+
+/**
+ * Every move's sessions across the archived programs and the running one (E46);
+ * empty while personal records are switched off. The archives are read only when
+ * they change: this runs on every digit that is typed into a log.
+ */
 export function useMoveHistory(): MoveHistory {
+  const enabled = useFeature('records')
   const archived = useStore((s) => s.data.archivedRounds)
   const program = useStore((s) => s.data.settings.program)
   const startDate = useStore((s) => s.data.settings.startDate)
   const scheduleOps = useStore((s) => s.data.scheduleOps)
   const workoutLogs = useWorkoutLogs()
+  const before = useMemo(() => (enabled ? moveHistory(archived) : NO_HISTORY), [enabled, archived])
   return useMemo(
     () =>
-      moveHistory([
-        ...archived,
-        ...(startDate === null ? [] : [{ program, startDate, scheduleOps, workoutLogs }]),
-      ]),
-    [archived, program, startDate, scheduleOps, workoutLogs],
+      enabled && startDate !== null
+        ? joinHistories(before, moveHistory([{ program, startDate, scheduleOps, workoutLogs }]))
+        : before,
+    [enabled, before, program, startDate, scheduleOps, workoutLogs],
   )
 }
 
@@ -86,9 +93,30 @@ export function useWorkoutLinks(workoutKey: string): Settings['workoutLinks'][st
   return useStore((s) => s.data.settings.workoutLinks[workoutKey])
 }
 
-/** Scale entries, sorted ascending by date (the upsert action keeps the order). */
+/** Scale entries of every program, sorted ascending by date (the upsert action keeps the order). */
 export function useBodyLog(): AppState['bodyLog'] {
   return useStore((s) => s.data.bodyLog)
+}
+
+/** The weigh-ins that say how the athlete is now, not at the end of an older program (E46). */
+export function useCurrentWeighIns(): AppState['bodyLog'] {
+  const bodyLog = useBodyLog()
+  const archived = useStore((s) => s.data.archivedRounds)
+  const startDate = useStore((s) => s.data.settings.startDate)
+  return useMemo(
+    () => currentWeighIns(bodyLog, archived, startDate),
+    [bodyLog, archived, startDate],
+  )
+}
+
+/** A round is running, or has logs but no start date at the moment. */
+export function useRoundOpen(): boolean {
+  return useStore((s) => roundOpen(s.data))
+}
+
+/** The planned program, once nothing stands in the way of starting it (E50). */
+export function useReadyPlan(): Settings['nextProgram'] {
+  return useStore((s) => readyPlan(s.data))
 }
 
 export function useSessionIndex(): SessionIndex {

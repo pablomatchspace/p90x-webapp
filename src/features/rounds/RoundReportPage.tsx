@@ -291,9 +291,9 @@ export function RoundReportPage() {
       live
         ? liveRoundData(state)
         : archived !== undefined
-          ? archivedRoundData(archived, state.bodyLog)
+          ? archivedRoundData(archived, state.bodyLog, rounds)
           : null,
-    [live, state, archived],
+    [live, state, archived, rounds],
   )
   const report = useMemo(
     () => (data === null ? null : buildRoundReport(data, live ? todayISO() : undefined)),
@@ -315,7 +315,7 @@ export function RoundReportPage() {
       candidates.push({
         id: round.id,
         label: round.label,
-        data: archivedRoundData(round, state.bodyLog),
+        data: archivedRoundData(round, state.bodyLog, rounds),
       })
     }
     return candidates

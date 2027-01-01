@@ -64,6 +64,11 @@ export function formatDate(iso: ISODate): string {
   return dateFmt.format(fromISO(iso))
 }
 
+/** e.g. "Mon, Jul 6", or "Jul 6, 2025" for a day that is not in today's year */
+export function formatDay(iso: ISODate, today: ISODate): string {
+  return iso.slice(0, 4) === today.slice(0, 4) ? formatLong(iso) : formatDate(iso)
+}
+
 /** e.g. "Jul 6" */
 export function formatShort(iso: ISODate): string {
   return shortFmt.format(fromISO(iso))

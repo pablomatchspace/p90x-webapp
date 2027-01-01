@@ -14,13 +14,18 @@ import {
   weightUnit,
   type Threshold,
 } from '@/lib/body'
-import { compareISO, diffDays, formatLong, isISODate, todayISO, type ISODate } from '@/lib/shared'
+import { roundOfWeighIn } from '@/lib/rounds'
+import { compareISO, diffDays, formatDay, isISODate, todayISO, type ISODate } from '@/lib/shared'
 import type { BodyEntry, BodyFraction, Settings } from '@/lib/shared'
 import { Chip, type ChipTone } from '@/features/schedule/Chip'
 import { FfmiCard } from './FfmiCard'
 import { NumberField } from '@/features/workouts/NumberField'
 import { deleteBodyEntry, upsertBodyEntry } from '@/state/actions'
 import { useBodyLog, useSettings } from '@/state/selectors'
+import { useStore } from '@/state/store'
+
+/** about one program's worth of daily weigh-ins; the log itself goes back for years (E46) */
+const SHOWN_AT_FIRST = 90
 
 const CHIP_TONE: Record<Threshold, ChipTone> = { good: 'green', watch: 'amber', over: 'rose' }
 const TEXT_TONE: Record<Threshold, string> = {
@@ -71,19 +76,19 @@ function boundsFrom(settings: Settings): Bounds {
 function EntryRow({
   entry,
   settings,
-  bounds,
   today,
   onEdit,
 }: {
   entry: BodyEntry
+  /** as they were in the round the entry belongs to */
   settings: Settings
-  bounds: Bounds
   today: ISODate
   onEdit: () => void
 }) {
   const units = settings.units
   const unit = weightUnit(units)
   const d = deriveBody(entry, settings)
+  const bounds = boundsFrom(settings)
   const ffmiOn = !settings.disabledFeatures.includes('ffmi')
   const w = entry.weight ?? null
   const bf = entry.bodyFat ?? null
@@ -100,7 +105,7 @@ function EntryRow({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-medium">
-            {formatLong(entry.date)}
+            {formatDay(entry.date, today)}
             {entry.date === today ? (
               <span className="ml-1.5 text-xs font-normal text-red-600 dark:text-red-400">
                 today
@@ -163,15 +168,22 @@ export function BodyPage() {
   const bodyLog = useBodyLog()
   const settings = useSettings()
   const today = todayISO()
+  const archived = useStore((s) => s.data.archivedRounds)
   const [selected, setSelected] = useState<ISODate>(today)
+  const [showAll, setShowAll] = useState(false)
 
+  /** E46: start weight, targets and limits of the program a weigh-in was part of */
+  const settingsOn = (date: ISODate): Settings => ({
+    ...settings,
+    ...roundOfWeighIn(date, archived, settings.startDate)?.snapshot,
+  })
   const units = settings.units
   const unit = weightUnit(units)
-  const bounds = boundsFrom(settings)
+  const bounds = boundsFrom(settingsOn(selected))
   const ffmiOn = !settings.disabledFeatures.includes('ffmi')
   const entry = bodyLog.find((e) => e.date === selected) ?? null
   const prev = [...bodyLog].reverse().find((e) => compareISO(e.date, selected) < 0) ?? null
-  const derived = entry === null ? null : deriveBody(entry, settings)
+  const derived = entry === null ? null : deriveBody(entry, settingsOn(selected))
   const fmtW = (v: number | null) =>
     v === null ? '—' : `${formatFixed(kgToUnit(v, units), 1)} ${unit}`
 
@@ -195,6 +207,7 @@ export function BodyPage() {
     }
   }
   items.reverse()
+  const shown = showAll ? items : items.slice(0, SHOWN_AT_FIRST)
 
   const label = (text: string) => (
     <p className="mb-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">{text}</p>
@@ -219,7 +232,9 @@ export function BodyPage() {
       <FfmiCard />
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">{selected === today ? 'Today' : formatLong(selected)}</h2>
+          <h2 className="font-semibold">
+            {selected === today ? 'Today' : formatDay(selected, today)}
+          </h2>
           <input
             type="date"
             aria-label="Entry date"
@@ -338,13 +353,12 @@ export function BodyPage() {
           </p>
         ) : (
           <ul className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800">
-            {items.map((item) =>
+            {shown.map((item) =>
               item.kind === 'entry' ? (
                 <EntryRow
                   key={item.entry.date}
                   entry={item.entry}
-                  settings={settings}
-                  bounds={bounds}
+                  settings={settingsOn(item.entry.date)}
                   today={today}
                   onEdit={() => setSelected(item.entry.date)}
                 />
@@ -359,6 +373,15 @@ export function BodyPage() {
             )}
           </ul>
         )}
+        {shown.length < items.length ? (
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="mt-3 min-h-11 w-full rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+          >
+            Show all {bodyLog.length} entries
+          </button>
+        ) : null}
       </Card>
     </Page>
   )

@@ -1,11 +1,12 @@
 import { computeAdherence, type Adherence } from '@/lib/schedule'
 import { deriveBody } from '@/lib/body'
-import { compareISO, toISO, type ISODate } from '@/lib/shared'
+import { compareISO, type ISODate } from '@/lib/shared'
 import { progressTracksFor, type ProgramRef, type WorkoutStyle } from '@/lib/shared'
 import { sessionsByDay, workoutProgression, workoutTotalTrend, type TopMover } from '@/lib/workouts'
 import { materialize, type Schedule } from '@/lib/schedule'
 import { indexSessions } from '@/lib/schedule'
 import type { AppState, ArchivedRound, BodyEntry, RoundSnapshot, ScheduleOp } from '@/lib/shared'
+import { archivedOn } from './archive'
 
 /**
  * End-of-round report (E28 US-144). One pure roll-up per round — live or
@@ -27,6 +28,24 @@ export interface RoundData {
   snapshot: RoundSnapshot
 }
 
+/**
+ * A restored round (E28) can have had another program in the middle: the
+ * weigh-ins of a round that started later and was archived earlier are not its own.
+ */
+function withoutInnerRounds(
+  bodyLog: BodyEntry[],
+  startDate: ISODate,
+  archivedBefore: readonly ArchivedRound[],
+): BodyEntry[] {
+  const inner = archivedBefore.filter((r) => compareISO(r.startDate, startDate) > 0)
+  return bodyLog.filter(
+    (e) =>
+      !inner.some(
+        (r) => compareISO(e.date, r.startDate) > 0 && compareISO(e.date, archivedOn(r)) <= 0,
+      ),
+  )
+}
+
 /** Live state → RoundData, or null while no program is running. */
 export function liveRoundData(state: AppState): RoundData | null {
   const s = state.settings
@@ -36,7 +55,7 @@ export function liveRoundData(state: AppState): RoundData | null {
     startDate: s.startDate,
     scheduleOps: state.scheduleOps,
     workoutLogs: state.workoutLogs,
-    bodyLog: state.bodyLog,
+    bodyLog: withoutInnerRounds(state.bodyLog, s.startDate, state.archivedRounds),
     snapshot: {
       age: s.age ?? null,
       height: s.height ?? null,
@@ -53,14 +72,23 @@ export function liveRoundData(state: AppState): RoundData | null {
  * A round's weigh-ins are the body log's entries up to the day it was archived
  * (E46) — one that ended early must not read those of the program after it.
  */
-export function archivedRoundData(round: ArchivedRound, bodyLog: BodyEntry[]): RoundData {
-  const archivedOn = toISO(new Date(round.archivedAt))
+export function archivedRoundData(
+  round: ArchivedRound,
+  bodyLog: BodyEntry[],
+  /** every archived round, this one included */
+  archived: readonly ArchivedRound[],
+): RoundData {
+  const end = archivedOn(round)
   return {
     program: round.program,
     startDate: round.startDate,
     scheduleOps: round.scheduleOps,
     workoutLogs: round.workoutLogs,
-    bodyLog: bodyLog.filter((e) => compareISO(e.date, archivedOn) <= 0),
+    bodyLog: withoutInnerRounds(
+      bodyLog.filter((e) => compareISO(e.date, end) <= 0),
+      round.startDate,
+      archived.filter((r) => r.archivedAt < round.archivedAt),
+    ),
     snapshot: round.snapshot,
   }
 }

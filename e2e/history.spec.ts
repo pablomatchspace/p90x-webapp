@@ -70,6 +70,46 @@ test('the last weight and the all-time best of a move follow into the next progr
   await expect(page.getByText('No move matches that name.')).toBeVisible()
 })
 
+test('records off hides the page and the hints of other programs', async ({ page }) => {
+  await start(page, /^MAX BUILT/, '2026-01-10')
+  const weight = field(page, 'Upright Row round 1 weight')
+  await page.goto('#/workouts/mb-shoulders-1?day=d005')
+  await expect(weight).toHaveAttribute('placeholder', '17.5')
+  await page.goto('#/more/features')
+  await page.getByRole('switch', { name: 'Personal records', exact: true }).click()
+  await page.goto('#/workouts/mb-shoulders-1?day=d005')
+  await expect(weight).toHaveAttribute('placeholder', '')
+  await page.goto('#/more')
+  await expect(page.getByRole('link', { name: /^Personal records/ })).toHaveCount(0)
+})
+
+test('a new program starts from its own start weight, an old weigh-in keeps its own', async ({
+  page,
+}) => {
+  const startWeight = page.getByRole('textbox', { name: 'Start weight (kg)' })
+  await page.goto('#/rounds')
+  await page.getByRole('button', { name: 'Restore' }).click()
+  await page.goto('#/more/settings')
+  await startWeight.fill('85')
+  await startWeight.blur()
+  await page.goto('#/body')
+  const row = page.getByRole('button', { name: 'Edit 2026-01-05' })
+  await expect(row).toContainText('Loss 4 kg')
+  await finishProgram(page) // the latest weigh-in, 80 kg, becomes the next start weight
+  await page.goto('#/body')
+  await expect(row).toContainText('Loss 4 kg')
+
+  // months later: no weigh-in yet, so the start weight counts, not the one from January
+  await page.clock.setFixedTime(new Date('2026-06-01T09:00:00Z'))
+  await page.goto('#/more/settings')
+  await expect(startWeight).toHaveValue('80')
+  await startWeight.fill('90')
+  await startWeight.blur()
+  await start(page, /^MAX BUILT/, '2026-06-01')
+  await page.goto('#/')
+  await expect(page.getByText('Log a weigh-in to see your numbers against target.')).toBeVisible()
+})
+
 test('weigh-ins stay when a program ends and when it is restored', async ({ page }) => {
   await page.goto('#/body')
   await expect(page.getByText('2 entries')).toBeVisible()

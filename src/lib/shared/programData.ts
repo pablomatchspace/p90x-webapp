@@ -92,8 +92,8 @@ const templates = templatesJson as Record<'classic' | 'lean', TemplateDay[]>
 const gennext = gennextJson as { workouts: WorkoutDef[]; template: TemplateDay[] }
 
 const VARIANT_LABELS: Record<Exclude<ProgramVariant, 'long'>, string> = {
-  classic: 'Classic',
-  lean: 'Lean',
+  classic: 'P90X Classic',
+  lean: 'P90X Lean',
   standard: 'Generation Next',
 }
 

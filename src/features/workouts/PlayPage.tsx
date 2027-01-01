@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
 import { formatLong } from '@/lib/shared'
@@ -13,9 +13,9 @@ import {
   tickPlayback,
   type PlaybackState,
 } from '@/lib/workouts'
-import { getWorkout, hasWorkoutIn } from '@/lib/shared'
+import { getWorkout, hasWorkoutIn, isLibrarySuite, LIBRARY } from '@/lib/shared'
 import { workoutOccurrences, type ProgramDay } from '@/lib/schedule'
-import { getTimeline, loggedLabels, segmentAt, timelinesFor } from '@/lib/workouts'
+import { getTimeline, heardMoves, loggedLabels, segmentAt, timelinesFor } from '@/lib/workouts'
 import type { PlaySegment, PlayTimeline } from '@/lib/workouts'
 import {
   setCompletionStatus,
@@ -28,10 +28,12 @@ import { useFeature, useSchedule, useSettings, useWorkoutSessions } from '@/stat
 import {
   audioPosition,
   closeAudio,
+  forgetAudioRun,
   pauseAudio,
   playWorkoutAudio,
   resumeAudio,
   seekAudioTo,
+  useAudioRun,
   usePlayer,
 } from '@/state/workoutAudio'
 import { GearList } from './GearList'
@@ -54,13 +56,6 @@ const ghostBtn =
   'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
 
 /**
- * Where a day's play was when this screen was left while the audio went on
- * (E49), so the moves heard meanwhile still count. Not stored: a reload stops
- * the audio as well.
- */
-const leftAt = new Map<string, { done: Map<string, boolean>; index: number }>()
-
-/**
  * Guided in-video workout play (E16): runs an authored interval timeline for a
  * completion-style workout — 5s get-ready gaps between exercises, a beep at every
  * switch, per-jump done/skipped logging (Q21c), and an optional auto-mark-done
@@ -69,7 +64,8 @@ const leftAt = new Map<string, { done: Map<string, boolean>; index: number }>()
  *
  * E49: when the timeline knows its video times and the workout's audio is on
  * this device, the page can follow the audio instead: the position in the audio
- * decides the segment, and no own clock, beep or voice runs.
+ * decides the segment, what was heard of it decides the done list, and no own
+ * clock, beep or voice runs.
  */
 export function PlayPage() {
   useAudioFeature()
@@ -108,14 +104,38 @@ export function PlayPage() {
     [timeline],
   )
 
+  // Occurrences for this key, incl. the rest days of a workout that is a choice on
+  // them: X Stretch, and the library's "Rest or …" (P90X3 Dynamix).
+  // Computed before the early returns below so the hook runs unconditionally
+  // (rules-of-hooks); guards the null schedule internally.
+  const occurrences = useMemo(() => {
+    if (schedule === null) return []
+    // E34: bonus fivers are never scheduled — any program day can host one
+    if (valid && getWorkout(key).style === 'bonus') {
+      return schedule.days.filter((d): d is ProgramDay => d.kind === 'program')
+    }
+    const standard = workoutOccurrences(schedule, key)
+    const onRestDays =
+      key === 'x-stretch' || (isLibrarySuite(suite) && LIBRARY[suite].restOptions.includes(key))
+    if (!onRestDays) return standard
+    const out = [...standard]
+    for (const d of schedule.days) {
+      if (d.kind === 'program' && d.workouts.every((wk) => getWorkout(wk).style === 'rest')) {
+        if (!out.some((exist) => exist.programDayId === d.programDayId)) {
+          out.push(d)
+        }
+      }
+    }
+    return out.sort((a, b) => a.day - b.day)
+  }, [schedule, key, valid, suite])
+  const day = occurrences.find((d) => d.programDayId === programDayId)
+
   const [idx, setIdx] = useState(0)
   const [playback, setPlayback] = useState<PlaybackState | null>(null)
   const [nowTick, setNowTick] = useState(() => Date.now())
-  const [finished, setFinished] = useState(false)
-  const playId = `${key}/${programDayId}`
-  const [doneMap, setDoneMap] = useState<Map<string, boolean>>(
-    () => leftAt.get(playId)?.done ?? new Map(),
-  )
+  const [ended, setEnded] = useState(false)
+  /** the timer's marks, and the athlete's own corrections in the summary */
+  const [doneMap, setDoneMap] = useState<Map<string, boolean>>(() => new Map())
 
   const player = usePlayer()
   const stored = useAudioLibrary((s) => s.files[key] !== undefined)
@@ -123,6 +143,20 @@ export function PlayPage() {
   const canFollow = playerOn && stored && segments[0]?.at !== undefined
   const following = canFollow && player.workoutKey === key && !player.failed
   const spot = following && timeline !== null ? segmentAt(timeline, player.time) : null
+
+  // E49: the browser keeps which stretches of the audio were played, also while
+  // another screen is open or the phone is locked; the moves follow from that.
+  const run = useAudioRun(key)
+  const heard = useMemo(
+    () =>
+      timeline === null || run === undefined || !canFollow
+        ? null
+        : heardMoves(timeline, run.heard, following ? player.time : Infinity, run.duration),
+    [timeline, run, canFollow, following, player.time],
+  )
+  const finished = ended || (heard?.over === true && day !== undefined)
+  const isDone = (id: string) => doneMap.get(id) ?? heard?.done.has(id) ?? false
+  const doneIds = loggedIds.filter(isDone).join('\n')
 
   // E16/E17 engine opts: each segment's work duration is authored; a null
   // duration (untimed rep drill) passes straight through so the engine enters
@@ -196,7 +230,7 @@ export function PlayPage() {
           }
         }
       }
-      if (result.event === 'sequence-finished') setFinished(true)
+      if (result.event === 'sequence-finished') setEnded(true)
       setPlayback(result.state)
     },
     [segments, settings.player.voiceCues],
@@ -224,32 +258,12 @@ export function PlayPage() {
     return () => clearInterval(id)
   }, [playback, opts, segments.length, isLastOfInstance, markInstance, commitResult])
 
-  // E49: the audio moved on by itself → the segment it left is done. A jump (Skip,
-  // the position bar) says nothing about the moves in between.
-  const heard = useRef<{ index: number; time: number | null } | null>(
-    leftAt.has(playId) ? { index: leftAt.get(playId)?.index ?? 0, time: null } : null,
-  )
-  const spotIndex = following ? (spot?.index ?? segments.length) : null
+  // Leaving the summary ends the run: the next visit must not save it again, and
+  // the next time the workout starts from the beginning.
   useEffect(() => {
-    const before = heard.current
-    heard.current = spotIndex === null ? null : { index: spotIndex, time: player.time }
-    if (before === null || spotIndex === null) return
-    const ranOn =
-      before.time === null // back on this screen: the audio went on without it
-        ? spotIndex > before.index
-        : spotIndex === before.index + 1 &&
-          player.time >= before.time &&
-          player.time - before.time < 2
-    if (!ranOn) return
-    for (let i = before.index; i < spotIndex; i++) {
-      if (isLastOfInstance(i)) markInstance(i, true)
-    }
-    if (spotIndex === segments.length) setFinished(true)
-  }, [spotIndex, player.time, segments.length, isLastOfInstance, markInstance])
-  useEffect(() => {
-    if (finished) leftAt.delete(playId)
-    else if (spotIndex !== null) leftAt.set(playId, { done: doneMap, index: spotIndex })
-  }, [finished, spotIndex, doneMap, playId])
+    if (!finished) return
+    return () => forgetAudioRun(key)
+  }, [finished, key])
 
   useWakeLock(playback !== null || (following && player.playing))
 
@@ -281,10 +295,10 @@ export function PlayPage() {
   // checklist correction (Q21c). Raw user input — allowed under "never store derived".
   useEffect(() => {
     if (!finished || loggedIds.length === 0) return
-    const record: Record<string, boolean> = {}
-    for (const id of loggedIds) record[id] = doneMap.get(id) === true
+    const done = new Set(doneIds.split('\n'))
+    const record = Object.fromEntries(loggedIds.map((id) => [id, done.has(id)]))
     setExerciseDone(key, programDayId, record)
-  }, [finished, doneMap, loggedIds, key, programDayId])
+  }, [finished, doneIds, loggedIds, key, programDayId])
 
   // Auto-mark completion at sequence-finished when the setting is on (Q17).
   useEffect(() => {
@@ -293,39 +307,16 @@ export function PlayPage() {
     }
   }, [finished, settings.player.autoMarkDone, session?.completion, key, programDayId])
 
-  // Occurrences for this key, incl. rest-day X Stretch guided-play entries.
-  // Computed before the early returns below so the hook runs unconditionally
-  // (rules-of-hooks); guards the null schedule internally.
-  const occurrences = useMemo(() => {
-    if (schedule === null) return []
-    // E34: bonus fivers are never scheduled — any program day can host one
-    if (valid && getWorkout(key).style === 'bonus') {
-      return schedule.days.filter((d): d is ProgramDay => d.kind === 'program')
-    }
-    const standard = workoutOccurrences(schedule, key)
-    if (key !== 'x-stretch') return standard
-    const out = [...standard]
-    for (const d of schedule.days) {
-      if (d.kind === 'program' && d.workouts.every((wk) => getWorkout(wk).style === 'rest')) {
-        if (!out.some((exist) => exist.programDayId === d.programDayId)) {
-          out.push(d)
-        }
-      }
-    }
-    return out.sort((a, b) => a.day - b.day)
-  }, [schedule, key, valid])
-
   if (!valid || timeline === null) return <Navigate to={`/workouts/${key}`} replace />
   if (schedule === null) return <Navigate to={`/workouts/${key}`} replace />
 
-  const occIndex = occurrences.findIndex((d) => d.programDayId === programDayId)
-  if (occIndex < 0) return <Navigate to={`/workouts/${key}`} replace />
-  const day = occurrences[occIndex]
+  if (day === undefined) return <Navigate to={`/workouts/${key}`} replace />
   const def = getWorkout(key)
 
   const onPlay = () => {
     unlockAudio() // from the tap: the cues fire from timers, which can't unlock audio
-    setFinished(false)
+    forgetAudioRun(key)
+    setEnded(false)
     setDoneMap(new Map())
     const now = Date.now()
     setNowTick(now)
@@ -335,20 +326,19 @@ export function PlayPage() {
     setPlayback(startPlayback(idx, segments[idx].seconds, now))
   }
   const onPlayWithAudio = async () => {
-    setFinished(false)
+    setEnded(false)
     setDoneMap(new Map())
-    heard.current = null
     await playWorkoutAudio(key, def.name)
     if (idx > 0) seekAudioTo(segments[idx].at ?? 0)
     // left after the last move last time
     else if (segmentAt({ segments }, audioPosition()) === null) seekAudioTo(0)
   }
   const onSkipAudio = () => {
-    if (spot === null) return
-    markInstance(spot.index, false)
-    const next = segments[spot.index + 1]
-    if (next?.at !== undefined) seekAudioTo(next.at)
-    else setFinished(true)
+    const next = spot === null ? undefined : segments[spot.index + 1]
+    if (next?.at !== undefined && next.at < (player.duration || Infinity))
+      return seekAudioTo(next.at)
+    setEnded(true)
+    closeAudio()
   }
   /** back to the start of this move, or to the one before when it has just begun */
   const onBackAudio = () => {
@@ -380,7 +370,7 @@ export function PlayPage() {
   const onStop = () => {
     stopSpeech()
     setPlayback(null)
-    setFinished(false)
+    setEnded(false)
   }
 
   const toggleAutoMark = () => updatePlayerSettings({ autoMarkDone: !settings.player.autoMarkDone })
@@ -389,18 +379,13 @@ export function PlayPage() {
     updatePlayerSettings({ voiceCues: !settings.player.voiceCues })
   }
 
-  const toggleJump = (id: string) =>
-    setDoneMap((m) => {
-      const next = new Map(m)
-      next.set(id, !(m.get(id) === true))
-      return next
-    })
+  const toggleJump = (id: string) => setDoneMap((m) => new Map(m).set(id, !isDone(id)))
 
   const markYes = () => setCompletionStatus(key, programDayId, 'yes')
 
   // ── Summary (sequence-finished) ───────────────────────────────────────────
   if (finished) {
-    const doneCount = loggedIds.filter((id) => doneMap.get(id) === true).length
+    const doneCount = loggedIds.filter(isDone).length
     const autoMarked = settings.player.autoMarkDone
     const alreadyYes = session?.completion === 'yes'
     return (
@@ -422,7 +407,7 @@ export function PlayPage() {
                 <label className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
-                    checked={doneMap.get(id) === true}
+                    checked={isDone(id)}
                     onChange={() => toggleJump(id)}
                     className="h-4 w-4 rounded border-zinc-300 text-red-600 focus:ring-red-500"
                   />
@@ -693,9 +678,8 @@ export function PlayPage() {
 
         {following ? (
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-            This screen follows the workout audio ·{' '}
-            {loggedIds.filter((id) => doneMap.get(id) === true).length} of {loggedIds.length} moves
-            done.
+            This screen follows the workout audio · {loggedIds.filter(isDone).length} of{' '}
+            {loggedIds.length} moves done.
           </p>
         ) : null}
 

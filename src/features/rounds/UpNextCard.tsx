@@ -3,14 +3,15 @@ import { CalendarPlus } from 'lucide-react'
 import { Card } from '@/components/Page'
 import { formatLong, programLabel } from '@/lib/shared'
 import { setNextProgram } from '@/state/actions'
-import { useSettings } from '@/state/selectors'
+import { useReadyPlan, useSettings } from '@/state/selectors'
 
 const secondaryButton =
   'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800'
 
 /** E50: the program planned after the running one. */
 export function UpNextCard() {
-  const { nextProgram, startDate } = useSettings()
+  const { nextProgram } = useSettings()
+  const ready = useReadyPlan() !== null
   return (
     <Card>
       <h2 className="flex items-center gap-2 text-base font-semibold">
@@ -35,7 +36,7 @@ export function UpNextCard() {
             </span>
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {startDate === null ? (
+            {ready ? (
               <Link
                 to="/start"
                 className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"

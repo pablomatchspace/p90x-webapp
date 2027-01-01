@@ -45,6 +45,39 @@ test('plan the next program, finish this one, and start from the plan', async ({
   await expect(page.getByText('Nothing planned yet.')).toBeVisible()
 })
 
+test('a plan waits while the round before it only lost its start date', async ({ page }) => {
+  await start(page, /^MAX BUILT/, '2026-01-05')
+  await page.goto('#/workouts/mb-chest-1?day=d001')
+  await page.getByRole('textbox', { name: 'Bench Press round 1 reps', exact: true }).fill('8')
+  await page.goto('#/next')
+  await page.getByRole('radio', { name: /^LIIFT4/ }).click()
+  await page.getByRole('button', { name: 'Save plan' }).click()
+
+  await page.goto('#/more/settings')
+  await page.getByLabel('Start date').fill('')
+  await page.getByRole('button', { name: 'Clear start date' }).click()
+  await page.goto('#/today')
+  await expect(page.getByRole('heading', { name: 'No program yet' })).toBeVisible()
+  await page.goto('#/start')
+  await expect(page.getByRole('radio', { name: /^MAX BUILT/ })).toBeChecked()
+  await page.goto('#/rounds')
+  await expect(page.getByRole('heading', { name: 'Your round has no start date' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Start LIIFT4' })).toHaveCount(0)
+
+  // set again, the round goes on with its log and the plan is still there
+  await page.getByRole('link', { name: 'Set the start date' }).click()
+  await page.getByLabel('Start date').fill('2026-01-12')
+  await page.goto('#/rounds')
+  await expect(page.getByText('LIIFT4 · starts')).toBeVisible()
+  await page.getByRole('button', { name: 'Complete round & archive…' }).click()
+  await page.getByRole('button', { name: 'Archive round', exact: true }).click()
+
+  // now it can start, and Settings leads to it instead of starting the old one again
+  await page.goto('#/more/settings')
+  await page.getByRole('link', { name: 'Start LIIFT4' }).click()
+  await expect(page.getByRole('radio', { name: /^LIIFT4/ })).toBeChecked()
+})
+
 test('a plan can be removed', async ({ page }) => {
   await start(page, /^LIIFT4/, '2026-01-05')
   await page.goto('#/next')

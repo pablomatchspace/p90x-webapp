@@ -91,10 +91,11 @@ export function RoundCompareSection({
 
   const trackName = (key: string) => comparedTrack(current.program.suite, key).name
   // a tick every four weeks: day 1, 29, 57, 85 for P90X
-  const dayTicks = Array.from(
-    { length: Math.ceil(getTemplate(current.program).length / 28) },
-    (_, i) => ({ x: i * 28 + 1, label: `D${i * 28 + 1}` }),
-  )
+  const days = Math.max(...[current, other.data].map((r) => getTemplate(r.program).length))
+  const dayTicks = Array.from({ length: Math.ceil(days / 28) }, (_, i) => ({
+    x: i * 28 + 1,
+    label: `D${i * 28 + 1}`,
+  }))
 
   const bodyKeysWithData = BODY_KEYS.filter(
     (key) =>

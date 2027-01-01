@@ -1,5 +1,11 @@
 import { formatDate, type CatalogExercise, type ISODate } from '@/lib/shared'
-import { bestSet, lastSetsBefore, moveKey, type BestSet, type MoveHistory } from '@/lib/rounds'
+import {
+  bestSet,
+  moveKey,
+  type BestSet,
+  type EarlierSessions,
+  type MoveHistory,
+} from '@/lib/rounds'
 import { formatSet } from './entryLabels'
 
 /**
@@ -8,11 +14,13 @@ import { formatSet } from './entryLabels'
  */
 export function MoveHints({
   history,
+  earlier,
   exercise,
   date,
   showLast,
 }: {
   history: MoveHistory
+  earlier: EarlierSessions | null
   exercise: CatalogExercise
   /** day being logged — only sessions before it count */
   date: ISODate
@@ -21,8 +29,7 @@ export function MoveHints({
   const record = history.get(moveKey(exercise))
   if (record === undefined) return null
   const { kind } = record
-  const earlier = lastSetsBefore(history, exercise, date)
-  const last = showLast && earlier !== null ? bestSet({ kind, sessions: [earlier] }) : null
+  const last = showLast && earlier !== null ? bestSet({ kind, sessions: [earlier.last] }) : null
   const best = bestSet({ kind, sessions: record.sessions.filter((s) => s.date < date) })
   const line = (label: string, set: BestSet) => (
     <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
