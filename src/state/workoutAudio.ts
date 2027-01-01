@@ -31,6 +31,8 @@ export const SEEK_SECONDS = 15
 const DUCKED = 0.25
 /** where the audio was, so a reload in the middle of a workout does not start over */
 const POSITION_KEY = 'workout-audio-position'
+/** left this close to the end, the workout was over: the next time starts at 0:00 */
+const OVER_SECONDS = 60
 
 let element: HTMLAudioElement | null = null
 let url: string | null = null
@@ -70,7 +72,9 @@ function player(): HTMLAudioElement {
   }
   audio.addEventListener('timeupdate', () => {
     const { workoutKey } = usePlayer.getState()
-    if (workoutKey !== null) savePosition(workoutKey, audio.ended ? 0 : audio.currentTime)
+    if (workoutKey === null) return
+    const over = audio.duration - audio.currentTime < OVER_SECONDS
+    savePosition(workoutKey, over ? 0 : audio.currentTime)
   })
   audio.addEventListener('error', () => {
     if (audio.src !== '') usePlayer.setState({ playing: false, failed: true })
@@ -100,7 +104,8 @@ function lockScreenControls(title: string): void {
 /** Start a workout's audio, where it was left in this session. */
 export async function playWorkoutAudio(workoutKey: string, title: string): Promise<void> {
   const audio = player()
-  if (usePlayer.getState().workoutKey !== workoutKey) {
+  const current = usePlayer.getState()
+  if (current.workoutKey !== workoutKey || current.failed) {
     closeAudio()
     usePlayer.setState({ ...IDLE, workoutKey, title })
     const blob = await audioBlob(workoutKey)

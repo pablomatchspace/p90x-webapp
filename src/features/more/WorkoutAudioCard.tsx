@@ -27,6 +27,7 @@ export function WorkoutAudioCard() {
   const fileRef = useRef<HTMLInputElement>(null)
   const [progress, setProgress] = useState<string | null>(null)
   const [result, setResult] = useState<Result | null>(null)
+  const [confirming, setConfirming] = useState(false)
   if (!enabled) return null
 
   async function onFiles(list: File[]) {
@@ -143,9 +144,27 @@ export function WorkoutAudioCard() {
             {others.length} {others.length === 1 ? 'file' : 'files'} of programs other than{' '}
             {programLabel(program)} · {megabytes(size(others))}
           </span>
-          <button type="button" onClick={() => void removeAudioFiles(others)} className={ghostBtn}>
-            Remove these
-          </button>
+          {confirming ? (
+            <span className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirming(false)
+                  void removeAudioFiles(others)
+                }}
+                className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+              >
+                Yes, remove {others.length} {others.length === 1 ? 'file' : 'files'}
+              </button>
+              <button type="button" onClick={() => setConfirming(false)} className={ghostBtn}>
+                Keep
+              </button>
+            </span>
+          ) : (
+            <button type="button" onClick={() => setConfirming(true)} className={ghostBtn}>
+              Remove these
+            </button>
+          )}
         </div>
       ) : null}
     </Card>

@@ -81,9 +81,10 @@ test('load files once, play a workout, and keep listening on every screen', asyn
 
 test('files stay after a reload, and the audio goes on where it was', async ({ page }) => {
   await startLiift4(page)
-  await load(page, [file('W1D1 Chest-Triceps - 50-50.wav')])
+  await load(page, [file('W1D1 Chest-Triceps - 50-50.wav', wav(120))])
   await page.goto('#/today')
   await page.getByRole('button', { name: /^Play W1D1 .* audio$/ }).click()
+  await expect(dock(page)).toContainText('/ 2:00')
   await dock(page).getByLabel('Audio position').fill('30')
   await expect(dock(page)).toContainText(/0:3\d \//)
   await page.waitForTimeout(600) // the document is saved 300 ms after the last change
@@ -124,6 +125,39 @@ test('a file the browser cannot play says so', async ({ page }) => {
   await page.goto('#/today')
   await page.getByRole('button', { name: /^Play W1D1/ }).click()
   await expect(dock(page).getByRole('alert')).toContainText('this file cannot be played')
+
+  // loading a good file repairs it, without closing the player first
+  await load(page, [file('W1D1 Chest-Triceps - 50-50.wav')])
+  await expect(page.getByText('Audio ready for 1 workout.')).toBeVisible()
+  await page.goto('#/today')
+  await page.getByRole('button', { name: /^Play W1D1/ }).click()
+  await expect(dock(page)).toContainText(/0:0[1-9] \//)
+})
+
+test('an audio left in its last minute starts over next time', async ({ page }) => {
+  await startLiift4(page)
+  await load(page, [file('W1D1 Chest-Triceps - 50-50.wav', wav(120))])
+  await page.goto('#/today')
+  await page.getByRole('button', { name: /^Play W1D1/ }).click()
+  await expect(dock(page)).toContainText('/ 2:00')
+  await dock(page).getByLabel('Audio position').fill('110')
+  await expect(dock(page)).toContainText(/1:5\d \//)
+  await dock(page).getByRole('button', { name: 'Close audio' }).click()
+  await page.getByRole('button', { name: /^Play W1D1/ }).click()
+  await expect(dock(page)).toContainText(/0:0\d \/ 2:00/)
+})
+
+test('files of other programs are removed only after a second tap', async ({ page }) => {
+  await startLiift4(page)
+  await load(page, [file('CVX.wav', wav(2)), file('W1D1 Chest-Triceps - 50-50.wav', wav(2))])
+  await expect(page.getByText(/^1 file of programs other than LIIFT4/)).toBeVisible()
+  await page.getByRole('button', { name: 'Remove these' }).click()
+  await page.getByRole('button', { name: 'Keep' }).click()
+  await expect(page.getByText(/^1 file of programs other than LIIFT4/)).toBeVisible()
+  await page.getByRole('button', { name: 'Remove these' }).click()
+  await page.getByRole('button', { name: 'Yes, remove 1 file' }).click()
+  await expect(page.getByText(/of programs other than LIIFT4/)).toHaveCount(0)
+  await expect(page.getByText(/^1 file ·/)).toBeVisible()
 })
 
 test('the guided play screen offers stored audio, also without any link', async ({ page }) => {

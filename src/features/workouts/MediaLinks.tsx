@@ -27,7 +27,7 @@ export function MediaLinks({
   const linksOn = useFeature('workoutLinks')
   const stored = useAudioLibrary((s) => s.files[workoutKey] !== undefined)
   const playerOn = useFeature('workoutAudio')
-  const loaded = usePlayer((s) => s.workoutKey === workoutKey)
+  const loaded = usePlayer((s) => s.workoutKey === workoutKey && !s.failed)
   const inApp = playerOn && stored
   const kinds = MEDIA_KINDS.filter(
     (kind) => linksOn && links?.[kind] !== undefined && !(kind === 'audio' && inApp),
