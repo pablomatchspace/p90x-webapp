@@ -36,8 +36,8 @@ def draw_icon(canvas_px: int, content_scale: float) -> Image.Image:
     offset = (canvas_px - tile) // 2
     radius = int(tile * 0.22)
     draw.rounded_rectangle([offset, offset, offset + tile, offset + tile], radius=radius, fill=BRAND)
-    font = load_font(int(tile * 0.40))
-    text = "90X"
+    font = load_font(int(tile * 0.50))
+    text = "PT"
     bbox = draw.textbbox((0, 0), text, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     draw.text(

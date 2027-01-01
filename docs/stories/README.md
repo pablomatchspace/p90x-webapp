@@ -412,3 +412,10 @@ Post-v1.0.0. Full write-up: [`docs/epics/E49-guided-player.md`](../epics/E49-gui
 - ✅ US-211 · E2E, visual baselines & release (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E50-next-program.md`](../epics/E50-next-program.md).
+
+## E51 — PowerTracker: name and icon
+
+- ✅ US-212 · Name and icon in the app (S, P0)
+- ✅ US-213 · Documentation and repository (S, P0)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E51-powertracker.md`](../epics/E51-powertracker.md).

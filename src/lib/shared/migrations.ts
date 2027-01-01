@@ -223,7 +223,7 @@ export function migrateToCurrent(raw: unknown): MigrationResult {
   }
   const version = (raw as { schemaVersion?: unknown }).schemaVersion
   if (typeof version !== 'number') {
-    return { ok: false, error: 'Missing schemaVersion — not a p90x-webapp export.' }
+    return { ok: false, error: 'Missing schemaVersion — not a PowerTracker export.' }
   }
   if (version > SCHEMA_VERSION) {
     return {

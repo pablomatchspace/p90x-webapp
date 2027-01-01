@@ -16,9 +16,10 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'P90X Tracker',
-        short_name: 'P90X',
-        description: 'P90X workout tracker — offline-first, all data stays on your device.',
+        name: 'PowerTracker',
+        short_name: 'PowerTracker',
+        description:
+          'Workout tracker for home programs — offline-first, all data stays on your device.',
         theme_color: '#dc2626',
         background_color: '#09090b',
         display: 'standalone',

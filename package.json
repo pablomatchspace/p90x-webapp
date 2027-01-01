@@ -1,7 +1,7 @@
 {
-  "name": "p90x-webapp",
+  "name": "powertracker",
   "private": true,
-  "version": "1.50.211",
+  "version": "1.51.213",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -148,7 +148,7 @@ export function HelpPage() {
         <dl className="mt-2 space-y-1 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-zinc-500 dark:text-zinc-400">App</dt>
-            <dd className="font-medium">P90X Tracker</dd>
+            <dd className="font-medium">PowerTracker</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-zinc-500 dark:text-zinc-400">Version</dt>
@@ -170,8 +170,9 @@ export function HelpPage() {
         </dl>
         <CheckForUpdates />
         <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-          Scores, schedule and body-fat calculators reproduce the P90Xcel workbook (v2.05). P90X® is
-          a Beachbody® program; this is an independent personal tracker.
+          P90X scores, its schedule and the body-fat calculators reproduce the P90Xcel workbook
+          (v2.05). P90X®, INSANITY® and the other program names belong to Beachbody / BODi;
+          PowerTracker is an independent personal tracker.
         </p>
       </Card>
     </Page>

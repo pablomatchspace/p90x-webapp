@@ -14,6 +14,7 @@ dist-ssr
 
 # Personal data — never commit (PRD decision D3)
 p90x-data*.json
+powertracker-data*.json
 *.local.json
 local/
 

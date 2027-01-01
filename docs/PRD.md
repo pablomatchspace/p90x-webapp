@@ -1,4 +1,4 @@
-# PRD — p90x-webapp
+# PRD — PowerTracker
 
 > **Sanitized copy for the public repo (PRD decision D3).** The owner's real
 > setup figures, body-log values, logged scores and real program dates have been
@@ -6,8 +6,8 @@
 > `2026-01-05`, 1.8 m / 82 kg / 22 % BF, etc.) or generalized. Nothing here is
 > real personal data. The working PRD lives outside the repo.
 
-**Product:** P90X companion web app replacing the `P90X Classic 05_2026_Codex.xlsm` workbook (P90Xcel v2.05)
-**Repo:** `p90x-webapp` — public GitHub repository
+**Product:** PowerTracker, a web app for home workout programs; its P90X scoring and schedule reproduce the `P90X Classic 05_2026_Codex.xlsm` workbook (P90Xcel v2.05)
+**Repo:** public GitHub repository `p90x-webapp`
 **Author:** Claude (Fable 5) with the owner — PRD confirmed via structured Q&A on 2026-07-06
 **Status:** delivered — this document is the **v1.0.0 scope** (E0–E8). Epics after
 v1.0.0 are specified in [`docs/epics/`](epics/); see §9.
@@ -396,6 +396,7 @@ The table below is a snapshot; the **living record** is the story index
 | [E48 — Workout audio inside the app](epics/E48-audio-player.md)                       | US-202 → US-205 | ✅ delivered |
 | [E49 — Guided player for library workouts](epics/E49-guided-player.md)                | US-206 → US-208 | ✅ delivered |
 | [E50 — What comes next](epics/E50-next-program.md)                                    | US-209 → US-211 | ✅ delivered |
+| [E51 — PowerTracker: name and icon](epics/E51-powertracker.md)                        | US-212 → US-213 | ✅ delivered |
 
 E22/E24 carve an exception out of the §3 "Nutrition" non-goal: the excluded
 workbook nutrition _sheets_ stay excluded, but the app now derives calorie and

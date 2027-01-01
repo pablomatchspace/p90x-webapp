@@ -70,7 +70,7 @@ describe('parseImport / serializeExport', () => {
 
 describe('exportFilename', () => {
   it('stamps the local date', () => {
-    expect(exportFilename(new Date(2026, 6, 6))).toBe('p90x-data-20260706.json')
+    expect(exportFilename(new Date(2026, 6, 6))).toBe('powertracker-data-20260706.json')
   })
 })
 

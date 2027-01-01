@@ -1,4 +1,4 @@
-# P90X Tracker — sync Worker
+# PowerTracker — sync Worker
 
 The optional backend for **cloud sync** (Epic E10). It is a single Cloudflare
 Worker plus one KV namespace, and it holds exactly one blob: your app data,
