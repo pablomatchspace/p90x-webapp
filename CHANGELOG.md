@@ -15,6 +15,14 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E47.U201.B00 (package 1.47.201) — 2027-01-01
+
+- **New: INSANITY: Unhinged**, the thirteenth program, on its official **50-day** or **100-day** calendar. Both are
+  choices on the start screen and share one history.
+- 28 of its 45 workouts have their moves, rounds and rep targets for logging weights and reps, in the order of
+  the video. The conditioning and recovery days are done / not done.
+- Schema **v18**: the new program. Existing data is unchanged.
+
 ## 1.E46.U198.B00 (package 1.46.198) — 2027-01-01
 
 - **New: one history across programs.** Your weigh-ins stay in one body log when you finish, restore or
