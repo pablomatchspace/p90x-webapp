@@ -217,6 +217,8 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => void> = {
   },
   // v19 → v20 (E52): three more programs and session.maxOut, which is optional. Only accepts more.
   19: () => {},
+  // v20 → v21 (E53): Performance Academy. Only accepts more.
+  20: () => {},
 }
 
 export function migrateToCurrent(raw: unknown): MigrationResult {

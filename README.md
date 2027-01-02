@@ -25,10 +25,10 @@ reproduces the scoring of a proven Excel workbook exactly.
 
 - **Start in one step** — pick the date of your first workout and a program, and
   the whole schedule builds itself. No spreadsheet, no import, no account.
-- **Sixteen programs** — P90X Classic, Lean and Generation Next, P90X3, P90X2, Body
+- **Seventeen programs** — P90X Classic, Lean and Generation Next, P90X3, P90X2, Body
   Beast, MAX BUILT, 10 Minute MAX BUILT, LIIFT4, LIIFT MORE Super Block, 25 Minute
   Speed Train, 6 Weeks of THE WORK, INSANITY, INSANITY MAX:30 (main or Ab Maximizer
-  calendar), INSANITY: Unhinged (50 or 100 days) and DIG IN, each with its own
+  calendar), INSANITY: Unhinged (50 or 100 days), DIG IN and Performance Academy, each with its own
   calendar, exercises, sets and rep targets.
 - **One history** — weigh-ins, last weights and personal records follow you from one
   program to the next. Plan the next program while one is running.

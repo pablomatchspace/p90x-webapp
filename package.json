@@ -1,7 +1,7 @@
 {
   "name": "powertracker",
   "private": true,
-  "version": "1.52.218",
+  "version": "1.53.220",
   "type": "module",
   "scripts": {
     "dev": "vite",

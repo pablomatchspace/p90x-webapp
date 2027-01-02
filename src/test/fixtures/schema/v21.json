@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 21,
+  "settings": {
+    "program": {
+      "suite": "performance-academy",
+      "variant": "standard"
+    },
+    "startDate": "2026-01-05",
+    "nextProgram": null,
+    "units": "metric",
+    "gender": "male",
+    "age": null,
+    "height": null,
+    "startWeight": null,
+    "startBodyFat": null,
+    "limits": {
+      "weight": null,
+      "bodyFat": null,
+      "bmi": null
+    },
+    "targets": {
+      "leanMassIncrease": null,
+      "bodyFat": null,
+      "ffmi": null
+    },
+    "scoring": {
+      "penaltyDivisor": 2,
+      "penaltyOn": true,
+      "chairFactor": 2,
+      "rwDivisor": 10
+    },
+    "timer": {
+      "workSeconds": 60,
+      "restSeconds": 60
+    },
+    "player": {
+      "autoMarkDone": false,
+      "voiceCues": true,
+      "voiceHandsFree": false
+    },
+    "yoga": "classic",
+    "training": "intermediate",
+    "nutrition": {
+      "phaseOverride": null,
+      "calorieOverride": null,
+      "dietStyle": "balanced"
+    },
+    "workoutLinks": {},
+    "disabledFeatures": []
+  },
+  "scheduleOps": [],
+  "workoutLogs": {
+    "pa-strength-1": {
+      "sessions": [
+        {
+          "programDayId": "d001",
+          "completed": true,
+          "entries": {
+            "romanian-deadlift": {
+              "rounds": [
+                {
+                  "reps": 12,
+                  "assist": 20
+                },
+                {
+                  "reps": 10,
+                  "assist": 22.5
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "bodyLog": [],
+  "archivedRounds": [],
+  "quotes": {
+    "disabledIds": [],
+    "custom": []
+  },
+  "notes": ""
+}

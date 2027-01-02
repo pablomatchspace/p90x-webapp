@@ -15,6 +15,13 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E53.U220.B00 (package 1.53.220) — 2027-01-02
+
+- **New: Performance Academy** by Amoila Cesar, the seventeenth program: six workouts for strength, speed and control, each
+  once a week for four weeks. There is no official calendar, so this plan is the app's own.
+- Full Body Strength and Momentum & Control log weights and reps; Speed & Power has guided timelines.
+- Schema **v21**: the new program. Existing data is unchanged.
+
 ## 1.E52.U218.B00 (package 1.52.218) — 2027-01-02
 
 - **New: three programs by Shaun T.** **INSANITY** (nine weeks, with its Fit Test five times), **INSANITY MAX:30** (eight

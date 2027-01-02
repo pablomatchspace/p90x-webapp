@@ -77,7 +77,7 @@ test('a 63-day round completes and the next program can start', async ({ page })
 test('the picker shows each program once and keeps one selected', async ({ page }) => {
   await page.goto('#/start')
   const options = page.getByRole('radiogroup', { name: 'Program' }).getByRole('radio')
-  await expect(options).toHaveCount(18) // sixteen programs, two of them with a second calendar
+  await expect(options).toHaveCount(19) // seventeen programs, two of them with a second calendar
   const names = await page.getByRole('radiogroup', { name: 'Program' }).innerText()
   expect(names.indexOf('INSANITY MAX:30, Ab Maximizer')).toBeLessThan(
     names.indexOf('INSANITY: Unhinged'),
@@ -204,4 +204,15 @@ test('DIG IN: a week that belongs to two phases names both (E52)', async ({ page
   const week = (n: number) => page.getByRole('region', { name: `Week ${n}`, exact: true })
   await expect(week(1)).toContainText('Pressure Builds Power')
   await expect(week(2)).toContainText('Pressure Builds Power / The Controlled Burn')
+})
+
+test('Performance Academy: the weight of week 1 is the hint in week 2 (E53)', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-12T09:00:00Z') })
+  await start(page, /^Performance Academy 4 weeks/, '2026-01-05')
+  await expect(page.getByText('Day 8 of 28', { exact: true })).toBeVisible()
+  await page.goto('#/workouts/pa-strength-1?day=d001')
+  await field(page, 'Romanian Deadlift round 1 weight').fill('24')
+  await page.goto('#/today')
+  await page.getByRole('link', { name: 'Open grid' }).click()
+  await expect(field(page, 'Romanian Deadlift round 1 weight')).toHaveAttribute('placeholder', '24')
 })
