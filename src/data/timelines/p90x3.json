@@ -476,8 +476,8 @@
     ]
   },
   "x3-accelerator": {
-    "length": "32:14",
-    "end": "32:00",
+    "length": "32:24",
+    "end": "32:10",
     "sections": [
       {
         "name": "Warm-Up",
@@ -502,26 +502,26 @@
       {
         "name": "Part 2",
         "moves": [
-          "14:56-15:25 Joel Jump — Right | Leap forward and back over the towels, freeze on call",
-          "15:31-16:05 Joel Jump — Left | Leap forward and back over the towels, freeze on call",
-          "16:29-17:31 Plank Circle | Walk a circle in plank, change direction on call",
-          "17:57-18:58 Roadrunner | Stay low, running arms, sprint on call",
-          "19:28-20:35 Double Trouble Climber | Plank: opposite elbow; forearms: same-side arm",
-          "21:12-22:12 Diamond Hop | Hop around one towel, change direction on call",
-          "22:46-23:57 Swimmer's Plank | Arm circle with opposite leg lift, forward and back",
-          "24:28-25:33 Speed Skater | Single leaps, double leaps on call",
-          "25:59-27:01 Plank/Sphinx Combo | Plank, sphinx and leg lifts on call",
-          "27:18-28:18 3 Squat Hop | Three shuffles or three squat hops to each side",
-          "29:13-30:22 Donkey Kick | Kick up or back, land, shoot one leg through"
+          "14:56-15:35 Joel Jump — Right | Leap forward and back over the towels, freeze on call",
+          "15:41-16:15 Joel Jump — Left | Leap forward and back over the towels, freeze on call",
+          "16:39-17:41 Plank Circle | Walk a circle in plank, change direction on call",
+          "18:07-19:08 Roadrunner | Stay low, running arms, sprint on call",
+          "19:38-20:45 Double Trouble Climber | Plank: opposite elbow; forearms: same-side arm",
+          "21:22-22:22 Diamond Hop | Hop around one towel, change direction on call",
+          "22:56-24:07 Swimmer's Plank | Arm circle with opposite leg lift, forward and back",
+          "24:38-25:43 Speed Skater | Single leaps, double leaps on call",
+          "26:09-27:11 Plank/Sphinx Combo | Plank, sphinx and leg lifts on call",
+          "27:28-28:28 3 Squat Hop | Three shuffles or three squat hops to each side",
+          "29:23-30:32 Donkey Kick | Kick up or back, land, shoot one leg through"
         ]
       },
       {
         "name": "Cool-Down",
         "moves": [
-          "30:41 Easy Bounce | Shake out arms and legs, swing loose arms",
-          "31:18 Forward Hang | Breathe in and reach up, then fold and hang loose",
-          "31:31 Downward Dog | Press one heel down, then the other",
-          "31:47 Cat-Cow | Breathe in to arch, out to round; then jump up to stand"
+          "30:51 Easy Bounce | Shake out arms and legs, swing loose arms",
+          "31:28 Forward Hang | Breathe in and reach up, then fold and hang loose",
+          "31:41 Downward Dog | Press one heel down, then the other",
+          "31:57 Cat-Cow | Breathe in to arch, out to round; then jump up to stand"
         ]
       }
     ]

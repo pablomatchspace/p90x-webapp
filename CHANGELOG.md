@@ -15,6 +15,11 @@ didn't bump the package version — they're numbered B01/B02 here for a
 continuous record; #33's package column is left at the un-suffixed version
 that was actually shipped.
 
+## 1.E53.U220.B01 (package 1.53.220-b1) — 2027-01-02
+
+- P90X3 Accelerator: from 15:10 on, the guided timeline is 10 seconds later, as in the complete video that is available
+  now. If its audio file is on your device, load it again.
+
 ## 1.E53.U220.B00 (package 1.53.220) — 2027-01-02
 
 - **New: Performance Academy** by Amoila Cesar, the seventeenth program: six workouts for strength, speed and control, each
