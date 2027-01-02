@@ -20,6 +20,7 @@ import type { PlaySegment, PlayTimeline } from '@/lib/workouts'
 import {
   setCompletionStatus,
   setExerciseDone,
+  setMaxOutTime,
   setSessionNotes,
   updatePlayerSettings,
 } from '@/state/actions'
@@ -38,6 +39,7 @@ import {
   usePlayer,
 } from '@/state/workoutAudio'
 import { GearList } from './GearList'
+import { MaxOutField } from './MaxOutField'
 import { MediaLinks } from './MediaLinks'
 import {
   beep,
@@ -149,6 +151,9 @@ function PlayScreen({
   /** what ran to its end; the summary shows from then on */
   const [finished, setFinished] = useState<'timer' | 'audio' | null>(null)
   const [doneMap, setDoneMap] = useState<Map<string, boolean>>(() => new Map())
+
+  /** E52: the Max Out time taken in this run, with the one it replaced */
+  const [maxedOut, setMaxedOut] = useState<{ before: number | null } | null>(null)
 
   const player = usePlayer()
   const run = useAudioRun(key)
@@ -352,6 +357,7 @@ function PlayScreen({
   const onPlay = () => {
     unlockAudio() // from the tap: the cues fire from timers, which can't unlock audio
     setFinished(null)
+    setMaxedOut(null)
     setDoneMap(new Map())
     const now = Date.now()
     setNowTick(now)
@@ -363,6 +369,7 @@ function PlayScreen({
   const onPlayWithAudio = () => {
     const leftAfterTheEnd = run !== undefined && segmentAt({ segments }, run.time) === null
     setFinished(null)
+    setMaxedOut(null)
     setDoneMap(new Map())
     void playWorkoutAudio(key, def.name, programDayId)
     // not after the file is read: that would undo a jump made meanwhile
@@ -478,6 +485,14 @@ function PlayScreen({
             </button>
           )}
 
+          {def.maxOut ? (
+            <MaxOutField
+              workoutKey={key}
+              programDayId={programDayId}
+              date={day.date}
+              session={session}
+            />
+          ) : null}
           <input
             type="text"
             aria-label={`Notes for ${formatLong(day.date)}`}
@@ -519,6 +534,13 @@ function PlayScreen({
       ? (current?.seconds ?? 0)
       : Math.ceil(remainingMs(playback, nowTick) / 1000)
   const nextSeg = isRest ? segments[playback!.stepIndex + 1] : null
+  /** what the clock in the video shows, by the audio or else by the move and what is left of it */
+  const videoClock = Math.floor(
+    (following
+      ? player.time
+      : (current?.at ?? 0) + Math.max(0, (current?.seconds ?? 0) - countdownSec)) -
+      (timeline.clockStart ?? 0),
+  )
 
   return (
     <Page
@@ -712,6 +734,33 @@ function PlayScreen({
             </>
           )}
         </div>
+
+        {/* E52: one tap at the first break; the log and the summary can correct it */}
+        {def.maxOut && (following || playback !== null) ? (
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            {/* one button for both, so it keeps the focus */}
+            <button
+              type="button"
+              disabled={maxedOut === null && videoClock < 1}
+              onClick={() => {
+                setMaxOutTime(key, programDayId, maxedOut === null ? videoClock : maxedOut.before)
+                setMaxedOut(maxedOut === null ? { before: session?.maxOut ?? null } : null)
+              }}
+              className={
+                maxedOut === null
+                  ? 'rounded-lg bg-amber-600 px-5 py-2 text-sm font-medium text-white hover:bg-amber-700 disabled:opacity-40'
+                  : ghostBtn
+              }
+            >
+              {maxedOut === null ? 'I maxed out' : 'Undo'}
+            </button>
+            <span role="status" className="text-sm font-medium tabular-nums">
+              {session?.maxOut === undefined
+                ? null
+                : `${maxedOut === null ? 'Saved so far:' : 'Maxed out at'} ${mmss(session.maxOut)}`}
+            </span>
+          </div>
+        ) : null}
 
         {/* E27: launch/relaunch the session video/audio deeplink — kept visible
             during playback too, so the athlete can reopen media mid-session. */}

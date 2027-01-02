@@ -83,14 +83,38 @@ export function moveKey(move: Move): string {
 const byDate = (a: MoveSession, b: MoveSession) => compareISO(a.date, b.date)
 const filled = (set: LoggedSet) => set.reps !== null || set.assist !== null
 
+/** The date of every program day, rescheduling included. */
+function slotDates(run: Runs): Map<string, ISODate> {
+  const dates = new Map<string, ISODate>()
+  for (const day of materialize(run.program, run.startDate, run.scheduleOps).days) {
+    if (day.kind === 'program') dates.set(day.programDayId, day.date)
+  }
+  return dates
+}
+
+/** E52: every Max Out time of a workout over the given programs, oldest first. */
+export function maxOutTimes(
+  runs: readonly Runs[],
+  workoutKey: string,
+): { date: ISODate; seconds: number }[] {
+  return runs
+    .flatMap((run) => {
+      const sessions = run.workoutLogs[workoutKey]?.sessions ?? []
+      if (!sessions.some((s) => s.maxOut !== undefined)) return []
+      const dates = slotDates(run)
+      return sessions.flatMap(({ programDayId, maxOut }) => {
+        const date = dates.get(programDayId)
+        return date === undefined || maxOut === undefined ? [] : [{ date, seconds: maxOut }]
+      })
+    })
+    .sort((a, b) => compareISO(a.date, b.date))
+}
+
 /** Every logged session of every move, over the given programs (live and archived). */
 export function moveHistory(runs: readonly Runs[]): MoveHistory {
   const history: MoveHistory = new Map()
   for (const run of runs) {
-    const dates = new Map<string, ISODate>()
-    for (const day of materialize(run.program, run.startDate, run.scheduleOps).days) {
-      if (day.kind === 'program') dates.set(day.programDayId, day.date)
-    }
+    const dates = slotDates(run)
     for (const [workoutKey, log] of Object.entries(run.workoutLogs)) {
       if (!hasWorkout(workoutKey)) continue
       const exercises = new Map(getWorkout(workoutKey).exercises?.map((e) => [e.id, e]))

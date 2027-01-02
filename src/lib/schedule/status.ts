@@ -39,7 +39,7 @@ export function workoutState(workoutKey: string, session: Session | undefined): 
   if (def.style === 'completion' || def.style === 'rest' || def.style === 'bonus') {
     if (session?.completion === 'yes') return 'done'
     if (session?.completion === 'no') return 'no'
-    return 'pending'
+    return session?.maxOut === undefined ? 'pending' : 'partial' // started, like one logged set
   }
   // strength / arx
   if (session?.completed !== undefined) return session.completed ? 'done' : 'pending'

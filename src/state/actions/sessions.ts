@@ -21,6 +21,22 @@ export function setCompletionStatus(
   })
 }
 
+/** E52: the Max Out time in seconds; null or zero takes it away. */
+export function setMaxOutTime(
+  workoutKey: string,
+  programDayId: string,
+  seconds: number | null,
+): void {
+  useStore.getState().mutate((draft) => {
+    const session = upsertSession(draft.workoutLogs, workoutKey, programDayId)
+    const whole = Math.round(seconds ?? 0)
+    if (whole > 0) session.maxOut = whole
+    else delete session.maxOut
+    session.loggedAt = clock.nowISO()
+    cleanupSession(draft.workoutLogs, workoutKey, programDayId)
+  })
+}
+
 /** Set one raw round value (US-041/042) — see writeRoundValue for the rules. */
 export function setRoundValue(
   workoutKey: string,

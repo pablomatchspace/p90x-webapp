@@ -77,7 +77,12 @@ test('a 63-day round completes and the next program can start', async ({ page })
 test('the picker shows each program once and keeps one selected', async ({ page }) => {
   await page.goto('#/start')
   const options = page.getByRole('radiogroup', { name: 'Program' }).getByRole('radio')
-  await expect(options).toHaveCount(14) // thirteen programs, INSANITY: Unhinged with two calendars
+  await expect(options).toHaveCount(18) // sixteen programs, two of them with a second calendar
+  const names = await page.getByRole('radiogroup', { name: 'Program' }).innerText()
+  expect(names.indexOf('INSANITY MAX:30, Ab Maximizer')).toBeLessThan(
+    names.indexOf('INSANITY: Unhinged'),
+  )
+  expect(names).toContain('The same days plus 10 to 15 minutes of abs')
   await page.getByRole('radio', { name: /P90X3/ }).click()
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
   await expect(page.getByRole('radio', { name: /P90X3/ })).toBeChecked()
@@ -106,4 +111,80 @@ test('INSANITY: Unhinged runs on its 50-day or its 100-day calendar (E47)', asyn
   await expect(page.getByRole('heading', { name: 'Upper Body Power 1' })).toBeVisible()
   await page.goto('#/rounds')
   await expect(page.getByText(/INSANITY: Unhinged, 100 days · started/)).toBeVisible()
+})
+
+test('INSANITY: the Fit Test logs reps and the next one shows them (E52)', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-19T09:00:00Z') })
+  await start(page, /^INSANITY 9 weeks/, '2026-01-05')
+  await expect(page.getByText('Day 15 of 63', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Fit Test' })).toBeVisible()
+  await page.goto('#/workouts/ins-fit-test?day=d001')
+  await field(page, 'Power Jack reps').fill('55')
+  await page.goto('#/today')
+  await page.getByRole('link', { name: 'Open grid' }).click()
+  await expect(field(page, 'Power Jack reps')).toHaveAttribute('placeholder', '55')
+
+  // eighteen optional workouts would fill the screen: folded, one tap away
+  await page.goto('#/today')
+  const extra = page.getByRole('button', { name: '+ Insane Abs' })
+  await expect(extra).toBeHidden()
+  await page.getByText('Add an optional workout').click()
+  await extra.click()
+  await expect(page.getByRole('heading', { name: 'Insane Abs' })).toBeVisible()
+})
+
+test('MAX:30 Ab Maximizer: the Max Out time shows the last and the best one (E52)', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-01-19T09:00:00Z') })
+  await start(page, /^INSANITY MAX:30, Ab Maximizer 8 weeks/, '2026-01-05')
+  await expect(page.getByText('Day 15 of 56', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Max Out Abs' })).toBeVisible()
+
+  const time = page.getByRole('group', { name: 'Max Out time' }).first()
+  for (const [date, min, sec] of [
+    ['2026-01-05', '14', '5'],
+    ['2026-01-12', '12', '30'],
+  ]) {
+    await page.goto(`#/day/${date}`)
+    await expect(
+      page.getByText(date === '2026-01-05' ? 'Day 1 of 56' : 'Day 8 of 56'),
+    ).toBeVisible()
+    await time.getByLabel('Max Out minutes').pressSequentially(min)
+    await time.getByLabel('Max Out seconds').click()
+    await page.keyboard.type(sec)
+    await time.getByLabel('Max Out seconds').blur()
+  }
+  await page.goto('#/day/2026-01-05')
+  await expect(time.getByLabel('Max Out seconds')).toHaveValue('05')
+  await expect(time.getByText(/Last/)).toHaveCount(0)
+  await page.goto('#/today')
+  await expect(time.getByText('Last 12:30 · best 14:05')).toBeVisible()
+
+  // an emptied time is gone, not zero
+  await page.goto('#/day/2026-01-12')
+  await time.getByLabel('Max Out minutes').fill('')
+  await time.getByLabel('Max Out seconds').fill('')
+  await page.goto('#/today')
+  await expect(time.getByText('Last 14:05 · best 14:05')).toBeVisible()
+})
+
+test('MAX:30 main calendar offers Pulse on its rest days (E52)', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-10T09:00:00Z') })
+  await start(page, /^INSANITY MAX:30 8 weeks/, '2026-01-05')
+  await expect(page.getByRole('heading', { name: 'Rest day' })).toBeVisible()
+  await page.getByRole('button', { name: '+ Pulse' }).click()
+  await expect(page.getByRole('heading', { name: 'Pulse' })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Max Out time' })).toBeVisible()
+})
+
+test('DIG IN: a week that belongs to two phases names both (E52)', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-15T09:00:00Z') })
+  await start(page, /^DIG IN 5 weeks/, '2026-01-05')
+  await expect(page.getByText('Day 11 of 30', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Chest 2' })).toBeVisible()
+  await page.goto('#/schedule')
+  const week = (n: number) => page.getByRole('region', { name: `Week ${n}`, exact: true })
+  await expect(week(1)).toContainText('Pressure Builds Power')
+  await expect(week(2)).toContainText('Pressure Builds Power / The Controlled Burn')
 })

@@ -45,6 +45,30 @@ describe('expandBlocks (E43)', () => {
     expect(focusOrder.map(([id]) => id)).toEqual(['row', 'row', 'curl', 'curl'])
   })
 
+  it('puts the sets of a "last" move into the last rounds (E52)', () => {
+    const { exercises, focusOrder } = expandBlocks([
+      {
+        name: 'Circuit',
+        rounds: 3,
+        reps: [15, 12, 8],
+        moves: ['Row|2', 'Deadlift|1|last', 'Curl'],
+      },
+    ])
+    expect(exercises.map((e) => [e.id, e.rounds, e.targets])).toEqual([
+      ['row', 2, [15, 12]],
+      ['deadlift', 1, [8]],
+      ['curl', 3, [15, 12, 8]],
+    ])
+    expect(focusOrder.map(([id, r]) => `${id}${r}`)).toEqual([
+      'row0',
+      'curl0',
+      'row1',
+      'curl1',
+      'deadlift0',
+      'curl2',
+    ])
+  })
+
   it('lets one move of a superset have fewer sets', () => {
     const { exercises, focusOrder } = expandBlocks([
       { name: 'Super Set', rounds: 3, reps: [15, 12, 8], moves: ['Fly|2', 'Press'] },
@@ -90,14 +114,18 @@ describe.each(LIBRARY_SUITES)('%s data (E43)', (suite) => {
   })
 
   it('schedules exactly its required workouts, in full weeks', () => {
-    const scheduled = new Set(getTemplate(ref(suite)).flatMap((d) => d.workouts))
+    const calendars = [program.template, ...(program.long ? [program.long.template] : [])]
+    const scheduled = new Set(calendars.flat().flatMap((d) => d.workouts))
     for (const key of scheduled) expect(hasWorkoutIn(suite, key), key).toBe(true)
     for (const w of file.workouts) {
       expect(scheduled.has(w.key), `${w.key} (${w.style})`).toBe(w.style !== 'bonus')
     }
     file.weeks.forEach((week, i) => {
       if (i < file.weeks.length - 1) expect(week.days, `week ${i + 1}`).toHaveLength(7)
-      expect(week.phase !== undefined, `week ${i + 1}`).toBe(program.phases.length > 0)
+      // a recovery week can stand between two phases
+      if (week.recovery !== true || week.phase !== undefined) {
+        expect(week.phase !== undefined, `week ${i + 1}`).toBe(program.phases.length > 0)
+      }
     })
     for (const key of program.restOptions) expect(scheduled.has(key), key).toBe(true)
     expect(program.template.map((d) => d.day)).toEqual(program.template.map((_, i) => i + 1))
@@ -154,7 +182,10 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
     ['liift-more', 28],
     ['speed-train', 56],
     ['the-work', 42],
+    ['insanity', 63],
+    ['insanity-max-30', 56],
     ['insanity-unhinged', 50],
+    ['dig-in', 30],
   ] as const)('%s runs %i days', (suite, days) => {
     expect(getTemplate(ref(suite))).toHaveLength(days)
   })
@@ -315,6 +346,162 @@ describe('INSANITY: Unhinged has two official calendars (E47)', () => {
       settings: { ...state.settings, program: { suite: 'liift4', variant: 'long' } },
     }
     expect(appStateSchema.safeParse(wrong).success).toBe(false)
+  })
+})
+
+describe('INSANITY, INSANITY MAX:30 and DIG IN (E52, golden master vs the official calendars)', () => {
+  const weeksOf = (program: ProgramRef) => {
+    const weeks: string[][] = []
+    for (const d of getTemplate(program)) {
+      const names = d.workouts.map((k) => getWorkout(k).name).join(' + ')
+      ;(weeks[d.week - 1] ??= []).push(names)
+    }
+    return weeks
+  }
+
+  it('INSANITY: two months around a Recovery Week, five Fit Tests', () => {
+    const program = ref('insanity')
+    const weeks = weeksOf(program)
+    expect(weeks[0]).toEqual([
+      'Fit Test',
+      'Plyometric Cardio Circuit',
+      'Cardio Power & Resistance',
+      'Cardio Recovery',
+      'Pure Cardio',
+      'Plyometric Cardio Circuit',
+      'Rest',
+    ])
+    expect(weeks[3]).toEqual([
+      'Pure Cardio + Cardio Abs',
+      'Cardio Power & Resistance',
+      'Plyometric Cardio Circuit',
+      'Cardio Recovery',
+      'Pure Cardio + Cardio Abs',
+      'Plyometric Cardio Circuit',
+      'Rest',
+    ])
+    expect(weeks[4]).toEqual([...Array<string>(6).fill('Core Cardio & Balance'), 'Rest'])
+    expect(weeks[8]).toEqual([
+      'Max Interval Plyo',
+      'Max Cardio Conditioning + Cardio Abs',
+      'Max Interval Circuit',
+      'Core Cardio & Balance',
+      'Max Interval Plyo',
+      'Max Cardio Conditioning + Cardio Abs',
+      'Fit Test',
+    ])
+    const template = getTemplate(program)
+    const fitTests = template.filter((d) => d.workouts.includes('ins-fit-test')).map((d) => d.day)
+    expect(fitTests).toEqual([1, 15, 36, 50, 63])
+    expect([...new Set(template.filter((d) => d.recovery).map((d) => d.week))]).toEqual([5])
+    const phaseOf = (week: number) => template.find((d) => d.week === week)?.phase
+    expect([4, 5, 6].map(phaseOf)).toEqual([1, null, 2]) // the Recovery Week stands between
+    expect(phaseLabel(program, 2)).toBe('Month 2')
+  })
+
+  it('the INSANITY Fit Test logs its eight moves, one round of reps each', () => {
+    const moves = getWorkout('ins-fit-test').exercises ?? []
+    expect(moves.map((e) => e.name)).toEqual([
+      'Switch Kick',
+      'Power Jack',
+      'Power Knee',
+      'Power Jump',
+      'Globe Jump',
+      'Suicide Jump',
+      'Push-Up Jack',
+      'Low Plank Oblique',
+    ])
+    expect(moves.every((e) => e.rounds === 1 && e.secondary === 'mod')).toBe(true)
+  })
+
+  it('MAX:30: five days a week, Pulse as the choice of the rest day', () => {
+    const weeks = weeksOf(ref('insanity-max-30'))
+    const month1 = (strength: string) => [
+      'Cardio Challenge',
+      strength,
+      'Sweat Intervals',
+      strength,
+      'Friday Fight: Round 1',
+      'Rest',
+      'Rest',
+    ]
+    const month2 = [
+      'Max Out Cardio',
+      'Max Out Power',
+      'Max Out Sweat',
+      'Max Out Strength',
+      'Friday Fight: Round 2',
+    ]
+    expect(weeks.slice(0, 4)).toEqual([
+      month1('Tabata Power'),
+      month1('Tabata Power'),
+      month1('Tabata Strength'),
+      month1('Tabata Strength'),
+    ])
+    expect(weeks.slice(4, 7)).toEqual(Array(3).fill([...month2, 'Rest', 'Rest']))
+    expect(weeks[7]).toEqual([...month2, 'Cardio Challenge', 'Rest'])
+    expect(LIBRARY['insanity-max-30'].restOptions).toEqual(['m30-pulse'])
+  })
+
+  it('MAX:30 Ab Maximizer: the same days plus abs, Pulse every Saturday', () => {
+    const program: ProgramRef = { suite: 'insanity-max-30', variant: 'long' }
+    expect(programLabel(program)).toBe('INSANITY MAX:30, Ab Maximizer')
+    const weeks = weeksOf(program)
+    // the abs of Monday, Wednesday and Saturday
+    const abs = weeks.map((w) => [w[0], w[2], w[5]].map((names) => names.split(' + ')[1] ?? null))
+    const block = [
+      [null, null, null],
+      ['Ab Attack:10', 'Ab Attack:10', 'Ab Attack:10'],
+      ['Max Out Abs', '360° Abs', 'Ab Attack:10'],
+    ]
+    expect(abs).toEqual([
+      ...block,
+      ['360° Abs', 'Max Out Abs', 'Ab Attack:10'],
+      ...block,
+      ['360° Abs', 'Max Out Abs', null],
+    ])
+    expect(weeks.map((w) => w[5].split(' + ')[0])).toEqual([
+      ...Array<string>(7).fill('Pulse'),
+      'Cardio Challenge',
+    ])
+    const main = weeksOf(ref('insanity-max-30'))
+    expect(weeks.map((w) => w.slice(0, 5).map((names) => names.split(' + ')[0]))).toEqual(
+      main.map((w) => w.slice(0, 5)),
+    )
+  })
+
+  it('every MAX:30 workout asks for a Max Out time, no other program does', () => {
+    expect(workouts.filter((w) => w.maxOut).map((w) => w.key)).toEqual(
+      LIBRARY_FILES['insanity-max-30'].workouts.map((w) => w.key),
+    )
+  })
+
+  it('DIG IN: three phases of ten days, so a phase can change inside a week', () => {
+    const program = ref('dig-in')
+    const template = getTemplate(program)
+    expect(template.map((d) => d.phase)).toEqual(
+      Array.from({ length: 30 }, (_, i) => Math.floor(i / 10) + 1),
+    )
+    const names = template.map((d) => d.workouts.map((k) => getWorkout(k).name).join(' + '))
+    const four = (n: number) => [
+      `Chest ${n}`,
+      `Arms & Legs ${n}`,
+      `Back ${n}`,
+      `Legs & Glutes ${n}`,
+    ]
+    const ten = (n: number) => [...four(n), ...four(n)]
+    expect(names).toEqual([
+      ...ten(1),
+      'The Dig',
+      'Rest',
+      ...ten(2),
+      'The Dig',
+      'Rest',
+      ...ten(3),
+      'Rest',
+      'The Dig',
+    ])
+    expect(phaseLabel(program, 3)).toBe('Built Different')
   })
 })
 

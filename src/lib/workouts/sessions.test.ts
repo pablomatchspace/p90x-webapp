@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { AppState } from '@/lib/shared'
-import { upsertSession, writeRoundValue } from './sessions'
+import { cleanupSession, upsertSession, writeRoundValue } from './sessions'
 
 /**
  * Session-log invariants (US-041/042), extracted from the application layer:
@@ -60,5 +60,25 @@ describe('writeRoundValue', () => {
     writeRoundValue(l, 'chest-back', 'd001', 'no-such-exercise', 0, 'reps', 10, T)
     writeRoundValue(l, 'chest-back', 'd001', 'standard-push-ups', 9, 'reps', 10, T)
     expect(l['chest-back']).toBeUndefined()
+  })
+})
+
+describe('cleanupSession', () => {
+  it('keeps the done list of a play run when something else is cleared (E52)', () => {
+    const l = logs()
+    upsertSession(l, 'm30-tabata-power', 'd002').exerciseDone = { 'power-jump': true, jog: false }
+    cleanupSession(l, 'm30-tabata-power', 'd002')
+    expect(l['m30-tabata-power']?.sessions).toHaveLength(1)
+    // a list without a single done move says nothing
+    upsertSession(l, 'm30-tabata-power', 'd002').exerciseDone = { 'power-jump': false }
+    cleanupSession(l, 'm30-tabata-power', 'd002')
+    expect(l['m30-tabata-power']).toBeUndefined()
+  })
+
+  it('keeps a session that holds only a Max Out time (E52)', () => {
+    const l = logs()
+    upsertSession(l, 'm30-tabata-power', 'd002').maxOut = 754
+    cleanupSession(l, 'm30-tabata-power', 'd002')
+    expect(l['m30-tabata-power']?.sessions).toHaveLength(1)
   })
 })

@@ -1,0 +1,484 @@
+{
+  "id": "dig-in",
+  "label": "DIG IN",
+  "trainer": "Shaun T",
+  "hint": "Heavy and light dumbbells with low-impact cardio, 30 days.",
+  "rolling": true,
+  "phases": ["Pressure Builds Power", "The Controlled Burn", "Built Different"],
+  "workouts": [
+    {
+      "key": "dig-chest-1",
+      "name": "Chest 1",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Chest Press", "Traveling Push-Up|reps", "Chest Fly", "Alternating V-Up|reps"]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": [
+            "Reverse Grip Press",
+            "Bear Crawl|reps",
+            "Incline Twisting Fly",
+            "Rolling Pike Kick|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dig-arms-legs-1",
+      "name": "Arms & Legs 1",
+      "group": "Arms & Legs",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Sumo Squat to Upright Row", "Z Press", "Pulse Split Squat", "Plank Punch|reps"]
+        },
+        {
+          "name": "Insanity Round 1",
+          "rounds": 1,
+          "moves": ["Dumbbell Power Knee"]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": [
+            "Rear-Foot-Elevated Romanian Deadlift|2",
+            "Romanian Deadlift|1|last",
+            "Curl to Arnold Press",
+            "Weighted Bench Dip",
+            "Dumbbell Twist Crunch"
+          ]
+        },
+        {
+          "name": "Insanity Round 2",
+          "rounds": 1,
+          "moves": ["Dumbbell Power Knee"]
+        }
+      ]
+    },
+    {
+      "key": "dig-back-1",
+      "name": "Back 1",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Meadows Row", "Prone Lat Pulldown|reps", "Bench In and Out|reps"]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [12, 12, 12],
+          "moves": ["Hip Fly", "Back Extension|reps", "Bicycle Crunch|reps|2"]
+        },
+        {
+          "name": "100 Bicycles",
+          "rounds": 1,
+          "reps": [50],
+          "moves": ["Bicycle Crunch|reps"]
+        },
+        {
+          "name": "Finisher",
+          "rounds": 1,
+          "moves": ["Toe Reach Hold|sec"]
+        }
+      ]
+    },
+    {
+      "key": "dig-legs-glutes-1",
+      "name": "Legs & Glutes 1",
+      "group": "Legs & Glutes",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": [
+            "Goblet Bench Squat",
+            "Lunge Knee Drive|reps",
+            "Alternating Squat Pull",
+            "Dolphin Kick|reps"
+          ]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [10, 10, 10],
+          "moves": [
+            "Walking Frog Squat",
+            "Bodyweight Step-Up|reps",
+            "Elevated Glute Bridge",
+            "Dumbbell Crunch"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dig-chest-2",
+      "name": "Chest 2",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["Squeeze Press", "Bench Wide Push-Up|reps", "Bench V-Up|reps"]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["Incline Fly", "Alternating Cross Body Raise", "Seated Knee Tap|reps"]
+        }
+      ]
+    },
+    {
+      "key": "dig-arms-legs-2",
+      "name": "Arms & Legs 2",
+      "group": "Arms & Legs",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["Thruster", "Standing Dumbbell Shrug", "Bench Bicycle|reps"]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["Bench Squat to Curl", "Bench Tricep Push-Up|reps", "Hollow Hold Pullover"]
+        }
+      ]
+    },
+    {
+      "key": "dig-back-2",
+      "name": "Back 2",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["1,1,2 Bent-Over Row", "Pullover", "Scissor Kick|reps"]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["Single-Arm Reverse Fly", "Underhand Row", "Bicycle Press-Down|reps"]
+        },
+        {
+          "name": "Finisher",
+          "rounds": 1,
+          "moves": ["High Plank|sec"]
+        }
+      ]
+    },
+    {
+      "key": "dig-legs-glutes-2",
+      "name": "Legs & Glutes 2",
+      "group": "Legs & Glutes",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Circuit 1",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["3-Pulse Squat", "Step-Up", "W Crunch|reps"]
+        },
+        {
+          "name": "Circuit 2",
+          "rounds": 3,
+          "reps": [15, 15, 15],
+          "moves": ["Deadlift", "Dumbbell Pull-Through", "Weighted Russian Twist"]
+        }
+      ]
+    },
+    {
+      "key": "dig-chest-3",
+      "name": "Chest 3",
+      "group": "Chest",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Drop Sets",
+          "rounds": 3,
+          "reps": [8, 10, 12],
+          "straight": true,
+          "moves": [
+            "Rotating Chest Press",
+            "Decline Push-Up|reps",
+            "Incline Squeeze Press",
+            "Twisting Fly",
+            "Traveling Push-Up|reps",
+            "Standing Chest Fly"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dig-arms-legs-3",
+      "name": "Arms & Legs 3",
+      "group": "Arms & Legs",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Drop Sets",
+          "rounds": 3,
+          "reps": [8, 10, 12],
+          "straight": true,
+          "moves": [
+            "Step-Up",
+            "Lateral-to-Front Raise",
+            "Hammer Curl to Wide Curl",
+            "Narrow-to-Wide Squat",
+            "Diamond Push-Up|reps"
+          ]
+        },
+        {
+          "name": "Finisher",
+          "rounds": 1,
+          "moves": ["Weighted Bench Dip"]
+        }
+      ]
+    },
+    {
+      "key": "dig-back-3",
+      "name": "Back 3",
+      "group": "Back",
+      "style": "strength",
+      "minutes": 33,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Drop Sets",
+          "rounds": 3,
+          "reps": [8, 10, 12],
+          "straight": true,
+          "moves": ["J Row", "Pullover", "Single-Arm Row", "Chest Supported Fly"]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "straight": true,
+          "moves": ["Alternating Bent-Over Row", "Romanian Deadlift", "Wide Row"]
+        }
+      ]
+    },
+    {
+      "key": "dig-legs-glutes-3",
+      "name": "Legs & Glutes 3",
+      "group": "Legs & Glutes",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Drop Sets",
+          "rounds": 3,
+          "reps": [8, 10, 12],
+          "straight": true,
+          "moves": [
+            "Sumo Squat",
+            "Bulgarian Split Squat",
+            "Dumbbell Hanging Squat",
+            "Pulse Split Squat"
+          ]
+        },
+        {
+          "name": "Burnout",
+          "rounds": 1,
+          "reps": [50],
+          "moves": ["Pulse Squat"]
+        },
+        {
+          "name": "Step-Ups",
+          "rounds": 1,
+          "reps": [10],
+          "moves": ["Bodyweight Step-Up|reps"]
+        },
+        {
+          "name": "Finisher",
+          "rounds": 1,
+          "moves": ["Weighted Scissor Kick"]
+        }
+      ]
+    },
+    {
+      "key": "dig-the-dig",
+      "name": "The Dig",
+      "group": "The Dig",
+      "style": "strength",
+      "minutes": 35,
+      "effort": "hiit",
+      "gear": ["bench", "dumbbells", "mat"],
+      "blocks": [
+        {
+          "name": "Chest Superset",
+          "rounds": 1,
+          "reps": [20],
+          "moves": ["Rotating Chest Press", "Push-Up|reps"]
+        },
+        {
+          "name": "Biceps Superset",
+          "rounds": 1,
+          "reps": [20],
+          "moves": ["M Curl", "Reciprocating Hammer Curl"]
+        },
+        {
+          "name": "Shoulder Superset",
+          "rounds": 1,
+          "reps": [20],
+          "moves": ["Upright Row", "Rear Delt Fly"]
+        },
+        {
+          "name": "Back Superset",
+          "rounds": 1,
+          "reps": [20],
+          "moves": ["Bent-Over Row", "Pullover"]
+        },
+        {
+          "name": "Triceps",
+          "rounds": 1,
+          "reps": [20],
+          "moves": ["Overhead Tricep Extension"]
+        },
+        {
+          "name": "Single-Leg Dips",
+          "rounds": 1,
+          "reps": [10],
+          "moves": ["Single-Leg Bench Dip|reps"]
+        },
+        {
+          "name": "Legs Finisher",
+          "rounds": 1,
+          "reps": [20],
+          "moves": ["Goblet Bench Squat", "Pulse Squat"]
+        }
+      ]
+    },
+    {
+      "key": "dig-abs",
+      "name": "5 Min Abs",
+      "group": "Bonus",
+      "style": "bonus",
+      "minutes": 6,
+      "effort": "strength",
+      "gear": ["bench", "dumbbells", "mat"]
+    },
+    {
+      "key": "dig-arms",
+      "name": "5 Min Arms",
+      "group": "Bonus",
+      "style": "bonus",
+      "minutes": 6,
+      "effort": "strength",
+      "gear": ["bench", "dumbbells"]
+    }
+  ],
+  "weeks": [
+    {
+      "phase": 1,
+      "days": [
+        "dig-chest-1",
+        "dig-arms-legs-1",
+        "dig-back-1",
+        "dig-legs-glutes-1",
+        "dig-chest-1",
+        "dig-arms-legs-1",
+        "dig-back-1"
+      ]
+    },
+    {
+      "phase": [1, 1, 1, 2, 2, 2, 2],
+      "days": [
+        "dig-legs-glutes-1",
+        "dig-the-dig",
+        "rest",
+        "dig-chest-2",
+        "dig-arms-legs-2",
+        "dig-back-2",
+        "dig-legs-glutes-2"
+      ]
+    },
+    {
+      "phase": [2, 2, 2, 2, 2, 2, 3],
+      "days": [
+        "dig-chest-2",
+        "dig-arms-legs-2",
+        "dig-back-2",
+        "dig-legs-glutes-2",
+        "dig-the-dig",
+        "rest",
+        "dig-chest-3"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": [
+        "dig-arms-legs-3",
+        "dig-back-3",
+        "dig-legs-glutes-3",
+        "dig-chest-3",
+        "dig-arms-legs-3",
+        "dig-back-3",
+        "dig-legs-glutes-3"
+      ]
+    },
+    {
+      "phase": 3,
+      "days": ["rest", "dig-the-dig"]
+    }
+  ]
+}

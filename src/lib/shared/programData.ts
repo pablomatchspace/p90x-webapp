@@ -62,6 +62,8 @@ export interface WorkoutDef {
   effort?: Effort
   /** absent = the program's sources name no gear */
   gear?: string[]
+  /** E52: a session of this workout can hold the time of the first break (`session.maxOut`) */
+  maxOut?: true
   /** E43: set on a progress track that spans several workouts (see progressTracksFor) */
   members?: string[]
 }

@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { Card, Page } from '@/components/Page'
-import { getWorkout, hasWorkoutIn, todayISO } from '@/lib/shared'
+import { getWorkout, hasWorkoutIn, isLibrarySuite, LIBRARY, todayISO } from '@/lib/shared'
 import { workoutOccurrences } from '@/lib/schedule'
 import { useSchedule, useSettings } from '@/state/selectors'
 import { CompletionLog } from './CompletionLog'
@@ -24,6 +24,9 @@ export function WorkoutDetailPage() {
   const suite = useSettings().program.suite
   if (!hasWorkoutIn(suite, key)) return <Navigate to="/workouts" replace />
   const def = getWorkout(key)
+  // MAX:30's abs are on its Ab Maximizer calendar only (E52)
+  const otherCalendar =
+    isLibrarySuite(suite) && def.style === 'completion' && !LIBRARY[suite].restOptions.includes(key)
   const occurrences = schedule === null ? [] : workoutOccurrences(schedule, key)
   const today = todayISO()
 
@@ -67,6 +70,8 @@ export function WorkoutDetailPage() {
                 </Link>
                 .
               </>
+            ) : otherCalendar ? (
+              "This workout is on the program's other calendar only, so it isn't scheduled in this round."
             ) : (
               "This routine isn't on the program calendar — it's logged from rest days on the Today page."
             )}

@@ -5,7 +5,13 @@ import { materialize, readyPlan, roundOpen, type Schedule } from '@/lib/schedule
 import { previewOp, type OpPreview } from '@/lib/schedule'
 import { indexSessions, type SessionIndex } from '@/lib/schedule'
 import { exerciseHistory } from '@/lib/workouts'
-import { currentWeighIns, joinHistories, moveHistory, type MoveHistory } from '@/lib/rounds'
+import {
+  currentWeighIns,
+  joinHistories,
+  maxOutTimes,
+  moveHistory,
+  type MoveHistory,
+} from '@/lib/rounds'
 import type {
   AppState,
   FeatureKey,
@@ -73,6 +79,18 @@ export function useMoveHistory(): MoveHistory {
         : before,
     [enabled, before, program, startDate, scheduleOps, workoutLogs],
   )
+}
+
+/** E52: a workout's Max Out times over every program, oldest first. */
+export function useMaxOutTimes(workoutKey: string): ReturnType<typeof maxOutTimes> {
+  const archived = useStore((s) => s.data.archivedRounds)
+  const { program, startDate } = useSettings()
+  const scheduleOps = useStore((s) => s.data.scheduleOps)
+  const workoutLogs = useWorkoutLogs()
+  return useMemo(() => {
+    const live = startDate === null ? [] : [{ program, startDate, scheduleOps, workoutLogs }]
+    return maxOutTimes([...archived, ...live], workoutKey)
+  }, [archived, program, startDate, scheduleOps, workoutLogs, workoutKey])
 }
 
 export function useScoringSettings(): ScoringSettings {

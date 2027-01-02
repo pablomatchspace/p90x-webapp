@@ -16,8 +16,9 @@ interface ProgramOption {
 }
 
 function libraryOption(value: Extract<ProgramRef, { suite: LibrarySuite }>): ProgramOption {
-  const { trainer, hint } = LIBRARY[value.suite]
-  return { value, label: programLabel(value), hint: `${trainer} — ${hint}` }
+  const { trainer, hint, long } = LIBRARY[value.suite]
+  const own = value.variant === 'long' ? long?.hint : undefined
+  return { value, label: programLabel(value), hint: `${trainer} — ${own ?? hint}` }
 }
 
 const PROGRAMS: ProgramOption[] = [
@@ -37,22 +38,25 @@ const PROGRAMS: ProgramOption[] = [
     hint: 'BODi 2026 — strength, athletic and recovery pillars, 7 days a week. Dumbbells, bench, foam roller.',
   },
   // E43: every program of the library, with the facts from its own file
-  ...LIBRARY_SUITES.map((suite) => libraryOption({ suite, variant: 'standard' })),
-  // E47: a longer calendar of the same program is a choice of its own
-  ...LONG_SUITES.map((suite) => libraryOption({ suite, variant: 'long' })),
+  // and right after it its second calendar, a choice of its own (E47)
+  ...LIBRARY_SUITES.flatMap((suite) => [
+    libraryOption({ suite, variant: 'standard' }),
+    ...LONG_SUITES.filter((s) => s === suite).map((s) =>
+      libraryOption({ suite: s, variant: 'long' }),
+    ),
+  ]),
 ]
 
 const isSame = (a: ProgramRef, b: ProgramRef) => a.suite === b.suite && a.variant === b.variant
 
-/** "8 weeks · 4 days a week · 31–42 min" — session length only where the program file has it. */
+/** "8 weeks · 4 days a week · 31–42 min" — minutes a day, only where the program file has them. */
 function factsOf(program: ProgramRef): string {
   const template = getTemplate(program)
-  const scheduled = template
-    .flatMap((d) => d.workouts.map(getWorkout))
-    .filter((w) => w.style !== 'rest')
   const week1 = template.filter((d) => d.week === 1)
   const active = week1.filter((d) => d.workouts.some((k) => getWorkout(k).style !== 'rest')).length
-  const minutes = scheduled.flatMap((w) => w.minutes ?? [])
+  const minutes = template
+    .map((d) => d.workouts.reduce((sum, key) => sum + (getWorkout(key).minutes ?? 0), 0))
+    .filter((sum) => sum > 0)
   const [min, max] = [Math.min(...minutes), Math.max(...minutes)]
   return [
     `${Math.ceil(template.length / 7)} weeks`,

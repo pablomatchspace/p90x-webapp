@@ -1,0 +1,359 @@
+{
+  "id": "insanity-max-30",
+  "label": "INSANITY MAX:30",
+  "trainer": "Shaun T",
+  "hint": "30 minutes without equipment; note the time of your first break and beat it.",
+  "rolling": false,
+  "phases": ["Month 1", "Month 2"],
+  "restOptions": ["m30-pulse"],
+  "workouts": [
+    {
+      "key": "m30-cardio-challenge",
+      "name": "Cardio Challenge",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-tabata-power",
+      "name": "Tabata Power",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-sweat-intervals",
+      "name": "Sweat Intervals",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-tabata-strength",
+      "name": "Tabata Strength",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-friday-fight-1",
+      "name": "Friday Fight: Round 1",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-max-out-cardio",
+      "name": "Max Out Cardio",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-max-out-power",
+      "name": "Max Out Power",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 34,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-max-out-sweat",
+      "name": "Max Out Sweat",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 34,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-max-out-strength",
+      "name": "Max Out Strength",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 33,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-friday-fight-2",
+      "name": "Friday Fight: Round 2",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 34,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-pulse",
+      "name": "Pulse",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 21,
+      "effort": "mobility",
+      "maxOut": true
+    },
+    {
+      "key": "m30-ab-attack",
+      "name": "Ab Attack:10",
+      "group": "Abs",
+      "style": "completion",
+      "minutes": 11,
+      "effort": "circuit",
+      "gear": ["mat"],
+      "maxOut": true
+    },
+    {
+      "key": "m30-max-out-abs",
+      "name": "Max Out Abs",
+      "group": "Abs",
+      "style": "completion",
+      "minutes": 16,
+      "effort": "circuit",
+      "gear": ["mat"],
+      "maxOut": true
+    },
+    {
+      "key": "m30-360-abs",
+      "name": "360° Abs",
+      "group": "Abs",
+      "style": "completion",
+      "minutes": 16,
+      "effort": "circuit",
+      "gear": ["mat"],
+      "maxOut": true
+    },
+    {
+      "key": "m30-sweat-fest",
+      "name": "Sweat Fest",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 31,
+      "effort": "hiit",
+      "maxOut": true
+    },
+    {
+      "key": "m30-max-out-15",
+      "name": "Max Out:15",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 18,
+      "effort": "hiit",
+      "maxOut": true
+    }
+  ],
+  "weeks": [
+    {
+      "phase": 1,
+      "days": [
+        "m30-cardio-challenge",
+        "m30-tabata-power",
+        "m30-sweat-intervals",
+        "m30-tabata-power",
+        "m30-friday-fight-1",
+        "rest",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "m30-cardio-challenge",
+        "m30-tabata-power",
+        "m30-sweat-intervals",
+        "m30-tabata-power",
+        "m30-friday-fight-1",
+        "rest",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "m30-cardio-challenge",
+        "m30-tabata-strength",
+        "m30-sweat-intervals",
+        "m30-tabata-strength",
+        "m30-friday-fight-1",
+        "rest",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "m30-cardio-challenge",
+        "m30-tabata-strength",
+        "m30-sweat-intervals",
+        "m30-tabata-strength",
+        "m30-friday-fight-1",
+        "rest",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "m30-max-out-cardio",
+        "m30-max-out-power",
+        "m30-max-out-sweat",
+        "m30-max-out-strength",
+        "m30-friday-fight-2",
+        "rest",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "m30-max-out-cardio",
+        "m30-max-out-power",
+        "m30-max-out-sweat",
+        "m30-max-out-strength",
+        "m30-friday-fight-2",
+        "rest",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "m30-max-out-cardio",
+        "m30-max-out-power",
+        "m30-max-out-sweat",
+        "m30-max-out-strength",
+        "m30-friday-fight-2",
+        "rest",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "m30-max-out-cardio",
+        "m30-max-out-power",
+        "m30-max-out-sweat",
+        "m30-max-out-strength",
+        "m30-friday-fight-2",
+        "m30-cardio-challenge",
+        "rest"
+      ]
+    }
+  ],
+  "long": {
+    "label": "Ab Maximizer",
+    "hint": "The same days plus 10 to 15 minutes of abs three times a week.",
+    "phases": ["Month 1", "Month 2"],
+    "weeks": [
+      {
+        "phase": 1,
+        "days": [
+          "m30-cardio-challenge",
+          "m30-tabata-power",
+          "m30-sweat-intervals",
+          "m30-tabata-power",
+          "m30-friday-fight-1",
+          "m30-pulse",
+          "rest"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          ["m30-cardio-challenge", "m30-ab-attack"],
+          "m30-tabata-power",
+          ["m30-sweat-intervals", "m30-ab-attack"],
+          "m30-tabata-power",
+          "m30-friday-fight-1",
+          ["m30-pulse", "m30-ab-attack"],
+          "rest"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          ["m30-cardio-challenge", "m30-max-out-abs"],
+          "m30-tabata-strength",
+          ["m30-sweat-intervals", "m30-360-abs"],
+          "m30-tabata-strength",
+          "m30-friday-fight-1",
+          ["m30-pulse", "m30-ab-attack"],
+          "rest"
+        ]
+      },
+      {
+        "phase": 1,
+        "days": [
+          ["m30-cardio-challenge", "m30-360-abs"],
+          "m30-tabata-strength",
+          ["m30-sweat-intervals", "m30-max-out-abs"],
+          "m30-tabata-strength",
+          "m30-friday-fight-1",
+          ["m30-pulse", "m30-ab-attack"],
+          "rest"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          "m30-max-out-cardio",
+          "m30-max-out-power",
+          "m30-max-out-sweat",
+          "m30-max-out-strength",
+          "m30-friday-fight-2",
+          "m30-pulse",
+          "rest"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          ["m30-max-out-cardio", "m30-ab-attack"],
+          "m30-max-out-power",
+          ["m30-max-out-sweat", "m30-ab-attack"],
+          "m30-max-out-strength",
+          "m30-friday-fight-2",
+          ["m30-pulse", "m30-ab-attack"],
+          "rest"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          ["m30-max-out-cardio", "m30-max-out-abs"],
+          "m30-max-out-power",
+          ["m30-max-out-sweat", "m30-360-abs"],
+          "m30-max-out-strength",
+          "m30-friday-fight-2",
+          ["m30-pulse", "m30-ab-attack"],
+          "rest"
+        ]
+      },
+      {
+        "phase": 2,
+        "days": [
+          ["m30-max-out-cardio", "m30-360-abs"],
+          "m30-max-out-power",
+          ["m30-max-out-sweat", "m30-max-out-abs"],
+          "m30-max-out-strength",
+          "m30-friday-fight-2",
+          "m30-cardio-challenge",
+          "rest"
+        ]
+      }
+    ]
+  }
+}

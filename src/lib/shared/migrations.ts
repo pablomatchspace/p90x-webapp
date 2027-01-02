@@ -215,6 +215,8 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => void> = {
       settings.nextProgram = null
     }
   },
+  // v19 → v20 (E52): three more programs and session.maxOut, which is optional. Only accepts more.
+  19: () => {},
 }
 
 export function migrateToCurrent(raw: unknown): MigrationResult {

@@ -476,43 +476,52 @@
     ]
   },
   "x3-accelerator": {
-    "length": "30:59",
-    "end": "30:33",
+    "length": "32:14",
+    "end": "32:00",
     "sections": [
       {
         "name": "Warm-Up",
         "moves": [
-          "00:38-02:10 Speed Salutation | 3 rounds: side bends, fold, plank, up dog, down dog"
+          "00:37-02:09 Speed Salutation | 3 rounds: side bends, fold, plank, up dog, down dog"
         ]
       },
       {
         "name": "Part 1",
         "moves": [
-          "02:21-03:23 Twist and Pivot | Medium pace, double time on call",
-          "03:31-04:30 Foot Pursuit | Run on the spot, hands cheek to cheek, sprint on call",
-          "04:43-05:45 Get Up/Get Down | Hands to the floor and up; push-ups on call",
-          "05:59-07:02 X Jack | Straight arms; switch to punch jacks on call",
-          "07:10-08:08 Balance Burpee | Side arm balance on each side; push-up optional",
-          "08:36-09:38 Slalom Hop | Side to side over two towels, sprint on call",
-          "10:06-11:12 Mountain Climber | Medium pace, sprint on call",
-          "11:35-12:35 Spin Stop | Low, low and fast, then high jumps on call",
-          "13:10-14:11 Plank Walker | Walk right, left, forward and back on call"
+          "02:19-03:22 Twist and Pivot | Medium pace, double time on call",
+          "03:29-04:28 Foot Pursuit | Run on the spot, hands cheek to cheek, sprint on call",
+          "04:41-05:44 Get Up/Get Down | Hands to the floor and up; push-ups on call",
+          "05:57-06:59 X Jack | Straight arms; switch to punch jacks on call",
+          "07:09-08:06 Balance Burpee | Side arm balance on each side; push-up optional",
+          "08:34-09:36 Slalom Hop | Side to side over two towels, sprint on call",
+          "10:04-11:10 Mountain Climber | Medium pace, sprint on call",
+          "11:33-12:33 Spin Stop | Low, low and fast, then high jumps on call",
+          "13:08-14:09 Plank Walker | Walk right, left, forward and back on call"
         ]
       },
       {
         "name": "Part 2",
         "moves": [
-          "14:58-15:36 Joel Jump — Right | Leap forward and back over the towels, freeze on call",
-          "15:42-16:16 Joel Jump — Left | Leap forward and back over the towels, freeze on call",
-          "16:41-17:43 Plank Circle | Walk a circle in plank, change direction on call",
-          "18:08-19:09 Roadrunner | Stay low, running arms, sprint on call",
-          "19:39-20:46 Double Trouble Climber | Plank: opposite elbow; forearms: same-side arm",
-          "21:23-22:23 Diamond Hop | Hop around one towel, change direction on call",
-          "22:57-24:09 Swimmer's Plank | Arm circle with opposite leg lift, forward and back",
-          "24:40-25:45 Speed Skater | Single leaps, double leaps on call",
-          "26:11-27:13 Plank/Sphinx Combo | Plank, sphinx and leg lifts on call",
-          "27:29-28:30 3 Squat Hop | Three shuffles or three squat hops to each side",
-          "29:22 Donkey Kick | Kick up or back, land, shoot one leg through"
+          "14:56-15:25 Joel Jump — Right | Leap forward and back over the towels, freeze on call",
+          "15:31-16:05 Joel Jump — Left | Leap forward and back over the towels, freeze on call",
+          "16:29-17:31 Plank Circle | Walk a circle in plank, change direction on call",
+          "17:57-18:58 Roadrunner | Stay low, running arms, sprint on call",
+          "19:28-20:35 Double Trouble Climber | Plank: opposite elbow; forearms: same-side arm",
+          "21:12-22:12 Diamond Hop | Hop around one towel, change direction on call",
+          "22:46-23:57 Swimmer's Plank | Arm circle with opposite leg lift, forward and back",
+          "24:28-25:33 Speed Skater | Single leaps, double leaps on call",
+          "25:59-27:01 Plank/Sphinx Combo | Plank, sphinx and leg lifts on call",
+          "27:18-28:18 3 Squat Hop | Three shuffles or three squat hops to each side",
+          "29:13-30:22 Donkey Kick | Kick up or back, land, shoot one leg through"
+        ]
+      },
+      {
+        "name": "Cool-Down",
+        "moves": [
+          "30:41 Easy Bounce | Shake out arms and legs, swing loose arms",
+          "31:18 Forward Hang | Breathe in and reach up, then fold and hang loose",
+          "31:31 Downward Dog | Press one heel down, then the other",
+          "31:47 Cat-Cow | Breathe in to arch, out to round; then jump up to stand"
         ]
       }
     ]

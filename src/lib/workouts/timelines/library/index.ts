@@ -1,4 +1,6 @@
 import bodyBeast from '@/data/timelines/body-beast.json'
+import insanity from '@/data/timelines/insanity.json'
+import insanityMax30 from '@/data/timelines/insanity-max-30.json'
 import insanityUnhinged from '@/data/timelines/insanity-unhinged.json'
 import liift4 from '@/data/timelines/liift4.json'
 import p90x2 from '@/data/timelines/p90x2.json'
@@ -16,6 +18,8 @@ export const VIDEO_SPECS: Record<string, VideoSpec> = {
   ...liift4,
   ...speedTrain,
   ...theWork,
+  ...insanity,
+  ...insanityMax30,
   ...insanityUnhinged,
 }
 

@@ -14,6 +14,7 @@ import {
   setRoundValue,
   setExerciseDone,
   setFeatureEnabled,
+  setMaxOutTime,
   setSessionAnnotation,
   setSessionNotes,
   setStartDate,
@@ -107,6 +108,25 @@ describe('round entry actions', () => {
     const session = useStore.getState().data.workoutLogs['chest-back'].sessions[0]
     expect(session.annotation).toBe('2 with chestweight')
     expect(session.notes).toBe('felt strong')
+  })
+})
+
+describe('Max Out time (E52)', () => {
+  const session = () => useStore.getState().data.workoutLogs['m30-tabata-power']?.sessions[0]
+
+  it('is stored in whole seconds and goes away when cleared', () => {
+    setMaxOutTime('m30-tabata-power', 'd002', 754.4)
+    expect(session()).toMatchObject({ programDayId: 'd002', maxOut: 754 })
+    expect(session()?.loggedAt).toBeTruthy()
+    setMaxOutTime('m30-tabata-power', 'd002', null)
+    expect(session()).toBeUndefined()
+  })
+
+  it('zero is no time, and the completion mark stays', () => {
+    setCompletionStatus('m30-tabata-power', 'd002', 'yes')
+    setMaxOutTime('m30-tabata-power', 'd002', 0)
+    expect(session()).toMatchObject({ completion: 'yes' })
+    expect(session()).not.toHaveProperty('maxOut')
   })
 })
 

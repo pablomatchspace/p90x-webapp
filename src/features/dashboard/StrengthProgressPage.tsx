@@ -5,7 +5,7 @@ import { Card, Page } from '@/components/Page'
 import { LineChart, type ChartSeries } from '@/components/LineChart'
 import { movingAverage } from '@/lib/shared'
 import { formatShort } from '@/lib/shared'
-import { progressTracksFor } from '@/lib/shared'
+import { progressTracksFor, type WorkoutDef } from '@/lib/shared'
 import { sessionsByDay, workoutProgression, workoutTotalTrend } from '@/lib/workouts'
 import { formatScore } from '@/lib/workouts'
 import {
@@ -43,10 +43,33 @@ const PALETTE = [
   '#a855f7',
 ]
 
+const TITLE = {
+  title: 'Strength progression',
+  subtitle: 'Net score per exercise across the weeks',
+}
+
 export function StrengthProgressPage() {
   const suite = useSettings().program.suite
+  const tracks = useMemo(() => progressTracksFor(suite), [suite])
+  if (tracks.length > 0) return <StrengthCharts LOGGABLE={tracks} />
+  return (
+    <Page {...TITLE}>
+      <Card>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          The workouts of this program have no reps or weights to chart. Your adherence and body
+          trends are on the{' '}
+          <Link to="/" className="underline">
+            Dashboard
+          </Link>
+          .
+        </p>
+      </Card>
+    </Page>
+  )
+}
+
+function StrengthCharts({ LOGGABLE }: { LOGGABLE: WorkoutDef[] }) {
   const recordsOn = useFeature('records')
-  const LOGGABLE = useMemo(() => progressTracksFor(suite), [suite])
   const schedule = useSchedule()
   const scoring = useScoringSettings()
   const [workoutKey, setWorkoutKey] = useState(LOGGABLE[0]?.key ?? '')
@@ -84,7 +107,7 @@ export function StrengthProgressPage() {
 
   if (schedule === null) {
     return (
-      <Page title="Strength progression" subtitle="Net score per exercise across the weeks">
+      <Page {...TITLE}>
         <NoProgramCard hint="Start a program to chart your strength week by week." />
       </Page>
     )

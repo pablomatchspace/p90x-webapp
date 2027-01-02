@@ -323,3 +323,30 @@ test('a workout that is a choice on a rest day can be played on it', async ({ pa
   await expect(page.getByText('Play mode · Week 1')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })
+
+test('MAX:30: one tap keeps the time on the clock in the video (E52)', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-05T09:00:00Z') })
+  await page.goto('#/start')
+  await page.getByLabel('Start date').fill('2026-01-05')
+  await page.getByRole('radio', { name: /^INSANITY MAX:30 8 weeks/ }).click()
+  await page.getByRole('button', { name: 'Start program' }).click()
+  await page.getByRole('link', { name: 'Play workout' }).click()
+  const maxOut = page.getByRole('button', { name: 'I maxed out' })
+  await expect(maxOut).toHaveCount(0) // not before the start
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.clock.fastForward(20_000)
+  await maxOut.click()
+  // the first move starts on the video's own clock at 0:00, the file is 31 s further by then
+  await expect(page.getByText(/^Maxed out at 0:2\d$/)).toBeVisible() // the clock also runs by itself
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByText('Maxed out at')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Skip' }).click() // the second move, at 0:29
+  await maxOut.click()
+  await expect(page.getByText(/^Maxed out at 0:(29|3\d)$/)).toBeVisible()
+  await page
+    .getByRole('link', { name: 'Back to Today' })
+    .or(page.getByRole('link', { name: 'Exit' }))
+    .first()
+    .click()
+  await expect(page.getByLabel('Max Out seconds').first()).toHaveValue(/^[23]\d$/)
+})

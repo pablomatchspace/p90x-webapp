@@ -1,34 +1,37 @@
 {
   "tw-w1d7": {
-    "length": "23:00",
-    "end": "22:22",
+    "length": "22:07",
+    "end": "21:39",
     "sections": [
       {
-        "name": "Shoulders: Standing",
+        "name": "Hips: Standing with Slider",
         "moves": [
-          "00:44-01:46 Cross-Body Shoulder Stretch | Pull the elbow across, hold 1 to 2 s, alternate",
-          "02:14-03:17 Goal Post Rotation | Elbows at shoulder height, palms forward, then back",
-          "03:42-04:46 Bodyweight Reverse Fly | Hinge, palms forward, squeeze the shoulder blades"
+          "01:06 Knee Hug to Slider Reverse Lunge — Left | Hug the left knee, then slide the left foot far back",
+          "02:08-03:09 Knee Hug to Slider Reverse Lunge — Right | Hug the right knee, then slide the right foot far back",
+          "03:43 Slider Side Lunge — Left | Left leg slides out straight, lean forward, slide in slowly",
+          "04:44-05:44 Slider Side Lunge — Right | Right leg slides out straight, lean forward, slide in slowly"
         ]
       },
       {
-        "name": "Shoulders and Chest: On the Mat",
+        "name": "Hips: Standing",
         "moves": [
-          "05:33-06:35 Kneeling Biceps Stretch | Arm out, shoulder to the floor, 3 s, alternate",
-          "07:29-08:31 Prone Handcuff Rotation | Hands behind the head, then low back, elbows high",
-          "09:25 Scorpion — Left | Left leg over to the right, head turned away; reset",
-          "10:27-11:27 Scorpion — Right | Right leg over to the left, head turned away; reset",
-          "11:57-12:58 Child's Pose | Knees wide, press the chest down, walk the fingers out",
-          "13:33-14:34 Half-Kneeling Broken Wing — Right | Right hand behind the hip, pull the elbow forward",
-          "14:43-15:43 Half-Kneeling Broken Wing — Left | Change legs, left hand behind the hip, pull the elbow",
-          "16:35-17:36 Prone Slider Pulldown | Press one forearm down, slide it to the chest, alternate",
-          "18:28-19:28 Sleeper Stretch — Right | On the right side, press the right palm to the floor",
-          "19:38-20:38 Sleeper Stretch — Left | On the left side, press the left palm to the floor"
+          "06:21-07:23 Pigeon Pull | Hold knee and foot, pull the shin up, stand tall, alternate",
+          "07:52-08:52 Standing Knee Hug to Hip Opener | Hug the knee, then open it to the side, alternate",
+          "09:13-10:20 Bodyweight Squat | Toes forward, sit deep, chest up, knees out"
         ]
       },
       {
-        "name": "Shoulder Stability",
-        "moves": ["21:22 Bear Shoulder Tap | Knees just off the floor, slow taps, hips still"]
+        "name": "Hips: On the Mat",
+        "moves": [
+          "11:04-12:04 90/90 Hip Stretch — Left | Left shin in front, both elbows to the floor, hold",
+          "12:14-13:14 90/90 Hip Stretch — Right | Right shin in front, both elbows to the floor, hold",
+          "13:46-14:46 90/90 Hip Switch | Hands behind you, heels stay down, side to side",
+          "15:38 Kneeling Side Slide to Forward Lunge — Left | Left leg slides out and in, then lunge with the right foot",
+          "16:40-17:41 Kneeling Side Slide to Forward Lunge — Right | Right leg slides out and in, then lunge with the left foot",
+          "18:18 Prone Half Frog Stretch — Left | Left knee up to the side, press the hip to the floor",
+          "19:20-20:22 Prone Half Frog Stretch — Right | Right knee up to the side, press the hip to the floor",
+          "20:47 Child's Pose | Knees wide, toes together, push the hips to the heels"
+        ]
       }
     ]
   },

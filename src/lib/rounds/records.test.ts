@@ -6,6 +6,7 @@ import {
   earlierSessions,
   earlierValue,
   joinHistories,
+  maxOutTimes,
   moveHistory,
   moveKey,
   newBests,
@@ -25,7 +26,7 @@ const snapshot = {
 }
 
 function run(
-  suite: 'liift4' | 'body-beast' | 'max-built',
+  suite: 'liift4' | 'body-beast' | 'max-built' | 'insanity-max-30',
   startDate: string,
   workoutLogs: RoundData['workoutLogs'],
 ): RoundData {
@@ -350,5 +351,30 @@ describe('newBests', () => {
   it('equal is not better, and a first log is a baseline, not a record', () => {
     expect(newBests(again([10, 22.5]), [press], '2026-06-01')).toEqual([])
     expect(newBests(moveHistory([liift4]), [press], '2026-01-05')).toEqual([])
+  })
+})
+
+describe('maxOutTimes (E52)', () => {
+  const key = 'm30-cardio-challenge'
+  const first = run('insanity-max-30', '2026-01-05', {
+    [key]: {
+      sessions: [
+        { programDayId: 'd008', maxOut: 700 },
+        { programDayId: 'd001', maxOut: 754, completion: 'yes' },
+        { programDayId: 'd015', completion: 'yes' },
+      ],
+    },
+  })
+  const second = run('insanity-max-30', '2026-06-01', {
+    [key]: { sessions: [{ programDayId: 'd001', maxOut: 800 }] },
+  })
+
+  it('lists one workout over every round, by date', () => {
+    expect(maxOutTimes([second, first], key)).toEqual([
+      { date: '2026-01-05', seconds: 754 },
+      { date: '2026-01-12', seconds: 700 },
+      { date: '2026-06-01', seconds: 800 },
+    ])
+    expect(maxOutTimes([first], 'm30-tabata-power')).toEqual([])
   })
 })

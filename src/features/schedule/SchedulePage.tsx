@@ -64,14 +64,16 @@ function Week({
   const first = section.days[0]
   const last = section.days[section.days.length - 1]
   const containsToday = section.days.some((d) => d.date === today)
+  // DIG IN changes phase every ten days, so a week can belong to two (E52)
+  const phases = new Set(
+    section.days.flatMap((d) => (d.kind === 'program' ? (phaseLabel(program, d.phase) ?? []) : [])),
+  )
   return (
     <section ref={containsToday ? todayRef : undefined} aria-label={`Week ${section.week}`}>
       <header className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
         <span className="font-semibold">Week {section.week}</span>
-        {section.phase !== null ? (
-          <span className="text-zinc-500 dark:text-zinc-400">
-            {phaseLabel(program, section.phase)}
-          </span>
+        {phases.size > 0 ? (
+          <span className="text-zinc-500 dark:text-zinc-400">{[...phases].join(' / ')}</span>
         ) : null}
         {section.recovery ? (
           <span className="text-amber-700 dark:text-amber-400">Recovery</span>

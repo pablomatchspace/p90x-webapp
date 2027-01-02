@@ -38,6 +38,14 @@ describe('workoutState', () => {
     expect(workoutState('plyometrics', undefined)).toBe('pending')
   })
 
+  it('a Max Out time alone is a started workout, like one logged set (E52)', () => {
+    const session: Session = { programDayId: 'd002', maxOut: 754 }
+    expect(workoutState('m30-tabata-power', session)).toBe('partial')
+    expect(workoutState('m30-tabata-power', { ...session, completion: 'not-yet' })).toBe('partial')
+    expect(workoutState('m30-tabata-power', { ...session, completion: 'no' })).toBe('no')
+    expect(workoutState('m30-tabata-power', { ...session, completion: 'yes' })).toBe('done')
+  })
+
   it('strength: entries on ≥ half the exercises count as done, any as partial', () => {
     // chest-back has 12 exercises → 6 is the done threshold
     expect(

@@ -9,7 +9,7 @@ import { bodyFractionSchema, kgSchema, metersSchema } from './units'
  * (scores, penalties, BMI, adherence…) is recomputed by pure functions, mirroring
  * the Excel design where formulas derive everything from entered cells (PRD §8).
  */
-export const SCHEMA_VERSION = 19
+export const SCHEMA_VERSION = 20
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD')
 
@@ -141,6 +141,8 @@ export const sessionSchema = z.object({
   /** E16 play mode (Q21c): per-exercise done/skipped log for interval workouts */
   exerciseDone: z.record(z.string(), z.boolean()).optional(),
   entries: z.record(z.string(), exerciseEntrySchema).optional(),
+  /** E52: INSANITY MAX:30's Max Out time: the video's clock at the first break, in seconds */
+  maxOut: z.number().int().positive().optional(),
   notes: z.string().optional(),
   loggedAt: z.string().optional(),
 })
