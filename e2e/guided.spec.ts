@@ -338,15 +338,19 @@ test('MAX:30: one tap keeps the time on the clock in the video (E52)', async ({ 
   await maxOut.click()
   // the first move starts on the video's own clock at 0:00, the file is 31 s further by then
   await expect(page.getByText(/^Maxed out at 0:2\d$/)).toBeVisible() // the clock also runs by itself
+  await page.getByRole('button', { name: 'Undo' }).click() // a double tap changes nothing
+  await expect(page.getByText(/^Maxed out at 0:2\d$/)).toBeVisible()
+  await page.clock.fastForward(1_500)
   await page.getByRole('button', { name: 'Undo' }).click()
   await expect(page.getByText('Maxed out at')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Skip' }).click() // the second move, at 0:29
+  // the phone slept for two minutes: the timer goes on where the video is
+  await page.clock.fastForward(120_000)
   await maxOut.click()
-  await expect(page.getByText(/^Maxed out at 0:(29|3\d)$/)).toBeVisible()
+  await expect(page.getByText(/^Maxed out at 2:[2-4]\d$/)).toBeVisible()
   await page
     .getByRole('link', { name: 'Back to Today' })
     .or(page.getByRole('link', { name: 'Exit' }))
     .first()
     .click()
-  await expect(page.getByLabel('Max Out seconds').first()).toHaveValue(/^[23]\d$/)
+  await expect(page.getByLabel('Max Out seconds').first()).toHaveValue(/^[2-4]\d$/)
 })

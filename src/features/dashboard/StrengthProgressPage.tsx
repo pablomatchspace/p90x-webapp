@@ -51,7 +51,9 @@ const TITLE = {
 export function StrengthProgressPage() {
   const suite = useSettings().program.suite
   const tracks = useMemo(() => progressTracksFor(suite), [suite])
-  if (tracks.length > 0) return <StrengthCharts LOGGABLE={tracks} />
+  const running = useSchedule() !== null
+  if (tracks.length > 0) return <StrengthCharts key={suite} LOGGABLE={tracks} />
+  if (!running) return <NotStarted />
   return (
     <Page {...TITLE}>
       <Card>
@@ -64,6 +66,14 @@ export function StrengthProgressPage() {
           .
         </p>
       </Card>
+    </Page>
+  )
+}
+
+function NotStarted() {
+  return (
+    <Page {...TITLE}>
+      <NoProgramCard hint="Start a program to chart your strength week by week." />
     </Page>
   )
 }
@@ -105,13 +115,7 @@ function StrengthCharts({ LOGGABLE }: { LOGGABLE: WorkoutDef[] }) {
     })
   }
 
-  if (schedule === null) {
-    return (
-      <Page {...TITLE}>
-        <NoProgramCard hint="Start a program to chart your strength week by week." />
-      </Page>
-    )
-  }
+  if (schedule === null) return <NotStarted />
 
   const allSeries = progression?.series ?? []
   const series: ChartSeries[] = allSeries

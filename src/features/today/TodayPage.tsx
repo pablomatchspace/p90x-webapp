@@ -50,8 +50,13 @@ function BonusAddOns({ day, suite }: { day: ProgramDay; suite: ProgramSuite }) {
     ...restOptions.map(getWorkout),
     ...workoutsFor(suite).filter((w) => w.style === 'bonus'),
   ]
-  const added = bonuses.filter((w) => sessions?.get(w.key) !== undefined)
-  const available = bonuses.filter((w) => sessions?.get(w.key) === undefined)
+  // "Not yet" takes an extra off the day again, also when a play run left its done list (E52)
+  const isAdded = ({ key }: { key: string }) => {
+    const s = sessions?.get(key)
+    return s !== undefined && !(s.completion === 'not-yet' && s.maxOut === undefined && !s.notes)
+  }
+  const added = bonuses.filter(isAdded)
+  const available = bonuses.filter((w) => !isAdded(w))
   const heading = suite === 'gennext' ? 'Add a 5-minute bonus' : 'Add an optional workout'
   const choices = (
     <div className="mt-2 flex flex-wrap gap-2">

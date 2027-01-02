@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  catchUpPlayback,
   extendPlayback,
   futureCues,
   pausePlayback,
@@ -292,5 +293,55 @@ describe('futureCues', () => {
     expect(futureCues(startPlayback(0, 10, T0), opts, T0)).toEqual([
       { at: T0 + 10_000, event: 'step-advanced' },
     ])
+  })
+})
+
+describe('catchUpPlayback — the page slept while the workout went on (E52)', () => {
+  const opts = { stepCount: 4, workSeconds: 0, restSeconds: 0, stepSeconds: [30, 20, 40, 10] }
+
+  it('goes to where the clock is now and names every step that ran out', () => {
+    const r = catchUpPlayback(startPlayback(0, 30, T0), opts, T0 + 63_000)
+    expect(r.finishedSteps).toEqual([0, 1])
+    expect(r.event).toBe('step-advanced')
+    expect(r.state).toMatchObject({ phase: 'work', stepIndex: 2 })
+    expect(remainingMs(r.state!, T0 + 63_000)).toBe(27_000) // 13 s into the third one
+  })
+
+  it('loses nothing on a late tick: the next step starts when the last one ended', () => {
+    const r = catchUpPlayback(startPlayback(0, 30, T0), opts, T0 + 30_190)
+    expect(r.state?.endsAt).toBe(T0 + 50_000)
+  })
+
+  it('finishes when the sleep was longer than the rest of the workout', () => {
+    expect(catchUpPlayback(startPlayback(2, 40, T0), opts, T0 + 999_000)).toEqual({
+      state: null,
+      event: 'sequence-finished',
+      finishedSteps: [2, 3],
+    })
+  })
+
+  it('counts a step once, not again for its rest, and stops at an untimed wait', () => {
+    const mixed = { stepCount: 3, workSeconds: 0, restSeconds: 5, stepSeconds: [30, null, 10] }
+    const r = catchUpPlayback(startPlayback(0, 30, T0), mixed, T0 + 500_000)
+    expect(r.finishedSteps).toEqual([0])
+    expect(r.state).toMatchObject({ phase: 'work', stepIndex: 1, endsAt: null, pausedMs: null })
+  })
+
+  it('does nothing before the boundary or while paused', () => {
+    const s = startPlayback(0, 30, T0)
+    expect(catchUpPlayback(s, opts, T0 + 29_999)).toEqual({
+      state: s,
+      event: null,
+      finishedSteps: [],
+    })
+    const paused = pausePlayback(s, T0 + 10_000)
+    expect(catchUpPlayback(paused, opts, T0 + 999_000).state).toBe(paused)
+  })
+
+  it('remembers how much a phase was made longer, until the next one', () => {
+    const longer = extendPlayback(extendPlayback(startPlayback(0, 30, T0), 10_000), 10_000)
+    expect(longer.extendedMs).toBe(20_000)
+    expect(extendPlayback(pausePlayback(longer, T0 + 5_000), 10_000).extendedMs).toBe(30_000)
+    expect(catchUpPlayback(longer, opts, T0 + 50_000).state?.extendedMs).toBeUndefined()
   })
 })

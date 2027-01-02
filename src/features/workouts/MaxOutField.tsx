@@ -4,8 +4,8 @@ import { setMaxOutTime } from '@/state/actions'
 import { useMaxOutTimes } from '@/state/selectors'
 import { mmss } from './timerUtils'
 
-/** the last digits win, so typing behind a "00" works as well as over it */
-const digits = (text: string, max: number) => text.replace(/\D/g, '').slice(-max)
+/** the last two digits win, so typing behind a "00" works as well as over it */
+const digits = (text: string) => text.replace(/\D/g, '').slice(-2)
 
 /**
  * E52: INSANITY MAX:30's own measure — what the clock in the video showed at the
@@ -32,6 +32,8 @@ export function MaxOutField({
       ? { min: '', sec: '' }
       : { min: String(Math.floor(value / 60)), sec: String(value % 60).padStart(2, '0') })
 
+  const seconds = ({ min, sec }: { min: string; sec: string }) => Number(min) * 60 + Number(sec)
+
   const box = (part: 'min' | 'sec', label: string) => (
     <label className="flex items-center gap-1">
       <input
@@ -41,9 +43,15 @@ export function MaxOutField({
         value={shown[part]}
         onFocus={(e) => e.target.select()}
         onChange={(e) => {
-          const next = { ...shown, [part]: digits(e.target.value, part === 'min' ? 3 : 2) }
+          // "12.30" or "12:30" typed into the first box is the whole time
+          const whole = /^\s*(\d+)[.,:](\d*)\s*$/.exec(e.target.value)
+          const next =
+            part === 'min' && whole !== null
+              ? { min: digits(whole[1]), sec: digits(whole[2]) }
+              : { ...shown, [part]: digits(e.target.value) }
           setDraft(next)
-          setMaxOutTime(workoutKey, programDayId, Number(next.min) * 60 + Number(next.sec))
+          // an emptied time goes when the field is left: it may only be retyped
+          if (seconds(next) > 0) setMaxOutTime(workoutKey, programDayId, seconds(next))
         }}
         className="h-11 w-14 rounded-lg border border-zinc-300 bg-white text-center text-sm font-medium tabular-nums focus:border-red-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900"
       />
@@ -57,7 +65,9 @@ export function MaxOutField({
       aria-label={`Max Out time, ${getWorkout(workoutKey).name}, ${formatLong(date)}`}
       // not between the two boxes: the other one would jump to "00" under the finger
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setDraft(null)
+        if (e.currentTarget.contains(e.relatedTarget)) return
+        if (draft !== null && seconds(draft) === 0) setMaxOutTime(workoutKey, programDayId, null)
+        setDraft(null)
       }}
       className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1"
     >

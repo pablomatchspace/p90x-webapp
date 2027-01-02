@@ -37,7 +37,7 @@ import { QuoteCard } from '@/features/dashboard/QuoteCard'
 import { MediaLinks } from './MediaLinks'
 import { focusSteps, resumeIndex } from '@/lib/workouts'
 import { earlierSessions, moveKey, newBests } from '@/lib/rounds'
-import { formatSet, SECONDARY_LABELS } from './entryLabels'
+import { formatSet, roundNumber, SECONDARY_LABELS } from './entryLabels'
 import { RoundInputs } from './entryUi'
 import { MoveHints } from './MoveHints'
 import { GearList } from './GearList'
@@ -399,7 +399,7 @@ export function FocusPage() {
           <span>
             Step {idx + 1} of {steps.length}
             {step.rounds.length === 1 && exercise.rounds > 1
-              ? ` · Round ${step.rounds[0] + 1}`
+              ? ` · Round ${roundNumber(exercise, step.rounds[0])}`
               : null}
           </span>
           {sparkPoints.length >= 2 ? (
@@ -626,7 +626,7 @@ export function FocusPage() {
               <span className="text-sm text-zinc-600 dark:text-zinc-300">
                 Rest — up next: {nextStep.exercise.name}
                 {nextStep.rounds.length === 1 && nextStep.exercise.rounds > 1
-                  ? ` · Round ${nextStep.rounds[0] + 1}`
+                  ? ` · Round ${roundNumber(nextStep.exercise, nextStep.rounds[0])}`
                   : null}
               </span>
             ) : null}

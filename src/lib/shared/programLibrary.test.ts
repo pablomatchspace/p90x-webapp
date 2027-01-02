@@ -59,6 +59,7 @@ describe('expandBlocks (E43)', () => {
       ['deadlift', 1, [8]],
       ['curl', 3, [15, 12, 8]],
     ])
+    expect(exercises.map((e) => e.firstRound)).toEqual([undefined, 3, undefined])
     expect(focusOrder.map(([id, r]) => `${id}${r}`)).toEqual([
       'row0',
       'curl0',

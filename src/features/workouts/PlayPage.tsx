@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
 import { formatLong } from '@/lib/shared'
 import {
+  catchUpPlayback,
   extendPlayback,
   futureCues,
   pausePlayback,
@@ -10,7 +11,6 @@ import {
   resumePlayback,
   skipPhase,
   startPlayback,
-  tickPlayback,
   type PlaybackState,
 } from '@/lib/workouts'
 import { getWorkout, hasWorkoutIn, isLibrarySuite, LIBRARY } from '@/lib/shared'
@@ -152,8 +152,8 @@ function PlayScreen({
   const [finished, setFinished] = useState<'timer' | 'audio' | null>(null)
   const [doneMap, setDoneMap] = useState<Map<string, boolean>>(() => new Map())
 
-  /** E52: the Max Out time taken in this run, with the one it replaced */
-  const [maxedOut, setMaxedOut] = useState<{ before: number | null } | null>(null)
+  /** E52: the Max Out time taken in this run: when, and which one it replaced */
+  const [maxedOut, setMaxedOut] = useState<{ at: number; before: number | null } | null>(null)
 
   const player = usePlayer()
   const run = useAudioRun(key)
@@ -291,14 +291,10 @@ function PlayScreen({
     const id = setInterval(() => {
       const now = Date.now()
       setNowTick(now)
-      const result = tickPlayback(playback, opts, now)
-      if (result.state !== playback || result.event !== null) {
-        if (
-          playback.phase === 'work' &&
-          result.event !== null &&
-          isLastOfInstance(playback.stepIndex)
-        ) {
-          markInstance(playback.stepIndex, true)
+      const result = catchUpPlayback(playback, opts, now)
+      if (result.event !== null) {
+        for (const step of result.finishedSteps) {
+          if (isLastOfInstance(step)) markInstance(step, true)
         }
         commitResult(result, true)
       }
@@ -538,7 +534,8 @@ function PlayScreen({
   const videoClock = Math.floor(
     (following
       ? player.time
-      : (current?.at ?? 0) + Math.max(0, (current?.seconds ?? 0) - countdownSec)) -
+      : (current?.at ?? 0) +
+        Math.max(0, (current?.seconds ?? 0) + (playback?.extendedMs ?? 0) / 1000 - countdownSec)) -
       (timeline.clockStart ?? 0),
   )
 
@@ -743,8 +740,11 @@ function PlayScreen({
               type="button"
               disabled={maxedOut === null && videoClock < 1}
               onClick={() => {
+                const now = Date.now()
+                // a tired double tap must not take the time away again
+                if (maxedOut !== null && now - maxedOut.at < 1000) return
                 setMaxOutTime(key, programDayId, maxedOut === null ? videoClock : maxedOut.before)
-                setMaxedOut(maxedOut === null ? { before: session?.maxOut ?? null } : null)
+                setMaxedOut(maxedOut === null ? { at: now, before: session?.maxOut ?? null } : null)
               }}
               className={
                 maxedOut === null

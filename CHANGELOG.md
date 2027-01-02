@@ -18,9 +18,11 @@ that was actually shipped.
 ## 1.E52.U218.B00 (package 1.52.218) — 2027-01-02
 
 - **New: three programs by Shaun T.** **INSANITY** (nine weeks, with its Fit Test five times), **INSANITY MAX:30** (eight
-  weeks, main calendar or **Ab Maximizer** with abs three times a week) and **DIG IN** (30 days with dumbbells and a bench).
+  weeks, main calendar or **Ab Maximizer** with Pulse and more abs) and **DIG IN** (30 days with dumbbells and a bench).
 - **Max Out time** for INSANITY MAX:30: tap "I maxed out" at your first break during play, or enter minutes and seconds in
-  the log. The day and the log show your last and your best time.
+  the log. The day and the log show your last and your best time, the round report your first, last and best.
+- **The play timer keeps up with the video.** When the phone slept or another app was open, play goes on where the video
+  is now, and the moves in between count as done.
 - DIG IN has the moves, rounds and rep targets of its 13 workouts for logging weights and reps. All INSANITY and MAX:30
   workouts on the calendars have a guided timeline; the Fit Test logs the reps of its eight moves.
 - The start screen shows a second calendar right after the program's first one. Programs with many optional workouts keep

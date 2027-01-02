@@ -147,6 +147,7 @@ export function expandBlocks(
         labels: Array.from({ length: rounds }, (_, i) => ({ main: `R${i + 1}` })),
         block: block.name,
         penalty: false,
+        ...(first > 0 ? { firstRound: first + 1 } : {}),
         ...(block.reps !== undefined && !timed
           ? { targets: block.reps.slice(first, first + rounds) }
           : {}),

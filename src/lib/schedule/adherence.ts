@@ -118,7 +118,8 @@ export function computeAdherence(
       continue
     }
     const status = dayStatus(day, index, today)
-    history.push(status)
+    // today is not over: a started workout does not end the streak yet
+    history.push(status === 'partial' && day.date === today ? 'pending' : status)
     if (status === 'done') done += 1
     else if (status === 'missed') missed += 1
     else if (status === 'partial') partial += 1
