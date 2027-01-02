@@ -10,11 +10,16 @@ const KEY = 'm30-tabata-power'
 
 function Field() {
   const session = useWorkoutSessions(KEY).get('d002')
-  return <MaxOutField workoutKey={KEY} programDayId="d002" date="2026-01-06" session={session} />
+  return (
+    <>
+      <MaxOutField workoutKey={KEY} programDayId="d002" date="2026-01-06" session={session} />
+      <output>{session?.maxOut ?? 'none'}</output>
+    </>
+  )
 }
 const box = (name: 'minutes' | 'seconds') =>
   screen.getByLabelText<HTMLInputElement>(`Max Out ${name}`)
-const stored = () => useStore.getState().data.workoutLogs[KEY]?.sessions[0]?.maxOut
+const stored = () => screen.getByRole('status').textContent
 
 /** key by key into whatever box has the focus, as a keyboard does */
 function keys(text: string) {
@@ -37,7 +42,7 @@ describe('MaxOutField (E52)', () => {
     render(<Field />)
     box('minutes').focus()
     keys(text)
-    expect(stored()).toBe(750)
+    expect(stored()).toBe('750')
     expect([box('minutes').value, box('seconds').value]).toEqual(['12', '30'])
   })
 
@@ -52,7 +57,7 @@ describe('MaxOutField (E52)', () => {
       box('seconds').focus()
       keys(sec)
       box('seconds').blur()
-      expect(stored()).toBe(Number(min) * 60 + Number(sec))
+      expect(stored()).toBe(String(Number(min) * 60 + Number(sec)))
     }
   })
 
@@ -62,11 +67,13 @@ describe('MaxOutField (E52)', () => {
       box('minutes').focus()
       keys('1230')
       fireEvent.change(box('minutes'), { target: { value: '' } })
-      expect(stored()).toBe(750) // it may only be retyped
+      expect(stored()).toBe('750') // it may only be retyped
       fireEvent.change(box('seconds'), { target: { value: '' } })
       box('seconds').focus()
       leave()
-      expect(stored()).toBeUndefined()
+      cleanup()
+      render(<Field />)
+      expect(stored()).toBe('none')
       cleanup()
     }
   })
@@ -76,6 +83,6 @@ describe('MaxOutField (E52)', () => {
     box('seconds').focus()
     keys('45')
     box('seconds').blur()
-    expect(stored()).toBe(45)
+    expect(stored()).toBe('45')
   })
 })
