@@ -354,3 +354,18 @@ test('MAX:30: one tap keeps the time on the clock in the video (E52)', async ({ 
     .click()
   await expect(page.getByLabel('Max Out seconds').first()).toHaveValue(/^[2-4]\d$/)
 })
+
+test('a play run left open for hours is paused where it was, not finished (E52)', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-01-09T09:00:00Z') })
+  await startP90X3(page)
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.clock.fastForward(61_000)
+  await expect(page.getByRole('heading', { name: /^Atlas Twist/ })).toBeVisible()
+  await page.clock.fastForward(12 * 3600_000)
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Atlas Twist/ })).toBeVisible()
+  expect(await savedMoves(page)).toEqual([])
+})

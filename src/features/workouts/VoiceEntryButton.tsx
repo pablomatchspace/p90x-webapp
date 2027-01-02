@@ -11,7 +11,7 @@ import {
   type VoiceSlot,
 } from '@/lib/workouts'
 import { isSpeaking, onSpeaking } from './audio'
-import { mainLabel, SECONDARY_LABELS } from './entryLabels'
+import { mainLabel, roundNumber, SECONDARY_LABELS } from './entryLabels'
 
 /**
  * E30 US-151: push-to-talk voice entry for the focus card, with an opt-in
@@ -168,11 +168,17 @@ export function VoiceEntryButton({
     const filled = slots.map(
       (slot) => (currentEntry?.rounds[slot.round]?.[slot.field] ?? null) !== null,
     )
-    const assignments = assignVoiceValues(parsed.values, slots, filled)
-    const wrong = mismatchedRound(parsed.values, slots)
+    // the athlete says the round the card shows; a "last round" move does not start at 1
+    const offset = roundNumber(current.exercise, 0) - 1
+    const values = parsed.values.map((v) =>
+      v.round === undefined ? v : { ...v, round: v.round - offset },
+    )
+    const assignments = assignVoiceValues(values, slots, filled)
+    const mismatch = mismatchedRound(values, slots)
+    const wrong = mismatch === null ? null : mismatch + offset
     if (assignments.length === 0) {
       if (wrong !== null) {
-        const shown = current.rounds.map((r) => r + 1).join(', ')
+        const shown = current.rounds.map((r) => roundNumber(current.exercise, r)).join(', ')
         setFeedback(
           `Heard “${heard}” — round ${wrong} isn’t on this card (round ${shown}); nothing logged.`,
         )
@@ -188,7 +194,7 @@ export function VoiceEntryButton({
         slot.field === 'reps' || secondary === undefined
           ? mainLabel(current.exercise)
           : SECONDARY_LABELS[secondary]
-      return `${current.rounds.length > 1 ? `R${slot.round + 1} ` : ''}${name} ${value}`
+      return `${current.rounds.length > 1 ? `R${roundNumber(current.exercise, slot.round)} ` : ''}${name} ${value}`
     })
     const skipped = wrong === null ? '' : ` Round ${wrong} isn’t on this card — skipped.`
     setFeedback(`Logged ${applied.join(' · ')}.${skipped}`)

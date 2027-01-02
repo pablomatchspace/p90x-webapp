@@ -82,7 +82,7 @@ test('the picker shows each program once and keeps one selected', async ({ page 
   expect(names.indexOf('INSANITY MAX:30, Ab Maximizer')).toBeLessThan(
     names.indexOf('INSANITY: Unhinged'),
   )
-  expect(names).toContain('Adds Pulse every Saturday and 10 to 15 minutes of abs')
+  expect(names).toContain('Adds Pulse on Saturdays and 10 to 15 minutes of abs')
   await page.getByRole('radio', { name: /P90X3/ }).click()
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
   await expect(page.getByRole('radio', { name: /P90X3/ })).toBeChecked()
@@ -170,11 +170,17 @@ test('MAX:30 Ab Maximizer: the Max Out time shows the last and the best one (E52
   await expect(time.getByText('Last 14:05 · best 14:05')).toBeVisible()
 
   // the whole time typed into the first box, and a second try behind it
-  await time.getByLabel('Max Out minutes').fill('12.30')
+  await time.getByLabel('Max Out minutes').pressSequentially('12.30')
   await expect(time.getByLabel('Max Out seconds')).toHaveValue('30')
-  await time.getByLabel('Max Out minutes').press('End')
-  await page.keyboard.type('15')
-  await expect(time.getByLabel('Max Out minutes')).toHaveValue('15')
+  await expect(time.getByLabel('Max Out minutes')).toHaveValue('12')
+  // cleared and left without leaving the field first: the time is gone, not half of it
+  await time.getByLabel('Max Out minutes').fill('')
+  await time.getByLabel('Max Out seconds').fill('')
+  await page.goto('#/schedule')
+  await page.goto('#/today')
+  await expect(time.getByLabel('Max Out seconds')).toHaveValue('')
+  await time.getByLabel('Max Out minutes').pressSequentially('1530')
+  await expect(time.getByLabel('Max Out seconds')).toHaveValue('30')
   await page.goto('#/rounds/live')
   await expect(page.getByRole('row', { name: 'Cardio Challenge 14:05 15:30 15:30' })).toBeVisible()
   await expect(page.getByText('Strength outcome')).toHaveCount(0)

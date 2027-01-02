@@ -140,14 +140,16 @@ export function skipPhase(state: PlaybackState, opts: PlaybackOpts, now: number)
  * E52: a tick for a player that runs next to a video. Each phase starts when the
  * one before it ended, not when the tick noticed it; so late ticks do not add up
  * to a delay, and a page that slept goes straight to where the video is now.
- * `finishedSteps`: the steps whose work ran out on the way.
+ * `finishedSteps`: the steps whose work ran out on the way. `overdueMs`: how long
+ * ago the sequence ended, 0 while it goes on.
  */
 export function catchUpPlayback(
   state: PlaybackState,
   opts: PlaybackOpts,
   now: number,
-): TickResult & { finishedSteps: number[] } {
+): TickResult & { finishedSteps: number[]; overdueMs: number } {
   let result: TickResult = { state, event: null }
+  let overdueMs = 0
   const finishedSteps: number[] = []
   for (;;) {
     const current = result.state
@@ -155,8 +157,9 @@ export function catchUpPlayback(
     if (current.endsAt === null || now < current.endsAt) break
     if (current.phase === 'work') finishedSteps.push(current.stepIndex)
     result = tickPlayback(current, opts, current.endsAt)
+    if (result.state === null) overdueMs = now - current.endsAt
   }
-  return { ...result, finishedSteps }
+  return { ...result, finishedSteps, overdueMs }
 }
 
 export interface PlaybackCue {

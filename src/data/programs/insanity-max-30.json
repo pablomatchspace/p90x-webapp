@@ -255,7 +255,7 @@
   ],
   "long": {
     "label": "Ab Maximizer",
-    "hint": "Adds Pulse every Saturday and 10 to 15 minutes of abs, up to three times a week.",
+    "hint": "Adds Pulse on Saturdays and 10 to 15 minutes of abs, up to three times a week.",
     "phases": ["Month 1", "Month 2"],
     "weeks": [
       {

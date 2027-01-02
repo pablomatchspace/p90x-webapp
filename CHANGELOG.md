@@ -22,7 +22,7 @@ that was actually shipped.
 - **Max Out time** for INSANITY MAX:30: tap "I maxed out" at your first break during play, or enter minutes and seconds in
   the log. The day and the log show your last and your best time, the round report your first, last and best.
 - **The play timer keeps up with the video.** When the phone slept or another app was open, play goes on where the video
-  is now, and the moves in between count as done.
+  is now, and the moves in between count as done. A run that was left open for hours is paused where it was.
 - DIG IN has the moves, rounds and rep targets of its 13 workouts for logging weights and reps. All INSANITY and MAX:30
   workouts on the calendars have a guided timeline; the Fit Test logs the reps of its eight moves.
 - The start screen shows a second calendar right after the program's first one. Programs with many optional workouts keep

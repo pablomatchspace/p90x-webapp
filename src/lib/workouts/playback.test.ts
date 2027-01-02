@@ -317,6 +317,7 @@ describe('catchUpPlayback — the page slept while the workout went on (E52)', (
       state: null,
       event: 'sequence-finished',
       finishedSteps: [2, 3],
+      overdueMs: 949_000,
     })
   })
 
@@ -333,6 +334,7 @@ describe('catchUpPlayback — the page slept while the workout went on (E52)', (
       state: s,
       event: null,
       finishedSteps: [],
+      overdueMs: 0,
     })
     const paused = pausePlayback(s, T0 + 10_000)
     expect(catchUpPlayback(paused, opts, T0 + 999_000).state).toBe(paused)

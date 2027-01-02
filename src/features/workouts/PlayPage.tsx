@@ -58,6 +58,9 @@ import { useAudioFeature } from './useAudioFeature'
 const ghostBtn =
   'rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 disabled:opacity-30 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
 
+/** A play run that ended this long before the page woke up was left, not finished (E52). */
+const ABANDONED_MS = 10 * 60_000
+
 /** The button that had the focus is gone with the summary; a stable function, so only once. */
 const focusOnShow = (heading: HTMLElement | null) => heading?.focus()
 
@@ -288,10 +291,14 @@ function PlayScreen({
   // tab-hidden/screen-off stays accurate via `endsAt`.
   useEffect(() => {
     if (playback === null || playback.pausedMs !== null || segments.length === 0) return
+    let awake = Date.now()
     const id = setInterval(() => {
       const now = Date.now()
       setNowTick(now)
       const result = catchUpPlayback(playback, opts, now)
+      // over for long while the page slept: left, not finished
+      if (result.overdueMs > ABANDONED_MS) return setPlayback(pausePlayback(playback, awake))
+      awake = now
       if (result.event !== null) {
         for (const step of result.finishedSteps) {
           if (isLastOfInstance(step)) markInstance(step, true)
@@ -530,13 +537,15 @@ function PlayScreen({
       ? (current?.seconds ?? 0)
       : Math.ceil(remainingMs(playback, nowTick) / 1000)
   const nextSeg = isRest ? segments[playback!.stepIndex + 1] : null
+  /** seconds into this move; time added with "+10 s" is not in the video */
+  const length = current?.seconds ?? 0
+  const worked = Math.min(
+    length,
+    Math.max(0, length + (playback?.extendedMs ?? 0) / 1000 - countdownSec),
+  )
   /** what the clock in the video shows, by the audio or else by the move and what is left of it */
   const videoClock = Math.floor(
-    (following
-      ? player.time
-      : (current?.at ?? 0) +
-        Math.max(0, (current?.seconds ?? 0) + (playback?.extendedMs ?? 0) / 1000 - countdownSec)) -
-      (timeline.clockStart ?? 0),
+    (following ? player.time : (current?.at ?? 0) + worked) - (timeline.clockStart ?? 0),
   )
 
   return (

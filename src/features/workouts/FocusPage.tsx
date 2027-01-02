@@ -457,7 +457,7 @@ export function FocusPage() {
         {prior !== undefined &&
         ((prior.reps ?? null) !== null || (prior.assist ?? null) !== null) ? (
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            Round {step.rounds[0]}: {prior.reps ?? '—'}
+            Round {roundNumber(exercise, step.rounds[0] - 1)}: {prior.reps ?? '—'}
             {exercise.secondary !== undefined
               ? ` · ${SECONDARY_LABELS[exercise.secondary]}: ${prior.assist ?? '—'}`
               : null}
