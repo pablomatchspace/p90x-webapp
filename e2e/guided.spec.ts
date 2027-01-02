@@ -183,7 +183,8 @@ test('a stop in the last minute keeps the moves, a reload on the summary the cor
   await expect(dock).toContainText(/34:0[5-9] \//)
   await page.getByRole('button', { name: 'Stop', exact: true }).click()
   await page.getByRole('button', { name: 'Start with audio' }).click()
-  await expect(dock).toContainText(/34:\d\d \//)
+  // with its length: the slider cannot move before that is known
+  await expect(dock).toContainText(/34:\d\d \/ 34:55/)
   await expect(page.getByText(/· 1 of \d+ moves done/)).toBeVisible()
 
   await page.getByLabel('Audio position').fill('2074')
