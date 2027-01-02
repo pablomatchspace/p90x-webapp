@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { emptyState } from '@/lib/shared'
 import { useWorkoutSessions } from '@/state/selectors'
@@ -56,13 +56,13 @@ describe('MaxOutField (E52)', () => {
       keys(min)
       box('seconds').focus()
       keys(sec)
-      box('seconds').blur()
+      act(() => box('seconds').blur())
       expect(stored()).toBe(String(Number(min) * 60 + Number(sec)))
     }
   })
 
   it('a cleared time is gone when the field is left or the page is closed, never half of it', () => {
-    for (const leave of [() => box('seconds').blur(), cleanup]) {
+    for (const leave of [() => act(() => box('seconds').blur()), cleanup]) {
       render(<Field />)
       box('minutes').focus()
       keys('1230')
@@ -82,7 +82,7 @@ describe('MaxOutField (E52)', () => {
     render(<Field />)
     box('seconds').focus()
     keys('45')
-    box('seconds').blur()
+    act(() => box('seconds').blur())
     expect(stored()).toBe('45')
   })
 })
