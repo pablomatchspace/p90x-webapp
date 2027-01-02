@@ -108,7 +108,8 @@ export function WorkoutAudioCard() {
           ) : null}
           {result.unknown.length > 0 ? (
             <p role="alert" className="text-rose-600 dark:text-rose-400">
-              No workout with this name: {result.unknown.join(', ')}
+              No workout with this name: {result.unknown.join(', ')}. If several programs have it,
+              put the program in front: &ldquo;DIG IN - Chest 1.mp3&rdquo;.
             </p>
           ) : null}
           {result.failed.length > 0 ? (

@@ -397,6 +397,7 @@ The table below is a snapshot; the **living record** is the story index
 | [E49 — Guided player for library workouts](epics/E49-guided-player.md)                | US-206 → US-208 | ✅ delivered |
 | [E50 — What comes next](epics/E50-next-program.md)                                    | US-209 → US-211 | ✅ delivered |
 | [E51 — PowerTracker: name and icon](epics/E51-powertracker.md)                        | US-212 → US-213 | ✅ delivered |
+| [E52 — INSANITY, MAX:30 and DIG IN](epics/E52-insanity-family.md)                     | US-214 → US-218 | ✅ delivered |
 
 E22/E24 carve an exception out of the §3 "Nutrition" non-goal: the excluded
 workbook nutrition _sheets_ stay excluded, but the app now derives calorie and

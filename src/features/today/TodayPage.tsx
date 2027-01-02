@@ -23,6 +23,7 @@ import { Chip } from '@/features/schedule/Chip'
 import { ProgramStatusBar } from '@/features/schedule/ProgramStatusBar'
 import { RescheduleSection } from '@/features/schedule/RescheduleSection'
 import { CompletionButtons } from '@/features/workouts/CompletionButtons'
+import { MaxOutField } from '@/features/workouts/MaxOutField'
 import { MediaLinks } from '@/features/workouts/MediaLinks'
 import {
   DAY_STATUS_LABELS,
@@ -49,8 +50,29 @@ function BonusAddOns({ day, suite }: { day: ProgramDay; suite: ProgramSuite }) {
     ...restOptions.map(getWorkout),
     ...workoutsFor(suite).filter((w) => w.style === 'bonus'),
   ]
-  const added = bonuses.filter((w) => sessions?.get(w.key) !== undefined)
-  const available = bonuses.filter((w) => sessions?.get(w.key) === undefined)
+  // "Not yet" takes an extra off the day again, also when a play run left its done list (E52)
+  const isAdded = ({ key }: { key: string }) => {
+    const s = sessions?.get(key)
+    return s !== undefined && !(s.completion === 'not-yet' && s.maxOut === undefined && !s.notes)
+  }
+  const added = bonuses.filter(isAdded)
+  const available = bonuses.filter((w) => !isAdded(w))
+  const heading = suite === 'gennext' ? 'Add a 5-minute bonus' : 'Add an optional workout'
+  const choices = (
+    <div className="mt-2 flex flex-wrap gap-2">
+      {available.map((w) => (
+        <button
+          key={w.key}
+          type="button"
+          onClick={() => setCompletionStatus(w.key, day.programDayId, 'yes')}
+          className="min-h-11 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+        >
+          + {w.name.replace('Bonus: ', '')}
+        </button>
+      ))}
+    </div>
+  )
+  // INSANITY has eighteen extras: a list that long stays folded (E52)
   return (
     <>
       {added.map((w) => (
@@ -63,21 +85,17 @@ function BonusAddOns({ day, suite }: { day: ProgramDay; suite: ProgramSuite }) {
       ))}
       {available.length > 0 ? (
         <Card>
-          <h2 className="text-sm font-semibold">
-            {suite === 'gennext' ? 'Add a 5-minute bonus' : 'Add an optional workout'}
-          </h2>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {available.map((w) => (
-              <button
-                key={w.key}
-                type="button"
-                onClick={() => setCompletionStatus(w.key, day.programDayId, 'yes')}
-                className="min-h-11 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
-              >
-                + {w.name.replace('Bonus: ', '')}
-              </button>
-            ))}
-          </div>
+          {bonuses.length > 12 ? (
+            <details>
+              <summary className="text-sm font-semibold">{heading}</summary>
+              {choices}
+            </details>
+          ) : (
+            <>
+              <h2 className="text-sm font-semibold">{heading}</h2>
+              {choices}
+            </>
+          )}
         </Card>
       ) : null}
     </>
@@ -159,6 +177,14 @@ function WorkoutCard({
             programDayId={day.programDayId}
             session={session}
           />
+          {def.maxOut ? (
+            <MaxOutField
+              workoutKey={workoutKey}
+              programDayId={day.programDayId}
+              date={day.date}
+              session={session}
+            />
+          ) : null}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {/* E16: guided play for completion workouts with an authored timeline */}
             {hasTimeline(workoutKey) ? (

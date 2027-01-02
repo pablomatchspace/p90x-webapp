@@ -419,3 +419,13 @@ Post-v1.0.0. Full write-up: [`docs/epics/E50-next-program.md`](../epics/E50-next
 - ✅ US-213 · Documentation and repository (S, P0)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E51-powertracker.md`](../epics/E51-powertracker.md).
+
+## E52 — INSANITY, INSANITY MAX:30 and DIG IN
+
+- ✅ US-214 · DIG IN (L, P0)
+- ✅ US-215 · INSANITY with its Fit Test (L, P0)
+- ✅ US-216 · INSANITY MAX:30, two calendars, schema v20 (L, P0)
+- ✅ US-217 · Max Out time (M, P1)
+- ✅ US-218 · E2E, visual baselines & release (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E52-insanity-family.md`](../epics/E52-insanity-family.md).

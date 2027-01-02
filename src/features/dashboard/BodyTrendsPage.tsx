@@ -104,7 +104,7 @@ function currentPhaseWindow(
   for (const day of schedule.days) {
     if (day.kind !== 'program') continue
     if (compareISO(day.date, today) > 0) break
-    phase = day.phase
+    phase = day.phase ?? phase // a recovery week can stand between two phases
   }
   if (phase === null) return null
   const dates = schedule.days

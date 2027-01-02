@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getTemplate, getWorkout, LIBRARY, LIBRARY_SUITES } from '@/lib/shared'
+import { getWorkout, LIBRARY, LIBRARY_SUITES } from '@/lib/shared'
 import { getTimeline, hasTimeline } from '../index'
 import { libraryTimelines, VIDEO_SPECS } from './index'
 
@@ -11,7 +11,8 @@ const seconds = (time: string) => {
 
 describe('library timelines', () => {
   it.each(LIBRARY_SUITES)('%s: every scheduled workout can be logged or played', (suite) => {
-    const keys = new Set(getTemplate({ suite, variant: 'standard' }).flatMap((d) => d.workouts))
+    const { template, long } = LIBRARY[suite]
+    const keys = new Set([...template, ...(long?.template ?? [])].flatMap((d) => d.workouts))
     const neither = [...keys].filter(
       (key) => getWorkout(key).style === 'completion' && !hasTimeline(key),
     )

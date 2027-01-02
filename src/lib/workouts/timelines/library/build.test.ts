@@ -62,6 +62,11 @@ describe('videoTimeline', () => {
     expect(ids).toEqual(['warm-up-side-lunge', 'side-lunge', 'side-lunge'])
   })
 
+  it('knows where the clock shown in the video starts (E52)', () => {
+    expect(timeline.clockStart).toBeUndefined()
+    expect(videoTimeline('x3-cvx', { ...SPEC, clock: '00:15' }).clockStart).toBe(15)
+  })
+
   it('takes name and source from the program', () => {
     expect(timeline).toMatchObject({
       workoutKey: 'x3-cvx',

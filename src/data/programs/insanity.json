@@ -1,0 +1,371 @@
+{
+  "id": "insanity",
+  "label": "INSANITY",
+  "trainer": "Shaun T",
+  "hint": "Max interval cardio without equipment, with a Fit Test every two weeks.",
+  "rolling": false,
+  "phases": ["Month 1", "Month 2"],
+  "workouts": [
+    {
+      "key": "ins-fit-test",
+      "name": "Fit Test",
+      "group": "Fit Test",
+      "style": "strength",
+      "minutes": 27,
+      "effort": "hiit",
+      "blocks": [
+        {
+          "name": "One minute each",
+          "rounds": 1,
+          "moves": [
+            "Switch Kick|reps",
+            "Power Jack|reps",
+            "Power Knee|reps",
+            "Power Jump|reps",
+            "Globe Jump|reps",
+            "Suicide Jump|reps",
+            "Push-Up Jack|reps",
+            "Low Plank Oblique|reps"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ins-plyo-circuit",
+      "name": "Plyometric Cardio Circuit",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 43,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-power-resistance",
+      "name": "Cardio Power & Resistance",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 40,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pure-cardio",
+      "name": "Pure Cardio",
+      "group": "Month 1",
+      "style": "completion",
+      "minutes": 39,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-recovery",
+      "name": "Cardio Recovery",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 34,
+      "effort": "mobility"
+    },
+    {
+      "key": "ins-cardio-abs",
+      "name": "Cardio Abs",
+      "group": "Abs",
+      "style": "completion",
+      "minutes": 18,
+      "effort": "circuit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "ins-core-balance",
+      "name": "Core Cardio & Balance",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 38,
+      "effort": "cardio"
+    },
+    {
+      "key": "ins-max-circuit",
+      "name": "Max Interval Circuit",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 61,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-max-plyo",
+      "name": "Max Interval Plyo",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 56,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-max-conditioning",
+      "name": "Max Cardio Conditioning",
+      "group": "Month 2",
+      "style": "completion",
+      "minutes": 49,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-max-recovery",
+      "name": "Max Recovery",
+      "group": "Recovery",
+      "style": "completion",
+      "minutes": 48,
+      "effort": "mobility"
+    },
+    {
+      "key": "ins-fast-furious",
+      "name": "Fast & Furious",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 22,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-fast-furious-abs",
+      "name": "Fast & Furious Abs",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 14,
+      "effort": "circuit"
+    },
+    {
+      "key": "ins-sanity-check",
+      "name": "Sanity Check",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 27,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-max-sports",
+      "name": "MAX Interval Sports Training",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 55,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-insane-abs",
+      "name": "Insane Abs",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 34,
+      "effort": "circuit",
+      "gear": ["mat"]
+    },
+    {
+      "key": "ins-upper-weights",
+      "name": "Upper Body Weight Training",
+      "group": "Deluxe",
+      "style": "bonus",
+      "minutes": 49,
+      "effort": "strength",
+      "gear": ["dumbbells"]
+    },
+    {
+      "key": "ins-pro-abs-core",
+      "name": "PRO Team: Abs & Core",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 20,
+      "effort": "circuit"
+    },
+    {
+      "key": "ins-pro-9-10",
+      "name": "PRO Team: Round 9/10",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 31,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-12",
+      "name": "PRO Team: Round 12",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 33,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-13",
+      "name": "PRO Team: Round 13",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 29,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-14",
+      "name": "PRO Team: Round 14",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 31,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-15",
+      "name": "PRO Team: Round 15",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 29,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-16",
+      "name": "PRO Team: Round 16",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 28,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-17-42",
+      "name": "PRO Team: Round 17 & 42",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 35,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-19",
+      "name": "PRO Team: Round 19",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 46,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-20",
+      "name": "PRO Team: Round 20",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 45,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-21",
+      "name": "PRO Team: Round 21",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 46,
+      "effort": "hiit"
+    },
+    {
+      "key": "ins-pro-22",
+      "name": "PRO Team: Round 22",
+      "group": "PRO Team",
+      "style": "bonus",
+      "minutes": 46,
+      "effort": "hiit"
+    }
+  ],
+  "weeks": [
+    {
+      "phase": 1,
+      "days": [
+        "ins-fit-test",
+        "ins-plyo-circuit",
+        "ins-power-resistance",
+        "ins-recovery",
+        "ins-pure-cardio",
+        "ins-plyo-circuit",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "ins-power-resistance",
+        "ins-pure-cardio",
+        "ins-plyo-circuit",
+        "ins-recovery",
+        "ins-power-resistance",
+        ["ins-pure-cardio", "ins-cardio-abs"],
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        "ins-fit-test",
+        "ins-plyo-circuit",
+        ["ins-pure-cardio", "ins-cardio-abs"],
+        "ins-recovery",
+        "ins-power-resistance",
+        "ins-plyo-circuit",
+        "rest"
+      ]
+    },
+    {
+      "phase": 1,
+      "days": [
+        ["ins-pure-cardio", "ins-cardio-abs"],
+        "ins-power-resistance",
+        "ins-plyo-circuit",
+        "ins-recovery",
+        ["ins-pure-cardio", "ins-cardio-abs"],
+        "ins-plyo-circuit",
+        "rest"
+      ]
+    },
+    {
+      "recovery": true,
+      "days": [
+        "ins-core-balance",
+        "ins-core-balance",
+        "ins-core-balance",
+        "ins-core-balance",
+        "ins-core-balance",
+        "ins-core-balance",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        ["ins-fit-test", "ins-max-circuit"],
+        "ins-max-plyo",
+        "ins-max-conditioning",
+        "ins-max-recovery",
+        "ins-max-circuit",
+        "ins-max-plyo",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "ins-max-conditioning",
+        "ins-max-circuit",
+        "ins-max-plyo",
+        "ins-max-recovery",
+        ["ins-max-conditioning", "ins-cardio-abs"],
+        "ins-core-balance",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        ["ins-fit-test", "ins-max-circuit"],
+        "ins-max-plyo",
+        ["ins-max-conditioning", "ins-cardio-abs"],
+        "ins-max-recovery",
+        "ins-max-circuit",
+        "ins-core-balance",
+        "rest"
+      ]
+    },
+    {
+      "phase": 2,
+      "days": [
+        "ins-max-plyo",
+        ["ins-max-conditioning", "ins-cardio-abs"],
+        "ins-max-circuit",
+        "ins-core-balance",
+        "ins-max-plyo",
+        ["ins-max-conditioning", "ins-cardio-abs"],
+        "ins-fit-test"
+      ]
+    }
+  ]
+}

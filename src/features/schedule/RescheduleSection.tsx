@@ -152,8 +152,11 @@ export function RescheduleSection({ day }: { day: ScheduleDay }) {
                   there?.kind === 'program' &&
                   here.phase !== there.phase ? (
                     <p className="text-amber-700 dark:text-amber-400">
-                      Heads up: this swap crosses phases ({phaseLabel(schedule.program, here.phase)}{' '}
-                      ↔ {phaseLabel(schedule.program, there.phase)}).
+                      Heads up: this swap crosses phases (
+                      {[here, there]
+                        .map((d) => phaseLabel(schedule.program, d.phase) ?? 'Recovery week')
+                        .join(' ↔ ')}
+                      ).
                     </p>
                   ) : null}
                 </>

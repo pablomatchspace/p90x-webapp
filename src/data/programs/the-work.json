@@ -133,7 +133,8 @@
       "group": "Range & Repair",
       "style": "completion",
       "minutes": 22,
-      "effort": "mobility"
+      "effort": "mobility",
+      "gear": ["sliders", "mat"]
     },
     {
       "key": "tw-w2d1",

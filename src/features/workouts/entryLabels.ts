@@ -15,6 +15,10 @@ export function mainLabel(exercise: CatalogExercise): string {
   return exercise.name.includes('(rounds)') ? 'rounds' : 'reps'
 }
 
+/** The round a set belongs to, as the program counts it. */
+export const roundNumber = (exercise: CatalogExercise, round: number): number =>
+  (exercise.firstRound ?? 1) + round
+
 export function fieldAria(
   exercise: CatalogExercise,
   round: number,
@@ -24,7 +28,7 @@ export function fieldAria(
   const name = field === 'reps' || kind === undefined ? mainLabel(exercise) : SECONDARY_LABELS[kind]
   return exercise.rounds === 1
     ? `${exercise.name} ${name}`
-    : `${exercise.name} round ${round + 1} ${name}`
+    : `${exercise.name} round ${roundNumber(exercise, round)} ${name}`
 }
 
 /** One set as shown in hints and records: "22.5 × 9", "14 reps", "45 s". */

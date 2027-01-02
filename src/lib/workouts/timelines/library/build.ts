@@ -11,6 +11,8 @@ export interface VideoSpec {
   length: string
   /** where the last move ends, mm:ss */
   end: string
+  /** where the clock shown in the video stands at 0:00, mm:ss (INSANITY MAX:30) */
+  clock?: string
   sections: {
     name: string
     /** "mm:ss Name", "mm:ss-mm:ss Name" when a pause follows, and "… | cue" */
@@ -103,6 +105,7 @@ export function videoTimeline(workoutKey: string, spec: VideoSpec): PlayTimeline
     title: getWorkout(workoutKey).name,
     source: `docs/requirements/programs/${suite}.md`,
     segments,
+    ...(spec.clock !== undefined ? { clockStart: clock(spec.clock) } : {}),
     loggedExerciseIds: [
       ...new Set(
         segments

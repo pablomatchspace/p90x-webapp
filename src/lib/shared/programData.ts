@@ -38,6 +38,8 @@ export interface CatalogExercise {
   block?: string
   /** E43: target reps per round, from the program's own sheet */
   targets?: number[]
+  /** E52: the block's round of the first set, when that is not round 1 */
+  firstRound?: number
   /** E43: false = never apply the two-round drop penalty (D11) */
   penalty?: false
 }
@@ -62,6 +64,8 @@ export interface WorkoutDef {
   effort?: Effort
   /** absent = the program's sources name no gear */
   gear?: string[]
+  /** E52: a session of this workout can hold the time of the first break (`session.maxOut`) */
+  maxOut?: true
   /** E43: set on a progress track that spans several workouts (see progressTracksFor) */
   members?: string[]
 }

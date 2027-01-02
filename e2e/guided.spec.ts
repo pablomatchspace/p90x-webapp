@@ -323,3 +323,49 @@ test('a workout that is a choice on a rest day can be played on it', async ({ pa
   await expect(page.getByText('Play mode · Week 1')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })
+
+test('MAX:30: one tap keeps the time on the clock in the video (E52)', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-05T09:00:00Z') })
+  await page.goto('#/start')
+  await page.getByLabel('Start date').fill('2026-01-05')
+  await page.getByRole('radio', { name: /^INSANITY MAX:30 8 weeks/ }).click()
+  await page.getByRole('button', { name: 'Start program' }).click()
+  await page.getByRole('link', { name: 'Play workout' }).click()
+  const maxOut = page.getByRole('button', { name: 'I maxed out' })
+  await expect(maxOut).toHaveCount(0) // not before the start
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.clock.fastForward(20_000)
+  await maxOut.click()
+  // the first move starts on the video's own clock at 0:00, the file is 31 s further by then
+  await expect(page.getByText(/^Maxed out at 0:2\d$/)).toBeVisible() // the clock also runs by itself
+  await page.getByRole('button', { name: 'Undo' }).click() // a double tap changes nothing
+  await expect(page.getByText(/^Maxed out at 0:2\d$/)).toBeVisible()
+  await page.clock.fastForward(1_500)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByText('Maxed out at')).toHaveCount(0)
+  // the phone slept for two minutes: the timer goes on where the video is
+  await page.clock.fastForward(120_000)
+  await maxOut.click()
+  await expect(page.getByText(/^Maxed out at 2:[2-4]\d$/)).toBeVisible()
+  await page
+    .getByRole('link', { name: 'Back to Today' })
+    .or(page.getByRole('link', { name: 'Exit' }))
+    .first()
+    .click()
+  await expect(page.getByLabel('Max Out seconds').first()).toHaveValue(/^[2-4]\d$/)
+})
+
+test('a play run left open for hours is paused where it was, not finished (E52)', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-01-09T09:00:00Z') })
+  await startP90X3(page)
+  await page.goto(CVX)
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.clock.fastForward(61_000)
+  await expect(page.getByRole('heading', { name: /^Atlas Twist/ })).toBeVisible()
+  await page.clock.fastForward(12 * 3600_000)
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Atlas Twist/ })).toBeVisible()
+  expect(await savedMoves(page)).toEqual([])
+})

@@ -3,12 +3,14 @@ import { Link, useParams } from 'react-router-dom'
 import { Card, Page } from '@/components/Page'
 import { NoProgramCard } from '@/components/NoProgramCard'
 import { formatFixed, fractionToPercent, kgToUnit } from '@/lib/body'
-import { formatLong, programLabel, todayISO } from '@/lib/shared'
+import { formatLong, programLabel, progressTracksFor, todayISO, workoutsFor } from '@/lib/shared'
 import {
   archivedRoundData,
   buildRoundReport,
   liveRoundData,
+  maxOutTimes,
   type BodyOutcomeKey,
+  type RoundData,
   type RoundReport,
 } from '@/lib/rounds'
 import { formatScore } from '@/lib/workouts'
@@ -20,6 +22,7 @@ import {
   type BodyMetric,
 } from '@/features/dashboard/bodyMetrics'
 import { RoundCompareSection, type CompareCandidate } from '@/features/rounds/RoundCompareSection'
+import { mmss } from '@/features/workouts/timerUtils'
 import { useFeature, useSettings } from '@/state/selectors'
 import { useStore } from '@/state/store'
 
@@ -158,6 +161,43 @@ function AdherenceOutcomeCard({ report }: { report: RoundReport }) {
           </div>
         ))}
       </div>
+    </Card>
+  )
+}
+
+/** E52: INSANITY MAX:30 measures progress by the time of the first break. */
+function MaxOutCard({ data }: { data: RoundData }) {
+  const rows = workoutsFor(data.program.suite).flatMap((w) => {
+    const times = maxOutTimes([data], w.key).map((t) => t.seconds)
+    return times.length === 0 ? [] : [{ key: w.key, name: w.name, times }]
+  })
+  if (rows.length === 0) return null
+  return (
+    <Card>
+      <h2 className="font-semibold">Max Out times</h2>
+      <table className="mt-3 w-full text-sm">
+        <thead>
+          <tr className="text-left text-xs text-zinc-500 dark:text-zinc-400">
+            {['Workout', 'First', 'Last', 'Best'].map((name) => (
+              <th key={name} className="py-1.5 pr-2 font-medium">
+                {name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ key, name, times }) => (
+            <tr key={key} className="border-t border-zinc-100 dark:border-zinc-800">
+              <td className="py-1.5 pr-2 font-medium">{name}</td>
+              {[times[0], times[times.length - 1], Math.max(...times)].map((seconds, i) => (
+                <td key={i} className="py-1.5 pr-2 tabular-nums">
+                  {mmss(seconds)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </Card>
   )
 }
@@ -389,7 +429,10 @@ export function RoundReportPage() {
       ) : null}
       <AdherenceOutcomeCard report={report} />
       <BodyOutcomeCard report={report} metrics={metrics} units={settings.units} />
-      <StrengthOutcomeCard report={report} />
+      <MaxOutCard data={data} />
+      {progressTracksFor(data.program.suite).length > 0 ? (
+        <StrengthOutcomeCard report={report} />
+      ) : null}
       {sameSuite.length > 0 ? (
         <RoundCompareSection
           currentLabel={live ? 'Current round' : (archived?.label ?? 'This round')}

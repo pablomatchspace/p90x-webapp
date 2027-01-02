@@ -7,6 +7,7 @@ import { setSessionNotes } from '@/state/actions'
 import { useSettings, useWorkoutSessions } from '@/state/selectors'
 import { hasTimeline } from '@/lib/workouts'
 import { CompletionButtons } from './CompletionButtons'
+import { MaxOutField } from './MaxOutField'
 
 /**
  * Cardio-style session list (US-044): one row per scheduled occurrence with
@@ -62,6 +63,14 @@ export function CompletionLog({
                 ) : null}
               </div>
             </div>
+            {def.maxOut ? (
+              <MaxOutField
+                workoutKey={def.key}
+                programDayId={day.programDayId}
+                date={day.date}
+                session={session}
+              />
+            ) : null}
             <input
               type="text"
               aria-label={`Notes for ${formatLong(day.date)}`}

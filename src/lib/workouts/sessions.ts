@@ -88,6 +88,8 @@ export function cleanupSession(logs: WorkoutLogs, workoutKey: string, programDay
     Object.keys(session.entries ?? {}).length === 0 &&
     (session.notes === undefined || session.notes.trim() === '') &&
     (session.annotation === undefined || session.annotation.trim() === '') &&
+    session.maxOut === undefined &&
+    !Object.values(session.exerciseDone ?? {}).includes(true) &&
     session.completed === undefined &&
     (session.completion === undefined || session.completion === 'not-yet')
   if (empty) {

@@ -4,7 +4,7 @@ import { earlierValue, type EarlierSessions } from '@/lib/rounds'
 import type { ProgramDay } from '@/lib/schedule'
 import type { Session } from '@/lib/shared'
 import { setRoundValue } from '@/state/actions'
-import { fieldAria, mainLabel, SECONDARY_LABELS } from './entryLabels'
+import { fieldAria, mainLabel, roundNumber, SECONDARY_LABELS } from './entryLabels'
 import { NumberField } from './NumberField'
 
 /**
@@ -78,7 +78,7 @@ export function RoundInputs({
             <div key={round}>
               {exercise.rounds > 1 || target !== undefined ? (
                 <p className={`mb-1 text-[10px] font-semibold tracking-wide uppercase ${verdict}`}>
-                  Round {round + 1}
+                  Round {roundNumber(exercise, round)}
                   {target !== undefined ? ` · ${target} reps` : null}
                 </p>
               ) : null}

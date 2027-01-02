@@ -30,6 +30,8 @@ export interface PlayTimeline {
   title: string
   source: string
   segments: PlaySegment[]
+  /** E52: second of the video at which the clock shown in it starts */
+  clockStart?: number
   /** exerciseIds tracked done/skipped (Q21c); authored explicitly per timeline */
   loggedExerciseIds: string[]
 }

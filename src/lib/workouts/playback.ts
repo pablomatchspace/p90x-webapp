@@ -13,6 +13,8 @@ export interface PlaybackState {
   stepIndex: number
   endsAt: number | null
   pausedMs: number | null
+  /** by how much this phase was made longer (+10 s) */
+  extendedMs?: number
 }
 
 export interface PlaybackOpts {
@@ -59,8 +61,9 @@ export function resumePlayback(state: PlaybackState, now: number): PlaybackState
 
 /** +N ms onto whichever phase is counting — running or paused. */
 export function extendPlayback(state: PlaybackState, ms: number): PlaybackState {
-  if (state.pausedMs !== null) return { ...state, pausedMs: state.pausedMs + ms }
-  if (state.endsAt !== null) return { ...state, endsAt: state.endsAt + ms }
+  const extendedMs = (state.extendedMs ?? 0) + ms
+  if (state.pausedMs !== null) return { ...state, pausedMs: state.pausedMs + ms, extendedMs }
+  if (state.endsAt !== null) return { ...state, endsAt: state.endsAt + ms, extendedMs }
   return state
 }
 
@@ -131,6 +134,32 @@ export function tickPlayback(state: PlaybackState, opts: PlaybackOpts, now: numb
 export function skipPhase(state: PlaybackState, opts: PlaybackOpts, now: number): TickResult {
   const running = state.pausedMs === null ? state : resumePlayback(state, now)
   return tickPlayback({ ...running, endsAt: now }, opts, now)
+}
+
+/**
+ * E52: a tick for a player that runs next to a video. Each phase starts when the
+ * one before it ended, not when the tick noticed it; so late ticks do not add up
+ * to a delay, and a page that slept goes straight to where the video is now.
+ * `finishedSteps`: the steps whose work ran out on the way. `overdueMs`: how long
+ * ago the sequence ended, 0 while it goes on.
+ */
+export function catchUpPlayback(
+  state: PlaybackState,
+  opts: PlaybackOpts,
+  now: number,
+): TickResult & { finishedSteps: number[]; overdueMs: number } {
+  let result: TickResult = { state, event: null }
+  let overdueMs = 0
+  const finishedSteps: number[] = []
+  for (;;) {
+    const current = result.state
+    if (current === null || current.pausedMs !== null) break
+    if (current.endsAt === null || now < current.endsAt) break
+    if (current.phase === 'work') finishedSteps.push(current.stepIndex)
+    result = tickPlayback(current, opts, current.endsAt)
+    if (result.state === null) overdueMs = now - current.endsAt
+  }
+  return { ...result, finishedSteps, overdueMs }
 }
 
 export interface PlaybackCue {

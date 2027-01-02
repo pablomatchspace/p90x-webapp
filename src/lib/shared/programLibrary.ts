@@ -1,4 +1,7 @@
 import bodyBeast from '@/data/programs/body-beast.json'
+import digIn from '@/data/programs/dig-in.json'
+import insanity from '@/data/programs/insanity.json'
+import insanityMax30 from '@/data/programs/insanity-max-30.json'
 import insanityUnhinged from '@/data/programs/insanity-unhinged.json'
 import liift4 from '@/data/programs/liift4.json'
 import liiftMore from '@/data/programs/liift-more.json'
@@ -29,12 +32,18 @@ export const LIBRARY_SUITES = [
   'liift-more',
   'speed-train',
   'the-work',
+  'insanity',
+  'insanity-max-30',
   'insanity-unhinged',
+  'dig-in',
 ] as const
 export type LibrarySuite = (typeof LIBRARY_SUITES)[number]
 
-/** Programs whose official material has a second, longer calendar (E47). */
-export const LONG_SUITES = ['insanity-unhinged'] as const satisfies readonly LibrarySuite[]
+/** Programs whose official material has a second calendar: longer (E47) or with more in it (E52). */
+export const LONG_SUITES = [
+  'insanity-max-30',
+  'insanity-unhinged',
+] as const satisfies readonly LibrarySuite[]
 export type LongSuite = (typeof LONG_SUITES)[number]
 
 /** How hard a session is — picks the MET value for the energy estimate (nutrition/energy). */
@@ -48,7 +57,7 @@ export interface ProgramBlock {
   reps?: number[]
   /** all sets of one move before the next; default is a circuit (every move, then the next set) */
   straight?: boolean
-  /** "Name" = reps × weight, "Name|reps" = bodyweight, "Name|sec" = hold; "|2" = fewer sets than the block */
+  /** "Name" = reps × weight, "Name|reps" = bodyweight, "Name|sec" = hold; "|2" = fewer sets than the block, "|last" = they are in its last rounds */
   moves: string[]
 }
 
@@ -71,14 +80,17 @@ export interface ProgramFile {
     effort: Effort
     gear?: string[]
     blocks?: ProgramBlock[]
+    /** E52: the program asks for the time of the first break */
+    maxOut?: true
   }[]
   weeks: ProgramWeek[]
-  /** E47: the longer calendar of a program in LONG_SUITES, stored as variant `long` */
-  long?: { label: string; phases?: string[]; weeks: ProgramWeek[] }
+  /** E47: the second calendar of a program in LONG_SUITES, stored as variant `long` */
+  long?: { label: string; hint?: string; phases?: string[]; weeks: ProgramWeek[] }
 }
 
 export interface ProgramWeek {
-  phase?: number
+  /** one per day when the phase changes inside the week (E52) */
+  phase?: number | number[]
   recovery?: boolean
   days: (string | string[])[]
 }
@@ -91,7 +103,7 @@ export interface LibraryProgram extends Pick<
   restOptions: string[]
   workouts: WorkoutDef[]
   template: TemplateDay[]
-  long?: { label: string; phases: string[]; template: TemplateDay[] }
+  long?: { label: string; hint?: string; phases: string[]; template: TemplateDay[] }
 }
 
 /** The library's own rest day; P90X's `rest` offers X Stretch. */
@@ -111,6 +123,8 @@ export function expandBlocks(
   const focusOrder: [string, number][] = []
   const used = new Map<string, number>()
   for (const block of blocks) {
+    /** the block's round in which a move has its first set */
+    const from = new Map<string, number>()
     const rows = block.moves.map((move): CatalogExercise => {
       const [base, ...tags] = move.split('|')
       const timed = tags.includes('sec')
@@ -121,8 +135,11 @@ export function expandBlocks(
       // the same move twice in one workout: its second row gets its own id
       const name = nth === 1 ? plain : `${base} (${nth})${timed ? ' (sec)' : ''}`
       const secondary = timed ? undefined : tags.includes('reps') ? 'mod' : 'weight'
+      const id = slug(name)
+      const first = tags.includes('last') ? block.rounds - rounds : 0
+      from.set(id, first)
       return {
-        id: slug(name),
+        id,
         name,
         rounds,
         ...(secondary !== undefined ? { secondary } : {}),
@@ -130,7 +147,10 @@ export function expandBlocks(
         labels: Array.from({ length: rounds }, (_, i) => ({ main: `R${i + 1}` })),
         block: block.name,
         penalty: false,
-        ...(block.reps !== undefined && !timed ? { targets: block.reps.slice(0, rounds) } : {}),
+        ...(first > 0 ? { firstRound: first + 1 } : {}),
+        ...(block.reps !== undefined && !timed
+          ? { targets: block.reps.slice(first, first + rounds) }
+          : {}),
       }
     })
     exercises.push(...rows)
@@ -138,7 +158,8 @@ export function expandBlocks(
       Array.from({ length: e.rounds }, (_, r): [string, number] => [e.id, r]),
     )
     // a stable sort by round turns "all sets of a move" into circuit order
-    focusOrder.push(...(block.straight === true ? pairs : pairs.sort((a, b) => a[1] - b[1])))
+    const turn = ([id, r]: [string, number]) => r + (from.get(id) ?? 0)
+    focusOrder.push(...(block.straight === true ? pairs : pairs.sort((a, b) => turn(a) - turn(b))))
   }
   return { exercises, focusOrder }
 }
@@ -148,7 +169,7 @@ function expandWeeks(weeks: ProgramWeek[]): TemplateDay[] {
     week.days.map((day, d) => ({
       day: w * 7 + d + 1,
       week: w + 1,
-      phase: week.phase ?? null,
+      phase: (Array.isArray(week.phase) ? week.phase[d] : week.phase) ?? null,
       recovery: week.recovery === true,
       workouts: [day].flat().map((key) => (key === 'rest' ? REST_DAY.key : key)),
     })),
@@ -174,6 +195,7 @@ export function expandProgram(file: ProgramFile): LibraryProgram {
       ? {
           long: {
             label: file.long.label,
+            hint: file.long.hint,
             phases: file.long.phases ?? [],
             template: expandWeeks(file.long.weeks),
           },
@@ -193,7 +215,10 @@ export const LIBRARY_FILES = {
   'liift-more': liiftMore,
   'speed-train': speedTrain,
   'the-work': theWork,
+  insanity,
+  'insanity-max-30': insanityMax30,
   'insanity-unhinged': insanityUnhinged,
+  'dig-in': digIn,
 } as unknown as Record<LibrarySuite, ProgramFile>
 
 export const LIBRARY = Object.fromEntries(

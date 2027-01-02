@@ -39,4 +39,16 @@ describe('matchAudioFile', () => {
     expect(matchAudioFile('Rest.mp3', 'p90x')).toBeNull()
     expect(matchAudioFile('.mp3', 'p90x')).toBeNull()
   })
+
+  it('a program name in front decides between programs with the same workout names (E52)', () => {
+    // both have a Chest 1
+    expect(matchAudioFile('DIG IN - Chest 1.mp3', 'max-built')).toBe('dig-chest-1')
+    expect(matchAudioFile('MAX BUILT - Chest 1.mp3', 'dig-in')).toBe('mb-chest-1')
+    expect(matchAudioFile('DIG IN - Chest 1.mp3', 'p90x')).toBe('dig-chest-1')
+    // without it: the running program's, and no guess when none of the two is running
+    expect(matchAudioFile('Chest 1.mp3', 'max-built')).toBe('mb-chest-1')
+    expect(matchAudioFile('Chest 1.mp3', 'p90x')).toBeNull()
+    expect(matchAudioFile('INSANITY MAX 30 - Ab Attack 10 (1).mp3', 'p90x')).toBe('m30-ab-attack')
+    expect(matchAudioFile('INSANITY - Unhinged - Game Day.mp3', 'insanity')).toBe('iu-game-day')
+  })
 })

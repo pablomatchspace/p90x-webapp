@@ -127,3 +127,21 @@ describe('Generation Next bonus add-ons never count (E33 U165)', () => {
     ).toBe('missed')
   })
 })
+
+describe('the streak on a day that is not over (E52)', () => {
+  const schedule = materialize({ suite: 'insanity-max-30', variant: 'standard' }, '2026-01-05', [])
+  const done = (programDayId: string) => ({ programDayId, completion: 'yes' as const })
+  const index = indexSessions({
+    'm30-cardio-challenge': { sessions: [done('d001')] },
+    'm30-tabata-power': { sessions: [done('d002'), { programDayId: 'd004', maxOut: 754 }] },
+    'm30-sweat-intervals': { sessions: [done('d003')] },
+  })
+
+  it('goes on while today is started, and ends when the day stayed unfinished', () => {
+    expect(computeAdherence(schedule, index, [], '2026-01-08')).toMatchObject({
+      currentStreak: 3,
+      partial: 1,
+    })
+    expect(computeAdherence(schedule, index, [], '2026-01-09').currentStreak).toBe(0)
+  })
+})
