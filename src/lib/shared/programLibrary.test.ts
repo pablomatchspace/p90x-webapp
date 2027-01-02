@@ -187,6 +187,7 @@ describe('library calendars (E43, golden master vs the official calendars)', () 
     ['insanity-max-30', 56],
     ['insanity-unhinged', 50],
     ['dig-in', 30],
+    ['performance-academy', 28],
   ] as const)('%s runs %i days', (suite, days) => {
     expect(getTemplate(ref(suite))).toHaveLength(days)
   })
@@ -503,6 +504,27 @@ describe('INSANITY, INSANITY MAX:30 and DIG IN (E52, golden master vs the offici
       'The Dig',
     ])
     expect(phaseLabel(program, 3)).toBe('Built Different')
+  })
+})
+
+describe('Performance Academy (E53)', () => {
+  it('repeats its six workouts for four weeks, in the order of the series, then a rest day', () => {
+    const template = getTemplate(ref('performance-academy'))
+    const week = [
+      'Full Body Strength 1',
+      'Speed & Power 1',
+      'Momentum & Control 1',
+      'Full Body Strength 2',
+      'Speed & Power 2',
+      'Momentum & Control 2',
+      'Rest',
+    ]
+    expect(template.map((d) => d.workouts.map((k) => getWorkout(k).name).join(' + '))).toEqual([
+      ...week,
+      ...week,
+      ...week,
+      ...week,
+    ])
   })
 })
 

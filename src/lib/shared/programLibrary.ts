@@ -8,6 +8,7 @@ import liiftMore from '@/data/programs/liift-more.json'
 import maxBuilt from '@/data/programs/max-built.json'
 import p90x2 from '@/data/programs/p90x2.json'
 import p90x3 from '@/data/programs/p90x3.json'
+import performanceAcademy from '@/data/programs/performance-academy.json'
 import speedTrain from '@/data/programs/speed-train.json'
 import tenMaxBuilt from '@/data/programs/ten-max-built.json'
 import theWork from '@/data/programs/the-work.json'
@@ -36,6 +37,7 @@ export const LIBRARY_SUITES = [
   'insanity-max-30',
   'insanity-unhinged',
   'dig-in',
+  'performance-academy',
 ] as const
 export type LibrarySuite = (typeof LIBRARY_SUITES)[number]
 
@@ -219,6 +221,7 @@ export const LIBRARY_FILES = {
   'insanity-max-30': insanityMax30,
   'insanity-unhinged': insanityUnhinged,
   'dig-in': digIn,
+  'performance-academy': performanceAcademy,
 } as unknown as Record<LibrarySuite, ProgramFile>
 
 export const LIBRARY = Object.fromEntries(

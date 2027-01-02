@@ -429,3 +429,10 @@ Post-v1.0.0. Full write-up: [`docs/epics/E51-powertracker.md`](../epics/E51-powe
 - ✅ US-218 · E2E, visual baselines & release (S, P1)
 
 Post-v1.0.0. Full write-up: [`docs/epics/E52-insanity-family.md`](../epics/E52-insanity-family.md).
+
+## E53 — Performance Academy
+
+- ✅ US-219 · Performance Academy, schema v21 (M, P0)
+- ✅ US-220 · E2E, visual baselines & release (S, P1)
+
+Post-v1.0.0. Full write-up: [`docs/epics/E53-performance-academy.md`](../epics/E53-performance-academy.md).

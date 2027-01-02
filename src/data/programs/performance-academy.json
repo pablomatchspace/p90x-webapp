@@ -1,0 +1,164 @@
+{
+  "id": "performance-academy",
+  "label": "Performance Academy",
+  "trainer": "Amoila Cesar",
+  "hint": "Six athletic workouts a week: strength, speed and control, with dumbbells and a bench.",
+  "rolling": false,
+  "workouts": [
+    {
+      "key": "pa-strength-1",
+      "name": "Full Body Strength 1",
+      "group": "Full Body Strength",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "strength",
+      "blocks": [
+        {
+          "name": "Strength Block",
+          "rounds": 2,
+          "moves": ["Offset Reverse Lunge", "Romanian Deadlift", "Lateral Goblet Squat"]
+        },
+        {
+          "name": "Endurance Block",
+          "rounds": 2,
+          "moves": ["Alternating Bridge Press", "Alternating Bent-Over Row"]
+        }
+      ],
+      "gear": ["dumbbells", "bench", "resistance-loops", "mat"]
+    },
+    {
+      "key": "pa-power-1",
+      "name": "Speed & Power 1",
+      "group": "Speed & Power",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "hiit",
+      "gear": ["dumbbells", "bench", "resistance-loops", "mat"]
+    },
+    {
+      "key": "pa-control-1",
+      "name": "Momentum & Control 1",
+      "group": "Momentum & Control",
+      "style": "strength",
+      "minutes": 31,
+      "effort": "circuit",
+      "blocks": [
+        {
+          "name": "Series 1",
+          "rounds": 2,
+          "moves": ["Forward Lunge", "Single-Leg Hip Thrust", "Lateral Shuffle|reps"]
+        },
+        {
+          "name": "Series 2",
+          "rounds": 2,
+          "reps": [10, 10],
+          "moves": ["Step-Up", "Lateral Bound|reps", "Tall-to-Split Squat"]
+        },
+        {
+          "name": "Core Finisher",
+          "rounds": 1,
+          "moves": ["Low Plank|sec"]
+        }
+      ],
+      "gear": ["dumbbells", "bench", "resistance-loops", "mat"]
+    },
+    {
+      "key": "pa-strength-2",
+      "name": "Full Body Strength 2",
+      "group": "Full Body Strength",
+      "style": "strength",
+      "minutes": 34,
+      "effort": "strength",
+      "blocks": [
+        {
+          "name": "Upper Endurance Block",
+          "rounds": 2,
+          "moves": ["Dead Bug Press", "Bench Plank Row", "Yoga Push-Up|reps"]
+        },
+        {
+          "name": "Lower Strength Block",
+          "rounds": 2,
+          "moves": ["Staggered Goblet Squat", "Single-Leg Deadlift", "Side Lunge Shift"]
+        }
+      ],
+      "gear": ["dumbbells", "bench", "resistance-loops", "towel", "mat"]
+    },
+    {
+      "key": "pa-power-2",
+      "name": "Speed & Power 2",
+      "group": "Speed & Power",
+      "style": "completion",
+      "minutes": 31,
+      "effort": "hiit",
+      "gear": ["dumbbells", "bench", "resistance-loops", "mat"]
+    },
+    {
+      "key": "pa-control-2",
+      "name": "Momentum & Control 2",
+      "group": "Momentum & Control",
+      "style": "strength",
+      "minutes": 32,
+      "effort": "circuit",
+      "blocks": [
+        {
+          "name": "Block 1",
+          "rounds": 2,
+          "moves": ["Deceleration Lunge", "Bench Leg Raise|reps", "Depth Drop|reps"]
+        },
+        {
+          "name": "Block 2",
+          "rounds": 2,
+          "reps": [10, 10],
+          "moves": ["Lateral Lunge Knee Drive|reps", "180 Jump Squat|reps", "Single-Leg Hip Thrust"]
+        }
+      ],
+      "gear": ["dumbbells", "bench", "resistance-loops", "mat"]
+    }
+  ],
+  "weeks": [
+    {
+      "days": [
+        "pa-strength-1",
+        "pa-power-1",
+        "pa-control-1",
+        "pa-strength-2",
+        "pa-power-2",
+        "pa-control-2",
+        "rest"
+      ]
+    },
+    {
+      "days": [
+        "pa-strength-1",
+        "pa-power-1",
+        "pa-control-1",
+        "pa-strength-2",
+        "pa-power-2",
+        "pa-control-2",
+        "rest"
+      ]
+    },
+    {
+      "days": [
+        "pa-strength-1",
+        "pa-power-1",
+        "pa-control-1",
+        "pa-strength-2",
+        "pa-power-2",
+        "pa-control-2",
+        "rest"
+      ]
+    },
+    {
+      "days": [
+        "pa-strength-1",
+        "pa-power-1",
+        "pa-control-1",
+        "pa-strength-2",
+        "pa-power-2",
+        "pa-control-2",
+        "rest"
+      ]
+    }
+  ]
+}
